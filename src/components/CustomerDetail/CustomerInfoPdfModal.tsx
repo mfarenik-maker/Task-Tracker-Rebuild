@@ -170,7 +170,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
         {/* Scrollable Printable 1-Pager Preview */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-100/80 dark:bg-slate-950/80">
           {/* Virtual 8.5" x 11" Paper Container */}
-          <div className="max-w-[780px] mx-auto bg-surface text-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-md p-6 sm:p-8 space-y-4.5 print:p-0 print:border-none print:shadow-none">
+          <div data-light-page className="max-w-[780px] mx-auto bg-[#fffdf8] text-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-md p-6 sm:p-8 space-y-4.5 print:p-0 print:border-none print:shadow-none">
             {/* Top Decorative Header Strip */}
             <div className="w-full h-1 bg-amber-500 rounded-full mb-2" />
 

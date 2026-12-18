@@ -314,6 +314,35 @@ button[role="switch"] > span {
   box-shadow: 0 4px 10px -3px rgb(15 60 35 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.2);
 }
 
+/* ---------------------------------------------------------------
+ * DARK MODE SAFETY NET
+ * Many screens from the original app only set light colours. In dark
+ * mode, any element that has a light-only colour (and no dark: colour of
+ * its own) gets a readable dark-mode equivalent. Print previews marked
+ * data-light-page stay light on purpose.
+ * --------------------------------------------------------------- */
+.dark :is([class^="text-slate-950"], [class*=" text-slate-950"], [class^="text-slate-900"], [class*=" text-slate-900"]):not([class*="dark:text-"]):not([data-light-page]):not([data-light-page] *) {
+  color: var(--color-slate-50);
+}
+.dark :is([class^="text-slate-800"], [class*=" text-slate-800"]):not([class*="dark:text-"]):not([data-light-page]):not([data-light-page] *) {
+  color: var(--color-slate-100);
+}
+.dark :is([class^="text-slate-700"], [class*=" text-slate-700"]):not([class*="dark:text-"]):not([data-light-page]):not([data-light-page] *) {
+  color: var(--color-slate-300);
+}
+.dark :is([class^="text-slate-600"], [class*=" text-slate-600"]):not([class*="dark:text-"]):not([data-light-page]):not([data-light-page] *) {
+  color: var(--color-slate-400);
+}
+.dark :is([class^="bg-white"], [class*=" bg-white"]):not([class*="dark:bg-"]):not([data-light-page]):not([data-light-page] *) {
+  background-color: var(--color-surface);
+}
+.dark :is([class^="bg-slate-50"], [class*=" bg-slate-50"], [class^="bg-slate-100"], [class*=" bg-slate-100"]):not([class*="dark:bg-"]):not([data-light-page]):not([data-light-page] *) {
+  background-color: color-mix(in oklab, var(--color-slate-800) 55%, transparent);
+}
+.dark :is([class^="border-slate-100"], [class*=" border-slate-100"], [class^="border-slate-200"], [class*=" border-slate-200"], [class^="border-slate-300"], [class*=" border-slate-300"]):not([class*="dark:border-"]):not([data-light-page]):not([data-light-page] *) {
+  border-color: var(--color-slate-700);
+}
+
 ::selection {
   background-color: #b7d9c1;
   color: #10261a;

@@ -284,7 +284,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-700 font-semibold mb-1">Assignee</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Assignee *</label>
                   <input
                     type="text"
                     name="assignee"
