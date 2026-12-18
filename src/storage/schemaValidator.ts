@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { toLocalDateString } from '../utils/localDate';
 import {
   Customer,
   EnergyTeamMember,
@@ -45,8 +46,8 @@ export const CustomerSchema = z
     mvMethod: z.string().default('Energy Model'),
     mvNotes: z.string().optional(),
     tools: ToolLinksSchema.default({}),
-    createdAt: z.string().default(() => new Date().toISOString().split('T')[0]),
-    updatedAt: z.string().default(() => new Date().toISOString().split('T')[0]),
+    createdAt: z.string().default(() => toLocalDateString()),
+    updatedAt: z.string().default(() => toLocalDateString()),
   })
   .strip();
 
@@ -152,7 +153,7 @@ export const ProjectSchema = z
     costEstimated: z.number().optional(),
     verifiedSavingsKwh: z.number().optional(),
     verifiedSavingsTherms: z.number().optional(),
-    updatedAt: z.string().default(() => new Date().toISOString().split('T')[0]),
+    updatedAt: z.string().default(() => toLocalDateString()),
   })
   .strip();
 
