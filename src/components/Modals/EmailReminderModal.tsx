@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Task, ReminderInterval } from '../../types';
 import { useApp } from '../../context/AppContext';
-import { getStoredFlowUrl, validateFlowUrl } from '../../utils/emailService';
 import {
   Mail,
   X,
@@ -51,9 +50,9 @@ export const EmailReminderModal: React.FC<EmailReminderModalProps> = ({ task, on
 
   const customer = customers.find(c => c.id === task.customerId);
 
-  const flowUrl = getStoredFlowUrl();
-  const isFlowConfigured =
-    reminderSettings.enabled && Boolean(flowUrl && validateFlowUrl(flowUrl).isValid);
+  // Power Automate delivery was retired; reminders open a prefilled Outlook draft.
+  // Automatic daily emails are sent by the separate reminders tool (reminders/README.md).
+  const isFlowConfigured = false;
 
   const handleSendReminder = async () => {
     setIsSending(true);

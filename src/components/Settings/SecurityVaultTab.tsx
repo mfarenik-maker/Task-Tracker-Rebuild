@@ -277,7 +277,7 @@ export const SecurityVaultTab: React.FC = () => {
             </span>
           </h4>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-            Customer data is saved only to the chosen local folder in your synced company OneDrive. If email reminders are enabled, a limited reminder summary (task titles, due dates, and project names; customer names only if opted in) is sent to your own Power Automate flow over HTTPS. Nothing is sent to any other service.
+            Customer data is saved only to the chosen local folder in your synced company OneDrive. This page makes no network requests with your data. Daily reminder emails are sent by the optional helper on your PC through your own Outlook, and include only task titles, dates, priorities and statuses (customer names only if you opt in).
           </p>
         </div>
       </div>
@@ -717,7 +717,7 @@ export const SecurityVaultTab: React.FC = () => {
         </div>
 
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Reminders and alerts can be automated via your own Power Automate flow in the Email Reminders tab, or launched directly into your desktop Outlook email client via mailto: drafts.
+          Daily reminder emails are sent by the reminder helper on your PC (see the Email Reminders tab). Single reminders open as ready-to-send drafts in your desktop Outlook.
         </p>
 
         {/* Coach Identity Fields */}

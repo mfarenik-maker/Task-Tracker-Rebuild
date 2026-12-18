@@ -50,6 +50,7 @@ import {
   sendReminderViaFlow,
   validateFlowUrl,
   getStoredFlowUrl,
+  clearStoredFlowUrl,
   getLastDeliveryStatus,
   setLastDeliveryStatus,
   getLastAutoDigestResult,
@@ -1057,8 +1058,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
     }
 
-    const flowUrl = getStoredFlowUrl();
-    const isFlowConfigured = reminderSettings.enabled && flowUrl && validateFlowUrl(flowUrl).isValid;
+    // Power Automate delivery was retired (see reminders/README.md for the daily email tool):
+    // a reminder always opens a prefilled Outlook draft.
+    const flowUrl = '';
+    const isFlowConfigured = false;
 
     if (isFlowConfigured) {
       const payload = buildReminderPayload({
@@ -1371,45 +1374,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
+  // The in-browser scheduled digest (which posted to a Power Automate flow) was retired.
+  // Daily reminder emails are now sent by the reminders tool on the user's PC, which reads
+  // the same reminderSettings and per-task reminder choices from the data file.
   useEffect(() => {
-    if (loadedEpoch === 0 || !reminderSettings.enabled || !reminderSettings.sendDailyDigest) {
-      setNextScheduledCheckAt(null);
-      return;
-    }
-
-    const CHECK_INTERVAL_MS = 5 * 60 * 1000;
-    const scheduleNextCheck = () => {
-      setNextScheduledCheckAt(Date.now() + CHECK_INTERVAL_MS);
-    };
-
-    scheduleNextCheck();
-    void runScheduledReminderCheck();
-
-    const intervalId = setInterval(() => {
-      scheduleNextCheck();
-      void runScheduledReminderCheck();
-    }, CHECK_INTERVAL_MS);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        scheduleNextCheck();
-        void runScheduledReminderCheck();
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, [
-    loadedEpoch,
-    reminderSettings.enabled,
-    reminderSettings.sendDailyDigest,
-    reminderSettings.reminderSendTime,
-    runScheduledReminderCheck,
-  ]);
+    setNextScheduledCheckAt(null);
+    // Remove any Power Automate address saved by the old version from this browser.
+    clearStoredFlowUrl();
+  }, []);
+  void runScheduledReminderCheck;
 
   const sendTestEmail = (
     recipientEmail: string,
