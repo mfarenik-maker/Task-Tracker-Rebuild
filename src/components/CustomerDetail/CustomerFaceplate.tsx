@@ -173,7 +173,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
         {/* Info & Baseloads (8 cols) */}
         <div className="lg:col-span-8 space-y-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
               {customer.name}
             </h1>
             <div className="flex items-center text-xs text-slate-500 mt-1 flex-wrap gap-x-4 gap-y-1">
@@ -181,7 +181,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
                 href={`https://maps.google.com/?q=${encodeURIComponent(customer.siteAddress)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center text-slate-600 hover:text-slate-900 transition-colors font-medium"
+                className="flex items-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors font-medium"
               >
                 <MapPin className="w-3.5 h-3.5 mr-1 text-slate-400" />
                 <span>{customer.siteAddress}</span>
@@ -190,7 +190,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
               <span>•</span>
               <span>Enrolled: {formatDisplayDate(customer.createdAt)}</span>
               <span>•</span>
-              <span className="text-emerald-700 font-bold uppercase tracking-wider">
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">
                 Active Site
               </span>
             </div>
@@ -199,17 +199,17 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
           {/* Baseload & Goals Performance Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             {/* Electric Baseload Card */}
-            <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+            <div className="bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-2">
-                  <div className="p-1.5 bg-amber-100 rounded-md text-amber-700">
+                  <div className="p-1.5 bg-amber-100 dark:bg-amber-900/40 rounded-md text-amber-700 dark:text-amber-300">
                     <Zap className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       Electric Baseload
                     </div>
-                    <div className="text-base font-black text-slate-900">
+                    <div className="text-base font-black text-slate-900 dark:text-white">
                       {(customer.kwhBaseload / 1000000).toFixed(2)}M <span className="text-xs text-slate-500 font-normal">kWh/yr</span>
                     </div>
                   </div>
@@ -217,21 +217,21 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
 
                 <div className="text-right">
                   <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Goal</div>
-                  <div className="text-xs font-bold text-amber-800">
+                  <div className="text-xs font-bold text-amber-800 dark:text-amber-300">
                     {(customer.kwhGoal / 1000).toFixed(0)}k kWh
                   </div>
                 </div>
               </div>
 
               {/* Progress */}
-              <div className="mt-3 pt-2.5 border-t border-slate-200 text-xs">
+              <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700 text-xs">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-slate-600 text-[11px]">Estimated Progress:</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="text-slate-600 dark:text-slate-400 text-[11px]">Estimated Progress:</span>
+                  <span className="font-bold text-slate-900 dark:text-white">
                     {(stats.estimatedKwh / 1000).toFixed(0)}k kWh ({stats.kwhGoalPercent}%)
                   </span>
                 </div>
-                <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
                   <div
                     className="bg-amber-400 h-2 rounded-full transition-all duration-300"
                     style={{ width: `${Math.min(100, stats.kwhGoalPercent)}%` }}
@@ -239,7 +239,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
                 </div>
                 <div className="flex justify-between items-center text-[10px] text-slate-500 mt-1.5">
                   <span>Weighted: <strong>{(stats.weightedKwh / 1000).toFixed(0)}k kWh</strong></span>
-                  <span className="text-emerald-700 font-semibold flex items-center gap-0.5">
+                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
                     <CheckCircle2 className="w-2.5 h-2.5" />
                     Verified: {(stats.verifiedKwh / 1000).toFixed(0)}k kWh
                   </span>
@@ -248,17 +248,17 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
             </div>
 
             {/* Natural Gas Baseload Card */}
-            <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+            <div className="bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-2">
-                  <div className="p-1.5 bg-orange-100 rounded-md text-orange-700">
+                  <div className="p-1.5 bg-orange-100 dark:bg-orange-900/40 rounded-md text-orange-700 dark:text-orange-300">
                     <Flame className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       Gas Baseload
                     </div>
-                    <div className="text-base font-black text-slate-900">
+                    <div className="text-base font-black text-slate-900 dark:text-white">
                       {customer.thermsBaseload.toLocaleString()} <span className="text-xs text-slate-500 font-normal">therms/yr</span>
                     </div>
                   </div>
@@ -266,21 +266,21 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
 
                 <div className="text-right">
                   <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Goal</div>
-                  <div className="text-xs font-bold text-orange-800">
+                  <div className="text-xs font-bold text-orange-800 dark:text-orange-300">
                     {customer.thermsGoal.toLocaleString()} th
                   </div>
                 </div>
               </div>
 
               {/* Progress */}
-              <div className="mt-3 pt-2.5 border-t border-slate-200 text-xs">
+              <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-700 text-xs">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-slate-600 text-[11px]">Estimated Progress:</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="text-slate-600 dark:text-slate-400 text-[11px]">Estimated Progress:</span>
+                  <span className="font-bold text-slate-900 dark:text-white">
                     {stats.estimatedTherms.toLocaleString()} th ({stats.thermsGoalPercent}%)
                   </span>
                 </div>
-                <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
                   <div
                     className="bg-orange-400 h-2 rounded-full transition-all duration-300"
                     style={{ width: `${Math.min(100, stats.thermsGoalPercent)}%` }}
@@ -288,7 +288,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
                 </div>
                 <div className="flex justify-between items-center text-[10px] text-slate-500 mt-1.5">
                   <span>Weighted: <strong>{stats.weightedTherms.toLocaleString()} th</strong></span>
-                  <span className="text-emerald-700 font-semibold flex items-center gap-0.5">
+                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
                     <CheckCircle2 className="w-2.5 h-2.5" />
                     Verified: {stats.verifiedTherms.toLocaleString()} th
                   </span>
@@ -298,14 +298,14 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
           </div>
 
           {/* Plant Description / Coach Notes Box */}
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
+          <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 text-xs text-slate-700 dark:text-slate-300">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Facility & Operational Process Profile
               </span>
               <span className="text-[10px] text-slate-400">Coach Briefing Notes</span>
             </div>
-            <p className="leading-relaxed text-slate-700 whitespace-pre-wrap break-words">
+            <p className="leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words">
               {customer.description || 'No facility process notes entered yet. Click "Edit Faceplate" to update.'}
             </p>
           </div>

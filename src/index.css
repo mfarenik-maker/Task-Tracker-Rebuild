@@ -168,18 +168,18 @@
   --brand-accent-rgb: 90, 159, 116;
   --page-bg: #eeebe2;
 
-  /* Highlight (top-left, light) + shade (bottom-right, warm) = a physical, raised look */
+  /* Soft warm drop shadows (light from the top-left) give a physical, raised look */
   --neu-light: rgb(255 255 255 / 0.9);
   --neu-shade: rgb(116 102 70 / 0.2);
   --neu-shade-soft: rgb(116 102 70 / 0.12);
-  --neu-raised-xs: -1px -1px 2px var(--neu-light), 1px 2px 3px var(--neu-shade-soft);
-  --neu-raised-sm: -4px -4px 10px var(--neu-light), 4px 5px 12px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.6);
-  --neu-raised-md: -6px -6px 14px var(--neu-light), 7px 8px 18px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.6);
-  --neu-raised-lg: -9px -9px 20px var(--neu-light), 10px 12px 26px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --neu-raised-xs: 0 1px 2px var(--neu-shade-soft);
+  --neu-raised-sm: 1px 1px 2px rgb(70 58 30 / 0.12), 2px 5px 12px -2px rgb(70 58 30 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --neu-raised-md: 1px 2px 3px rgb(70 58 30 / 0.1), 4px 10px 22px -4px rgb(70 58 30 / 0.26), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --neu-raised-lg: 1px 3px 5px rgb(70 58 30 / 0.1), 6px 16px 34px -8px rgb(70 58 30 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.6);
   --neu-float: 0 30px 60px -18px rgb(70 60 35 / 0.35), 0 12px 24px -12px rgb(70 60 35 / 0.2);
   --neu-inset: inset 3px 3px 6px rgb(116 102 70 / 0.16), inset -3px -3px 6px rgb(255 255 255 / 0.85);
   --neu-pressed: inset 4px 4px 9px rgb(116 102 70 / 0.22), inset -4px -4px 9px rgb(255 255 255 / 0.7);
-  --neu-edge: rgb(255 255 255 / 0.55);
+  --neu-edge: rgb(110 95 60 / 0.14);
 }
 .dark {
   --page-bg: #151915;
@@ -188,9 +188,9 @@
   --neu-shade: rgb(0 0 0 / 0.55);
   --neu-shade-soft: rgb(0 0 0 / 0.35);
   --neu-raised-xs: 1px 2px 3px var(--neu-shade-soft);
-  --neu-raised-sm: -3px -3px 8px var(--neu-light), 4px 5px 12px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.04);
-  --neu-raised-md: -5px -5px 12px var(--neu-light), 6px 8px 18px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.04);
-  --neu-raised-lg: -8px -8px 18px var(--neu-light), 10px 12px 26px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --neu-raised-sm: 4px 5px 12px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --neu-raised-md: 6px 8px 18px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --neu-raised-lg: 10px 12px 26px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.05);
   --neu-float: 0 30px 60px -18px rgb(0 0 0 / 0.7);
   --neu-inset: inset 3px 3px 7px rgb(0 0 0 / 0.5), inset -2px -2px 5px rgb(255 255 255 / 0.03);
   --neu-pressed: inset 4px 4px 9px rgb(0 0 0 / 0.6), inset -3px -3px 7px rgb(255 255 255 / 0.03);
@@ -252,7 +252,7 @@ h3 {
  * PHYSICAL DEPTH (neumorphic layer, from both design studies)
  * --------------------------------------------------------------- */
 
-/* Card and panel edges catch the light instead of drawing a hard line */
+/* Card and panel edges are a soft, warm line instead of a hard grey one */
 html:not(.dark) :is([class^="border-slate-200"], [class*=" border-slate-200"], [class^="border-slate-100"], [class*=" border-slate-100"]) {
   border-color: var(--neu-edge);
 }
@@ -277,7 +277,7 @@ button[style*="background-color"]:not([data-shape]) {
 button[style*="background-color"],
 button[class*="bg-[var(--brand-primary)]"] {
   background-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(0 0 0 / 0.08));
-  box-shadow: 0 6px 14px -4px rgb(15 60 35 / 0.45), -3px -3px 8px var(--neu-light), inset 0 1px 0 rgb(255 255 255 / 0.22);
+  box-shadow: 0 6px 14px -4px rgb(15 60 35 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.22);
 }
 /* Light secondary buttons are raised too */
 button:is([class^="border "], [class*=" border "]):is([class^="bg-surface"], [class*=" bg-surface"], [class^="bg-slate-50"], [class*=" bg-slate-50"], [class^="bg-slate-100"], [class*=" bg-slate-100"]):not([role="tab"]):not([data-shape="segment"]) {
