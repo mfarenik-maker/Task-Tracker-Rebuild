@@ -25,7 +25,7 @@
   --color-brand-primary: var(--brand-primary);
   --color-brand-accent: var(--brand-accent);
 
-  --color-surface: #fdfcf8;
+  --color-surface: #f6f4ed;
   --color-ivory: #faf9f4;
   --color-mint: #b7d9c1;
   --color-stone: #d6d3c8;
@@ -151,14 +151,14 @@
   --radius-2xl: 1.5rem;
   --radius-3xl: 1.875rem;
 
-  /* Gentle "raised" elevation, warm-tinted */
-  --shadow-2xs: 0 1px 1px rgb(60 52 30 / 0.04);
-  --shadow-xs: 0 1px 2px rgb(60 52 30 / 0.05), 0 3px 10px -4px rgb(60 52 30 / 0.08);
-  --shadow-sm: 0 1px 2px rgb(60 52 30 / 0.05), 0 6px 16px -6px rgb(60 52 30 / 0.12);
-  --shadow-md: 0 2px 4px rgb(60 52 30 / 0.05), 0 10px 24px -8px rgb(60 52 30 / 0.16);
-  --shadow-lg: 0 4px 8px rgb(60 52 30 / 0.05), 0 16px 32px -12px rgb(60 52 30 / 0.2);
-  --shadow-xl: 0 6px 12px rgb(60 52 30 / 0.06), 0 24px 48px -16px rgb(60 52 30 / 0.24);
-  --shadow-2xl: 0 10px 20px rgb(60 52 30 / 0.08), 0 32px 64px -20px rgb(60 52 30 / 0.3);
+  /* Neumorphic elevation (light from the top-left), defined per mode below */
+  --shadow-2xs: var(--neu-raised-xs);
+  --shadow-xs: var(--neu-raised-sm);
+  --shadow-sm: var(--neu-raised-sm);
+  --shadow-md: var(--neu-raised-md);
+  --shadow-lg: var(--neu-raised-lg);
+  --shadow-xl: var(--neu-raised-lg);
+  --shadow-2xl: var(--neu-float);
 }
 
 :root {
@@ -166,11 +166,35 @@
   --brand-accent: #5a9f74;
   --brand-primary-rgb: 15, 81, 50;
   --brand-accent-rgb: 90, 159, 116;
-  --page-bg: #f3f1e9;
+  --page-bg: #eeebe2;
+
+  /* Highlight (top-left, light) + shade (bottom-right, warm) = a physical, raised look */
+  --neu-light: rgb(255 255 255 / 0.9);
+  --neu-shade: rgb(116 102 70 / 0.2);
+  --neu-shade-soft: rgb(116 102 70 / 0.12);
+  --neu-raised-xs: -1px -1px 2px var(--neu-light), 1px 2px 3px var(--neu-shade-soft);
+  --neu-raised-sm: -4px -4px 10px var(--neu-light), 4px 5px 12px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --neu-raised-md: -6px -6px 14px var(--neu-light), 7px 8px 18px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --neu-raised-lg: -9px -9px 20px var(--neu-light), 10px 12px 26px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --neu-float: 0 30px 60px -18px rgb(70 60 35 / 0.35), 0 12px 24px -12px rgb(70 60 35 / 0.2);
+  --neu-inset: inset 3px 3px 6px rgb(116 102 70 / 0.16), inset -3px -3px 6px rgb(255 255 255 / 0.85);
+  --neu-pressed: inset 4px 4px 9px rgb(116 102 70 / 0.22), inset -4px -4px 9px rgb(255 255 255 / 0.7);
+  --neu-edge: rgb(255 255 255 / 0.55);
 }
 .dark {
-  --page-bg: #111411;
-  --color-surface: #1a1e1a;
+  --page-bg: #151915;
+  --color-surface: #1b201b;
+  --neu-light: rgb(255 255 255 / 0.035);
+  --neu-shade: rgb(0 0 0 / 0.55);
+  --neu-shade-soft: rgb(0 0 0 / 0.35);
+  --neu-raised-xs: 1px 2px 3px var(--neu-shade-soft);
+  --neu-raised-sm: -3px -3px 8px var(--neu-light), 4px 5px 12px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --neu-raised-md: -5px -5px 12px var(--neu-light), 6px 8px 18px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --neu-raised-lg: -8px -8px 18px var(--neu-light), 10px 12px 26px var(--neu-shade), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --neu-float: 0 30px 60px -18px rgb(0 0 0 / 0.7);
+  --neu-inset: inset 3px 3px 7px rgb(0 0 0 / 0.5), inset -2px -2px 5px rgb(255 255 255 / 0.03);
+  --neu-pressed: inset 4px 4px 9px rgb(0 0 0 / 0.6), inset -3px -3px 7px rgb(255 255 255 / 0.03);
+  --neu-edge: rgb(255 255 255 / 0.05);
 }
 
 html,
@@ -204,7 +228,7 @@ h3 {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
   select,
   textarea {
-    box-shadow: inset 0 1px 2px rgb(60 52 30 / 0.07);
+    box-shadow: var(--neu-inset);
   }
   input:focus-visible,
   select:focus-visible,
@@ -224,9 +248,66 @@ h3 {
   }
 }
 
-/* Solid action buttons (primary/accent color set inline) become pills, as in the studies */
+/* ---------------------------------------------------------------
+ * PHYSICAL DEPTH (neumorphic layer, from both design studies)
+ * --------------------------------------------------------------- */
+
+/* Card and panel edges catch the light instead of drawing a hard line */
+html:not(.dark) :is([class^="border-slate-200"], [class*=" border-slate-200"], [class^="border-slate-100"], [class*=" border-slate-100"]) {
+  border-color: var(--neu-edge);
+}
+
+/* Every surface card/panel is gently raised off the page */
+[class*="bg-surface"]:is([class^="bg-surface"], [class*=" bg-surface"]):is([class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-3xl"]):not(button):not(input):not(select):not(textarea) {
+  box-shadow: var(--neu-raised-md);
+}
+/* ...and smaller tiles inside them a little less */
+[class*="bg-surface"] :is([class^="bg-surface"], [class*=" bg-surface"]):is([class*="rounded-lg"], [class*="rounded-xl"]):not(button):not(input):not(select):not(textarea) {
+  box-shadow: var(--neu-raised-sm);
+}
+/* Quiet, recessed wells (stone-tinted boxes) look pressed into the surface */
+:is([class^="bg-slate-50"], [class*=" bg-slate-50"]):is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"]):not(button):not(input):not(select):not(textarea):not(label) {
+  box-shadow: var(--neu-inset);
+}
+
+/* Solid action buttons (primary/accent color set inline) become raised pills */
 button[style*="background-color"]:not([data-shape]) {
   border-radius: 9999px;
+}
+button[style*="background-color"],
+button[class*="bg-[var(--brand-primary)]"] {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(0 0 0 / 0.08));
+  box-shadow: 0 6px 14px -4px rgb(15 60 35 / 0.45), -3px -3px 8px var(--neu-light), inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+/* Light secondary buttons are raised too */
+button:is([class^="border "], [class*=" border "]):is([class^="bg-surface"], [class*=" bg-surface"], [class^="bg-slate-50"], [class*=" bg-slate-50"], [class^="bg-slate-100"], [class*=" bg-slate-100"]):not([role="tab"]):not([data-shape="segment"]) {
+  box-shadow: var(--neu-raised-sm);
+}
+/* Pressing any button pushes it into the surface */
+button:not(:disabled):active {
+  box-shadow: var(--neu-pressed) !important;
+  transform: translateY(1px);
+}
+
+/* Switches: recessed track, raised knob */
+button[role="switch"] {
+  box-shadow: var(--neu-inset);
+}
+button[role="switch"] > span {
+  box-shadow: 2px 3px 6px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+/* Progress bars: recessed track */
+.rounded-full:is(.h-1, .h-1\.5, .h-2, .h-2\.5, .h-3):is([class*="bg-slate-100"], [class*="bg-slate-200"], [class*="bg-slate-800"]) {
+  box-shadow: var(--neu-inset);
+}
+
+/* Segmented controls: recessed track with a raised active pill */
+[role="tablist"] {
+  box-shadow: var(--neu-inset) !important;
+}
+[data-shape="segment"][style*="background-color"] {
+  box-shadow: 0 4px 10px -3px rgb(15 60 35 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.2);
 }
 
 ::selection {
