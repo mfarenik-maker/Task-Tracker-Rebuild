@@ -108,7 +108,7 @@ const AppContent: React.FC = () => {
     : null;
 
   return (
-    <div className="flex min-h-screen bg-[#fafbfc] dark:bg-[#070b14] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 relative">
+    <div className="flex min-h-screen bg-[var(--page-bg)] dark:bg-[var(--page-bg)] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 relative">
       {/* Sidebar Navigation */}
       <Sidebar />
 
@@ -117,7 +117,7 @@ const AppContent: React.FC = () => {
         <button
           type="button"
           onClick={toggleSidebar}
-          className="fixed left-0 top-20 z-40 h-8 px-2.5 bg-white dark:bg-slate-800 border border-l-0 border-slate-300 dark:border-slate-700 hover:border-amber-500/80 dark:hover:border-amber-400 shadow-md hover:shadow-xl rounded-r-xl flex items-center gap-1.5 text-slate-700 hover:text-amber-600 dark:text-slate-200 dark:hover:text-amber-400 transition-all hover:pr-3.5 cursor-pointer group focus:outline-hidden"
+          className="fixed left-0 top-20 z-40 h-8 px-2.5 bg-surface dark:bg-slate-800 border border-l-0 border-slate-300 dark:border-slate-700 hover:border-amber-500/80 dark:hover:border-amber-400 shadow-md hover:shadow-xl rounded-r-xl flex items-center gap-1.5 text-slate-700 hover:text-amber-600 dark:text-slate-200 dark:hover:text-amber-400 transition-all hover:pr-3.5 cursor-pointer group focus:outline-hidden"
           title="Click arrow to show sidebar (Ctrl+B)"
           aria-label="Click arrow to show sidebar"
         >

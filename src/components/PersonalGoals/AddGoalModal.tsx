@@ -190,7 +190,7 @@ export const AddGoalModal: React.FC<AddGoalModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150">
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden text-xs my-8 max-h-[90vh] flex flex-col">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden text-xs my-8 max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
           <div className="flex items-center space-x-2.5">
@@ -377,14 +377,14 @@ export const AddGoalModal: React.FC<AddGoalModalProps> = ({
                     value={newResTitle}
                     onChange={e => setNewResTitle(e.target.value)}
                     placeholder="Link Title (e.g. EVO CMVP Portal)"
-                    className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none"
+                    className="bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none"
                   />
                   <input
                     type="text"
                     value={newResUrl}
                     onChange={e => setNewResUrl(e.target.value)}
                     placeholder="URL (https://...)"
-                    className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none"
+                    className="bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none"
                   />
                 </div>
                 <div className="flex justify-end">
@@ -404,7 +404,7 @@ export const AddGoalModal: React.FC<AddGoalModalProps> = ({
                     {initialResources.map((res, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]"
+                        className="flex items-center justify-between p-2 rounded-lg bg-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]"
                       >
                         <div className="flex items-center space-x-2 truncate">
                           <Globe className="w-3.5 h-3.5 text-blue-500 shrink-0" />
@@ -454,7 +454,7 @@ export const AddGoalModal: React.FC<AddGoalModalProps> = ({
                       value={newTaskTitle}
                       onChange={e => setNewTaskTitle(e.target.value)}
                       placeholder="Task action item (e.g. Read chapter 2 on CUSUM models)"
-                      className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none"
+                      className="w-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none"
                     />
                   </div>
                   <div>
@@ -482,7 +482,7 @@ export const AddGoalModal: React.FC<AddGoalModalProps> = ({
                     {initialTasks.map((tsk, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]"
+                        className="flex items-center justify-between p-2 rounded-lg bg-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]"
                       >
                         <div className="flex items-center space-x-2 truncate">
                           <span className="w-4 h-4 rounded border border-slate-300 dark:border-slate-600 flex items-center justify-center shrink-0 text-slate-400">

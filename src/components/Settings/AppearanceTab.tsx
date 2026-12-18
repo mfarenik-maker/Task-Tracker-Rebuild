@@ -93,7 +93,7 @@ export const AppearanceTab: React.FC = () => {
 
         <button
           onClick={resetThemeToDefault}
-          className="self-start sm:self-auto flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors shadow-2xs"
+          className="self-start sm:self-auto flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-surface dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors shadow-2xs"
         >
           <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
           <span>Reset Default Colors</span>
@@ -130,8 +130,8 @@ export const AppearanceTab: React.FC = () => {
             onClick={() => handleModeChange('light')}
             className={`relative rounded-2xl p-4.5 border-2 cursor-pointer transition-all flex flex-col justify-between ${
               theme.mode === 'light'
-                ? 'bg-white border-amber-500 shadow-md ring-2 ring-amber-500/20'
-                : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100'
+                ? 'bg-surface border-amber-500 shadow-md ring-2 ring-amber-500/20'
+                : 'bg-surface/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100'
             }`}
           >
             <div>
@@ -195,8 +195,8 @@ export const AppearanceTab: React.FC = () => {
             onClick={() => handleModeChange('dark')}
             className={`relative rounded-2xl p-4.5 border-2 cursor-pointer transition-all flex flex-col justify-between ${
               theme.mode === 'dark'
-                ? 'bg-[#0b1222] border-blue-500 shadow-md ring-2 ring-blue-500/20'
-                : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100'
+                ? 'bg-surface border-blue-500 shadow-md ring-2 ring-blue-500/20'
+                : 'bg-surface/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 opacity-80 hover:opacity-100'
             }`}
           >
             <div>
@@ -230,7 +230,7 @@ export const AppearanceTab: React.FC = () => {
             </div>
 
             {/* Visual Micro Preview for Dark Mode */}
-            <div className="rounded-xl border border-slate-800 bg-[#070b14] p-2.5 space-y-2 text-[11px] text-slate-200">
+            <div className="rounded-xl border border-slate-800 bg-[var(--page-bg)] p-2.5 space-y-2 text-[11px] text-slate-200">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-1.5">
                   <span
@@ -287,7 +287,7 @@ export const AppearanceTab: React.FC = () => {
                 className={`relative rounded-xl p-4 border cursor-pointer transition-all hover:scale-[1.01] flex flex-col justify-between ${
                   isSelected
                     ? 'bg-slate-50/80 dark:bg-slate-800/80 border-slate-900 dark:border-white shadow-sm ring-2 ring-slate-900/10 dark:ring-white/10'
-                    : 'bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                    : 'bg-surface dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
                 }`}
               >
                 <div>
@@ -312,7 +312,7 @@ export const AppearanceTab: React.FC = () => {
                     </div>
 
                     {isSelected ? (
-                      <span className="w-5 h-5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-full bg-slate-900 dark:bg-surface text-white dark:text-slate-900 flex items-center justify-center shrink-0">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </span>
                     ) : (
@@ -357,14 +357,14 @@ export const AppearanceTab: React.FC = () => {
           <h4 className="text-sm font-bold text-slate-900 dark:text-white">
             Custom Brand Color Picker
           </h4>
-          <span className="text-[10px] text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded-full font-medium">
+          <span className="text-[10px] text-slate-500 dark:text-slate-400 bg-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded-full font-medium">
             Hex / Color Swatch
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Primary Color Picker */}
-          <div className="bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-2.5 shadow-2xs">
+          <div className="bg-surface dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-2.5 shadow-2xs">
             <div className="flex items-center justify-between">
               <div>
                 <label className="text-xs font-bold text-slate-900 dark:text-white block">
@@ -385,7 +385,7 @@ export const AppearanceTab: React.FC = () => {
                 type="color"
                 value={theme.primaryColor}
                 onChange={e => handleCustomPrimary(e.target.value)}
-                className="w-10 h-9 p-0.5 rounded border border-slate-300 dark:border-slate-600 cursor-pointer bg-white dark:bg-slate-700"
+                className="w-10 h-9 p-0.5 rounded border border-slate-300 dark:border-slate-600 cursor-pointer bg-surface dark:bg-slate-700"
                 title="Choose color"
               />
               <input
@@ -393,13 +393,13 @@ export const AppearanceTab: React.FC = () => {
                 value={theme.primaryColor}
                 onChange={e => handleCustomPrimary(e.target.value)}
                 placeholder="#0a192f"
-                className="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-1.5 text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-slate-800 dark:focus:border-slate-400"
+                className="flex-1 bg-surface dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-1.5 text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-slate-800 dark:focus:border-slate-400"
               />
             </div>
           </div>
 
           {/* Accent Color Picker */}
-          <div className="bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-2.5 shadow-2xs">
+          <div className="bg-surface dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-2.5 shadow-2xs">
             <div className="flex items-center justify-between">
               <div>
                 <label className="text-xs font-bold text-slate-900 dark:text-white block">
@@ -420,7 +420,7 @@ export const AppearanceTab: React.FC = () => {
                 type="color"
                 value={theme.accentColor}
                 onChange={e => handleCustomAccent(e.target.value)}
-                className="w-10 h-9 p-0.5 rounded border border-slate-300 dark:border-slate-600 cursor-pointer bg-white dark:bg-slate-700"
+                className="w-10 h-9 p-0.5 rounded border border-slate-300 dark:border-slate-600 cursor-pointer bg-surface dark:bg-slate-700"
                 title="Choose color"
               />
               <input
@@ -428,7 +428,7 @@ export const AppearanceTab: React.FC = () => {
                 value={theme.accentColor}
                 onChange={e => handleCustomAccent(e.target.value)}
                 placeholder="#f59e0b"
-                className="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-1.5 text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-slate-800 dark:focus:border-slate-400"
+                className="flex-1 bg-surface dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-1.5 text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-slate-800 dark:focus:border-slate-400"
               />
             </div>
           </div>
@@ -453,8 +453,8 @@ export const AppearanceTab: React.FC = () => {
             onClick={() => handleTimelineStyleSelect('light')}
             className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
               theme.timelineStyle === 'light'
-                ? 'bg-white dark:bg-slate-800 border-slate-900 dark:border-white shadow-sm ring-2 ring-slate-900/10 dark:ring-white/10'
-                : 'bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                ? 'bg-surface dark:bg-slate-800 border-slate-900 dark:border-white shadow-sm ring-2 ring-slate-900/10 dark:ring-white/10'
+                : 'bg-surface dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
             }`}
           >
             <div>
@@ -463,7 +463,7 @@ export const AppearanceTab: React.FC = () => {
                   Clean White Card (Recommended)
                 </span>
                 {theme.timelineStyle === 'light' ? (
-                  <span className="w-4 h-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center">
+                  <span className="w-4 h-4 rounded-full bg-slate-900 dark:bg-surface text-white dark:text-slate-900 flex items-center justify-center">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </span>
                 ) : (
@@ -495,8 +495,8 @@ export const AppearanceTab: React.FC = () => {
             onClick={() => handleTimelineStyleSelect('subtle')}
             className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
               theme.timelineStyle === 'subtle'
-                ? 'bg-white dark:bg-slate-800 border-slate-900 dark:border-white shadow-sm ring-2 ring-slate-900/10 dark:ring-white/10'
-                : 'bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                ? 'bg-surface dark:bg-slate-800 border-slate-900 dark:border-white shadow-sm ring-2 ring-slate-900/10 dark:ring-white/10'
+                : 'bg-surface dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
             }`}
           >
             <div>
@@ -505,7 +505,7 @@ export const AppearanceTab: React.FC = () => {
                   Soft Tinted Surface
                 </span>
                 {theme.timelineStyle === 'subtle' ? (
-                  <span className="w-4 h-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center">
+                  <span className="w-4 h-4 rounded-full bg-slate-900 dark:bg-surface text-white dark:text-slate-900 flex items-center justify-center">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </span>
                 ) : (
@@ -537,8 +537,8 @@ export const AppearanceTab: React.FC = () => {
             onClick={() => handleTimelineStyleSelect('contrast')}
             className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
               theme.timelineStyle === 'contrast'
-                ? 'bg-white dark:bg-slate-800 border-slate-900 dark:border-white shadow-sm ring-2 ring-slate-900/10 dark:ring-white/10'
-                : 'bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
+                ? 'bg-surface dark:bg-slate-800 border-slate-900 dark:border-white shadow-sm ring-2 ring-slate-900/10 dark:ring-white/10'
+                : 'bg-surface dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs'
             }`}
           >
             <div>
@@ -547,7 +547,7 @@ export const AppearanceTab: React.FC = () => {
                   High-Contrast Branded Hero
                 </span>
                 {theme.timelineStyle === 'contrast' ? (
-                  <span className="w-4 h-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center">
+                  <span className="w-4 h-4 rounded-full bg-slate-900 dark:bg-surface text-white dark:text-slate-900 flex items-center justify-center">
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </span>
                 ) : (
@@ -594,7 +594,7 @@ export const AppearanceTab: React.FC = () => {
 
           <button
             onClick={toggleThemeMode}
-            className="flex items-center space-x-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-2xs"
+            className="flex items-center space-x-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-surface dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-2xs"
           >
             {theme.mode === 'dark' ? (
               <>
@@ -618,7 +618,7 @@ export const AppearanceTab: React.FC = () => {
                 ? 'text-white border-slate-800 shadow-sm'
                 : theme.timelineStyle === 'subtle'
                 ? 'bg-slate-100/70 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-slate-700 shadow-2xs'
-                : 'bg-white dark:bg-[#0f172a] text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-800 shadow-xs'
+                : 'bg-surface dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-800 shadow-xs'
             }`}
             style={
               theme.timelineStyle === 'contrast'
@@ -715,7 +715,7 @@ export const AppearanceTab: React.FC = () => {
                   <div className="font-bold truncate mt-0.5">Energy Model True-Up</div>
                 </div>
 
-                <div className="p-2 rounded-lg border bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                <div className="p-2 rounded-lg border bg-surface dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
                   <div className="flex justify-between items-center text-[10px] font-bold text-slate-400">
                     <span>STEP 4</span>
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600" />

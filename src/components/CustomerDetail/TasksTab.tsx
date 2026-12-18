@@ -117,7 +117,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                 className={`border rounded-xl p-3.5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                   isCompleted
                     ? 'bg-slate-50/70 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800'
-                    : 'bg-white dark:bg-[#0b1222] border-slate-200 dark:border-slate-800 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700'
+                    : 'bg-surface dark:bg-surface border-slate-200 dark:border-slate-800 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-start space-x-3 flex-1 min-w-0">
@@ -126,7 +126,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                     className={`mt-0.5 w-4.5 h-4.5 rounded border flex items-center justify-center transition-colors shrink-0 ${
                       isCompleted
                         ? 'bg-emerald-600 border-emerald-600 text-white'
-                        : 'border-slate-300 dark:border-slate-600 hover:border-slate-500 bg-white dark:bg-slate-800'
+                        : 'border-slate-300 dark:border-slate-600 hover:border-slate-500 bg-surface dark:bg-slate-800'
                     }`}
                   >
                     {isCompleted && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -216,7 +216,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
       {/* Add Task Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Add Action Task</h3>
               <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -253,7 +253,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                   name="title"
                   required
                   placeholder="e.g. Confirm datalogger download with Kurt"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -272,7 +272,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                   <label className="block text-slate-700 font-semibold mb-1">Priority</label>
                   <select
                     name="priority"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="medium">Medium</option>
                     <option value="high">High</option>
@@ -291,7 +291,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                     required
                     placeholder="e.g. Jordan Lee"
                     list="team-assignees-white"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                   <datalist id="team-assignees-white">
                     {customerTeam.map(m => (
@@ -304,7 +304,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                   <label className="block text-slate-700 font-semibold mb-1">Email Reminder Schedule</label>
                   <select
                     name="emailReminderInterval"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="1_day_before">1 Day Before Due Date</option>
                     <option value="3_days_before">3 Days Before Due Date</option>
@@ -322,7 +322,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                   name="notes"
                   rows={2}
                   placeholder="Additional context or links..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -350,7 +350,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
       {/* Edit Task Modal */}
       {editingTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Edit Task</h3>
               <button onClick={() => setEditingTask(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -373,7 +373,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                   required
                   value={editingTask.title}
                   onChange={e => setEditingTask({ ...editingTask, title: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -392,7 +392,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                   <select
                     value={editingTask.priority}
                     onChange={e => setEditingTask({ ...editingTask, priority: e.target.value as any })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -409,7 +409,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                     type="text"
                     value={editingTask.assignee}
                     onChange={e => setEditingTask({ ...editingTask, assignee: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -423,7 +423,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                         emailReminderInterval: e.target.value as ReminderInterval,
                       })
                     }
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="1_day_before">1 Day Before Due Date</option>
                     <option value="3_days_before">3 Days Before Due Date</option>
@@ -441,7 +441,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
                   rows={2}
                   value={editingTask.notes || ''}
                   onChange={e => setEditingTask({ ...editingTask, notes: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 

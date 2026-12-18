@@ -135,7 +135,7 @@ export const TopNavbar: React.FC = () => {
         </div>
       )}
 
-      <header className="bg-white dark:bg-[#0b1222] border-b border-slate-200/90 dark:border-slate-800 sticky top-0 z-30 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3 sm:gap-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-200">
+      <header className="bg-surface dark:bg-surface border-b border-slate-200/90 dark:border-slate-800 sticky top-0 z-30 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3 sm:gap-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-200">
         {/* Left: Location & Breadcrumb Navigation */}
         <div className="flex items-center space-x-2 shrink-0 min-w-0 max-w-xs sm:max-w-md">
           {/* Toggle Sidebar Button */}

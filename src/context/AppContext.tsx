@@ -33,6 +33,7 @@ import {
   DEFAULT_MEETINGS,
   DEFAULT_MEETING_TEMPLATES,
   DEFAULT_THEME,
+  LEGACY_DEFAULT_THEME_COLORS,
   THEME_PRESETS,
   DEFAULT_PERSONAL_GOALS,
   DEFAULT_REMINDER_SETTINGS,
@@ -277,6 +278,24 @@ interface AppContextType {
 }
 
 const UI_THEME_KEY = 'sem_theme_v2';
+
+/**
+ * Files saved with the original app's untouched default colors (navy & amber) are shown
+ * with the new Calm Forest default. Any color scheme the user picked on purpose is kept.
+ */
+function upgradeLegacyDefaultTheme(theme: ThemeConfig): ThemeConfig {
+  const isLegacyDefault =
+    theme.preset === 'navy_amber' &&
+    theme.primaryColor.toLowerCase() === LEGACY_DEFAULT_THEME_COLORS.primaryColor &&
+    theme.accentColor.toLowerCase() === LEGACY_DEFAULT_THEME_COLORS.accentColor;
+  if (!isLegacyDefault) return theme;
+  return {
+    ...theme,
+    preset: DEFAULT_THEME.preset,
+    primaryColor: DEFAULT_THEME.primaryColor,
+    accentColor: DEFAULT_THEME.accentColor,
+  };
+}
 const UI_SIDEBAR_KEY = 'sem_sidebar_hidden';
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -300,7 +319,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const saved = localStorage.getItem(UI_THEME_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return { ...DEFAULT_THEME, ...parsed, mode: parsed.mode || 'light' };
+        return upgradeLegacyDefaultTheme({ ...DEFAULT_THEME, ...parsed, mode: parsed.mode || 'light' });
       }
     } catch {
       // fallback
@@ -401,7 +420,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }));
       }
     }
-    if (data.theme) setTheme(data.theme);
+    if (data.theme) setTheme(upgradeLegacyDefaultTheme(data.theme));
     if (data.reminderSettings) {
       setReminderSettings({
         ...DEFAULT_REMINDER_SETTINGS,

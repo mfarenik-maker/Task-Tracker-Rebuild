@@ -91,7 +91,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
   };
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-6 text-slate-800 dark:text-slate-100 transition-colors">
+    <div className="bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-6 text-slate-800 dark:text-slate-100 transition-colors">
       {/* Top Header & Breadcrumb Actions */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center space-x-3">
@@ -142,7 +142,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
         <div className="flex items-center space-x-2">
           <button
             onClick={() => setIsPdfModalOpen(true)}
-            className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs"
+            className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs"
             title="Export clean 1-pager briefing with faceplate details, connected tools, and customer team (PDF)"
           >
             <FileDown className="w-3.5 h-3.5 text-amber-500" />
@@ -160,7 +160,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
 
           <button
             onClick={() => setIsArchiveConfirmOpen(true)}
-            className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-amber-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center space-x-1 transition-colors"
+            className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-amber-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center space-x-1 transition-colors"
           >
             <Archive className="w-3.5 h-3.5" />
             <span>Archive</span>
@@ -373,7 +373,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
                 </div>
 
                 {/* Primary Selection Card */}
-                <div className="bg-white dark:bg-slate-800/90 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2">
+                <div className="bg-surface dark:bg-slate-800/90 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center space-x-2.5 min-w-0">
                       <div
@@ -424,7 +424,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
                           className={`text-center p-2 rounded-lg border text-[10px] transition-all flex flex-col items-center justify-center gap-1 ${
                             isCurrent
                               ? 'font-bold shadow-2xs'
-                              : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-750'
+                              : 'bg-surface dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-750'
                           }`}
                           title={`Click to set as ${cfg.label} in Edit Faceplate`}
                         >
@@ -465,7 +465,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
 
             <div className="space-y-2">
               {/* SharePoint Link */}
-              <div className="flex items-center justify-between bg-white dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center justify-between bg-surface dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center space-x-2 min-w-0 pr-2">
                   <div className="p-1 bg-blue-100 dark:bg-blue-950/70 rounded text-blue-700 dark:text-blue-300">
                     <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -506,7 +506,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
               </div>
 
               {/* Mural Link */}
-              <div className="flex items-center justify-between bg-white dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center justify-between bg-surface dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center space-x-2 min-w-0 pr-2">
                   <div className="p-1 bg-pink-100 dark:bg-pink-950/70 rounded text-pink-700 dark:text-pink-300">
                     <Layers className="w-3.5 h-3.5" />
@@ -547,7 +547,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
               </div>
 
               {/* Gazebo Link */}
-              <div className="flex items-center justify-between bg-white dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center justify-between bg-surface dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center space-x-2 min-w-0 pr-2">
                   <div className="p-1 bg-purple-100 dark:bg-purple-950/70 rounded text-purple-700 dark:text-purple-300">
                     <Zap className="w-3.5 h-3.5" />
@@ -588,7 +588,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
               </div>
 
               {/* Filesharing Link */}
-              <div className="flex items-center justify-between bg-white dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center justify-between bg-surface dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center space-x-2 min-w-0 pr-2">
                   <div className="p-1 bg-emerald-100 dark:bg-emerald-950/70 rounded text-emerald-700 dark:text-emerald-300">
                     <FolderUp className="w-3.5 h-3.5" />
@@ -630,7 +630,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
 
               {/* Custom Link */}
               {(tools.customUrl || tools.customName) && (
-                <div className="flex items-center justify-between bg-white dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                <div className="flex items-center justify-between bg-surface dark:bg-slate-800/80 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
                   <div className="flex items-center space-x-2 min-w-0 pr-2">
                     <div className="p-1 bg-amber-100 dark:bg-amber-950/70 rounded text-amber-700 dark:text-amber-300">
                       <Globe className="w-3.5 h-3.5" />
@@ -699,7 +699,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
       {pendingTrackMove && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
           <div
-            className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl text-slate-900 dark:text-white"
+            className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl text-slate-900 dark:text-white"
             role="dialog"
             aria-modal="true"
             aria-labelledby="move-track-title"

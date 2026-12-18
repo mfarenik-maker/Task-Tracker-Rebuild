@@ -58,7 +58,7 @@ export const Dashboard: React.FC = () => {
         <div className="flex items-center space-x-3 self-start sm:self-auto">
           <button
             onClick={() => setCurrentView('customers')}
-            className="bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-xs flex items-center space-x-1.5 transition-all"
+            className="bg-surface dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-xs flex items-center space-x-1.5 transition-all"
           >
             <Building2 className="w-4 h-4 text-slate-500 dark:text-slate-400" />
             <span>View All Sites ({activeCustomers.length})</span>
@@ -81,7 +81,7 @@ export const Dashboard: React.FC = () => {
       {/* Clean Two-Column Layout: Priority Action Items & Upcoming Workshops */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Priority Coach Tasks Card */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm transition-colors">
+        <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm transition-colors">
           <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center space-x-2">
               <div
@@ -132,7 +132,7 @@ export const Dashboard: React.FC = () => {
                     <div className="flex items-center space-x-1.5 shrink-0">
                       <button
                         onClick={() => setEmailModalTask(t)}
-                        className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded-md text-[11px] font-medium shadow-2xs transition-colors"
+                        className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded-md text-[11px] font-medium shadow-2xs transition-colors"
                       >
                         Reminder
                       </button>
@@ -159,7 +159,7 @@ export const Dashboard: React.FC = () => {
         </div>
 
         {/* Upcoming Milestones & Workshops */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm transition-colors">
+        <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm transition-colors">
           <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center space-x-2">
               <div

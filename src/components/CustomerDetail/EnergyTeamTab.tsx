@@ -63,7 +63,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
         <div className="flex items-center space-x-2">
           <button
             onClick={() => setIsPdfModalOpen(true)}
-            className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-colors shadow-2xs"
+            className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-colors shadow-2xs"
             title="Export clean 1-pager briefing with faceplate details, connected tools, and customer team (PDF)"
           >
             <FileDown className="w-3.5 h-3.5 text-amber-500" />
@@ -97,7 +97,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
           {siteTeam.map(member => (
             <div
               key={member.id}
-              className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
+              className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -187,7 +187,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
       {/* Add Team Member Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 text-xs">
+          <div className="bg-surface border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <h3 className="text-base font-bold text-slate-900">Add Team Member</h3>
               <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-slate-700">
@@ -221,7 +221,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                   name="name"
                   required
                   placeholder="e.g. John Doe, CEM"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -232,7 +232,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                   name="role"
                   required
                   placeholder="e.g. Energy Champion or Lead Coach"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -244,7 +244,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                     name="email"
                     required
                     placeholder="john@plant.com"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -260,7 +260,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
               <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
                 <label className="block text-slate-700 font-semibold">Contact Type *</label>
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="flex items-center space-x-2 bg-white p-2 rounded border border-slate-200 cursor-pointer">
+                  <label className="flex items-center space-x-2 bg-surface p-2 rounded border border-slate-200 cursor-pointer">
                     <input
                       type="radio"
                       name="isInternal"
@@ -274,7 +274,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                     </div>
                   </label>
 
-                  <label className="flex items-center space-x-2 bg-white p-2 rounded border border-slate-200 cursor-pointer">
+                  <label className="flex items-center space-x-2 bg-surface p-2 rounded border border-slate-200 cursor-pointer">
                     <input
                       type="radio"
                       name="isInternal"
@@ -295,7 +295,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                   type="text"
                   name="notes"
                   placeholder="Preferences, availability..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -323,7 +323,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
       {/* Import Modal */}
       {isImportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 Import from Internal Directory
@@ -381,7 +381,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
       {/* Edit Member Modal */}
       {editingMember && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 text-xs">
+          <div className="bg-surface border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <h3 className="text-base font-bold text-slate-900">Edit Team Member</h3>
               <button onClick={() => setEditingMember(null)} className="text-slate-400 hover:text-slate-700">
@@ -404,7 +404,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                   required
                   value={editingMember.name}
                   onChange={e => setEditingMember({ ...editingMember, name: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -415,7 +415,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                   required
                   value={editingMember.role}
                   onChange={e => setEditingMember({ ...editingMember, role: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -426,7 +426,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                     type="email"
                     value={editingMember.email}
                     onChange={e => setEditingMember({ ...editingMember, email: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -446,7 +446,7 @@ export const EnergyTeamTab: React.FC<EnergyTeamTabProps> = ({ customer }) => {
                   type="text"
                   value={editingMember.notes || ''}
                   onChange={e => setEditingMember({ ...editingMember, notes: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 

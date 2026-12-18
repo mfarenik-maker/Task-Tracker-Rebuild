@@ -65,7 +65,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl shadow-2xl my-8 overflow-hidden text-slate-900 dark:text-white text-xs animate-fadeIn">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl shadow-2xl my-8 overflow-hidden text-slate-900 dark:text-white text-xs animate-fadeIn">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/60">
           <div className="flex items-center space-x-2">
@@ -97,7 +97,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                   required
                   value={formData.name}
                   onChange={e => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -108,7 +108,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                 <select
                   value={formData.program}
                   onChange={e => setFormData({ ...formData, program: e.target.value as ProgramType })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 >
                   {availablePrograms.map(prog => (
                     <option key={prog} value={prog}>
@@ -129,7 +129,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                     required
                     value={formData.siteAddress}
                     onChange={e => setFormData({ ...formData, siteAddress: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg pl-9 pr-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg pl-9 pr-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -153,7 +153,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                   required
                   value={formData.kwhBaseload}
                   onChange={e => setFormData({ ...formData, kwhBaseload: Number(e.target.value) || 0 })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -167,7 +167,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                   required
                   value={formData.kwhGoal}
                   onChange={e => setFormData({ ...formData, kwhGoal: Number(e.target.value) || 0 })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -181,7 +181,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                   required
                   value={formData.thermsBaseload}
                   onChange={e => setFormData({ ...formData, thermsBaseload: Number(e.target.value) || 0 })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -195,7 +195,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                   required
                   value={formData.thermsGoal}
                   onChange={e => setFormData({ ...formData, thermsGoal: Number(e.target.value) || 0 })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
             </div>
@@ -244,7 +244,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                         className={`p-3 rounded-xl border text-left transition-all relative flex flex-col justify-between ${
                           isSelected
                             ? 'text-white border-transparent shadow-xs'
-                            : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                            : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-surface dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
@@ -256,7 +256,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                             className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${
                               isSelected
                                 ? 'bg-amber-400 border-amber-400'
-                                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700'
+                                : 'border-slate-300 dark:border-slate-600 bg-surface dark:bg-slate-700'
                             }`}
                             style={isSelected ? { backgroundColor: theme.accentColor, borderColor: theme.accentColor } : undefined}
                           >
@@ -291,7 +291,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                   value={formData.mvNotes || ''}
                   onChange={e => setFormData({ ...formData, mvNotes: e.target.value })}
                   placeholder="e.g. Weather normalized regression model calibrated to 15-minute interval power data"
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs"
                 />
               </div>
             </div>
@@ -318,7 +318,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                       tools: { ...formData.tools, sharepoint: e.target.value },
                     })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs"
                 />
               </div>
 
@@ -336,7 +336,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                       tools: { ...formData.tools, mural: e.target.value },
                     })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs"
                 />
               </div>
 
@@ -354,7 +354,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                       tools: { ...formData.tools, gazebo: e.target.value },
                     })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs"
                 />
               </div>
 
@@ -372,7 +372,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                       tools: { ...formData.tools, fileShare: e.target.value },
                     })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                       tools: { ...formData.tools, customName: e.target.value },
                     })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs"
                 />
               </div>
 
@@ -410,7 +410,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                       tools: { ...formData.tools, customUrl: e.target.value },
                     })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs"
                 />
               </div>
             </div>
@@ -427,7 +427,7 @@ export const EditFaceplateModal: React.FC<EditFaceplateModalProps> = ({
                 rows={3}
                 value={formData.description}
                 onChange={e => setFormData({ ...formData, description: e.target.value })}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 leading-relaxed"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 leading-relaxed"
               />
             </div>
           </div>

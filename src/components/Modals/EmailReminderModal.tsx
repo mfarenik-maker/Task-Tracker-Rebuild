@@ -82,7 +82,7 @@ export const EmailReminderModal: React.FC<EmailReminderModalProps> = ({ task, on
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl text-slate-900 dark:text-white overflow-hidden text-xs animate-fadeIn">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl text-slate-900 dark:text-white overflow-hidden text-xs animate-fadeIn">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
           <div className="flex items-center space-x-2">
@@ -175,7 +175,7 @@ export const EmailReminderModal: React.FC<EmailReminderModalProps> = ({ task, on
               <select
                 value={interval}
                 onChange={e => setInterval(e.target.value as ReminderInterval)}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-900"
               >
                 <option value="1_day_before">1 Day Before Due Date</option>
                 <option value="3_days_before">3 Days Before Due Date</option>
@@ -194,7 +194,7 @@ export const EmailReminderModal: React.FC<EmailReminderModalProps> = ({ task, on
                 value={recipient}
                 onChange={e => setRecipient(e.target.value)}
                 placeholder="coach@cohort.local"
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-900"
               />
             </div>
           </div>
@@ -208,14 +208,14 @@ export const EmailReminderModal: React.FC<EmailReminderModalProps> = ({ task, on
                   {task.title}
                 </span>
               </div>
-              <span className="bg-white dark:bg-slate-700 px-2 py-0.5 rounded text-[10px] text-slate-600 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-600">
+              <span className="bg-surface dark:bg-slate-700 px-2 py-0.5 rounded text-[10px] text-slate-600 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-600">
                 Data Minimized Preview
               </span>
             </div>
 
             <div className="p-4 space-y-2.5 font-sans text-slate-700 dark:text-slate-300">
               <div className="space-y-2 text-xs leading-relaxed">
-                <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-3 my-1 space-y-1.5 shadow-2xs">
+                <div className="bg-surface dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-3 my-1 space-y-1.5 shadow-2xs">
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500 dark:text-slate-400">Action Item:</span>
                     <strong className="text-slate-900 dark:text-white">{task.title}</strong>

@@ -58,7 +58,7 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
         required={required}
         disabled={disabled}
         autoComplete={autoComplete}
-        className={`w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg pl-8 pr-3 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-800 font-mono text-xs sm:text-sm tracking-wide ${className}`}
+        className={`w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg pl-8 pr-3 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:bg-surface dark:focus:bg-slate-800 font-mono text-xs sm:text-sm tracking-wide ${className}`}
       />
     </div>
   );

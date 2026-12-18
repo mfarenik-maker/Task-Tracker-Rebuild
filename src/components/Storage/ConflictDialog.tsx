@@ -18,24 +18,24 @@ export const ConflictDialog: React.FC<ConflictDialogProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fadeIn font-sans">
-      <div className="w-full max-w-lg bg-slate-900 border border-amber-500/50 rounded-2xl shadow-2xl p-6 text-slate-100 space-y-5">
+      <div className="w-full max-w-lg bg-surface border border-amber-300 rounded-2xl shadow-2xl p-6 text-slate-900 space-y-5">
         {/* Header */}
         <div className="flex items-start space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 shrink-0">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
               File Changed on Disk
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               sem-coach-data.json has been modified by OneDrive or another application.
             </p>
           </div>
         </div>
 
         {/* Warning callout */}
-        <div className="bg-amber-950/40 border border-amber-800/60 rounded-xl p-3.5 text-xs text-amber-200/90 leading-relaxed">
+        <div className="bg-amber-100 border border-amber-300 rounded-xl p-3.5 text-xs text-amber-700 leading-relaxed">
           To prevent accidentally overwriting newer changes made on another computer or synced via OneDrive, automatic saving has been safely paused. Choose how you would like to proceed:
         </div>
 
@@ -45,15 +45,15 @@ export const ConflictDialog: React.FC<ConflictDialogProps> = ({
           <button
             type="button"
             onClick={onLoadSaved}
-            className="w-full p-3.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 hover:border-slate-600 text-left transition-all flex items-center justify-between group cursor-pointer"
+            className="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-200/80 hover:bg-slate-200 hover:border-slate-300 text-left transition-all flex items-center justify-between group cursor-pointer"
           >
             <div className="flex items-center space-x-3">
-              <RefreshCw className="w-4 h-4 text-cyan-400 shrink-0 group-hover:rotate-45 transition-transform" />
+              <RefreshCw className="w-4 h-4 text-cyan-700 shrink-0 group-hover:rotate-45 transition-transform" />
               <div>
-                <div className="text-xs font-bold text-white">
+                <div className="text-xs font-bold text-slate-900">
                   Load the file on disk (discard my unsaved edits)
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-[11px] text-slate-500">
                   Discards edits in this browser and loads the newer version from disk.
                 </div>
               </div>
@@ -64,15 +64,15 @@ export const ConflictDialog: React.FC<ConflictDialogProps> = ({
           <button
             type="button"
             onClick={onOverwrite}
-            className="w-full p-3.5 rounded-xl border border-rose-800/60 bg-rose-950/30 hover:bg-rose-950/50 hover:border-rose-700 text-left transition-all flex items-center justify-between group cursor-pointer"
+            className="w-full p-3.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-50 hover:border-rose-700 text-left transition-all flex items-center justify-between group cursor-pointer"
           >
             <div className="flex items-center space-x-3">
-              <Upload className="w-4 h-4 text-rose-400 shrink-0 group-hover:-translate-y-0.5 transition-transform" />
+              <Upload className="w-4 h-4 text-rose-700 shrink-0 group-hover:-translate-y-0.5 transition-transform" />
               <div>
-                <div className="text-xs font-bold text-rose-200">
+                <div className="text-xs font-bold text-rose-700">
                   Overwrite with mine
                 </div>
-                <div className="text-[11px] text-rose-300/80">
+                <div className="text-[11px] text-rose-700">
                   Forces an update using the current state in this browser window.
                 </div>
               </div>
@@ -83,15 +83,15 @@ export const ConflictDialog: React.FC<ConflictDialogProps> = ({
           <button
             type="button"
             onClick={onDownloadMine}
-            className="w-full p-3.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 hover:border-slate-600 text-left transition-all flex items-center justify-between group cursor-pointer"
+            className="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-200/80 hover:bg-slate-200 hover:border-slate-300 text-left transition-all flex items-center justify-between group cursor-pointer"
           >
             <div className="flex items-center space-x-3">
-              <Download className="w-4 h-4 text-amber-400 shrink-0 group-hover:translate-y-0.5 transition-transform" />
+              <Download className="w-4 h-4 text-amber-700 shrink-0 group-hover:translate-y-0.5 transition-transform" />
               <div>
-                <div className="text-xs font-bold text-white">
+                <div className="text-xs font-bold text-slate-900">
                   Save mine as a separate file
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-[11px] text-slate-500">
                   Safely exports a backup JSON copy to your Downloads before choosing.
                 </div>
               </div>

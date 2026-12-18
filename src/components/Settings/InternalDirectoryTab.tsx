@@ -53,7 +53,7 @@ export const InternalDirectoryTab: React.FC = () => {
               setTestingContact(internalDirectory[0] || null);
               setIsTestModalOpen(true);
             }}
-            className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 shadow-2xs transition-all active:scale-95"
+            className="bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 shadow-2xs transition-all active:scale-95"
             title="Dispatch a test verification email directly to your Outlook"
           >
             <Send className="w-3.5 h-3.5 text-amber-500" />
@@ -87,7 +87,7 @@ export const InternalDirectoryTab: React.FC = () => {
           return (
             <div
               key={contact.id}
-              className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
+              className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -194,7 +194,7 @@ export const InternalDirectoryTab: React.FC = () => {
       {/* Add Staff Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Add Internal Staff Contact</h3>
               <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -227,7 +227,7 @@ export const InternalDirectoryTab: React.FC = () => {
                   name="name"
                   required
                   placeholder="e.g. Sarah Jenkins, CMVP"
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -238,7 +238,7 @@ export const InternalDirectoryTab: React.FC = () => {
                   name="role"
                   required
                   placeholder="e.g. M&V Modeling Specialist"
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -249,7 +249,7 @@ export const InternalDirectoryTab: React.FC = () => {
                     type="text"
                     name="title"
                     placeholder="e.g. Energy Analyst"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
 
@@ -259,7 +259,7 @@ export const InternalDirectoryTab: React.FC = () => {
                     type="text"
                     name="organization"
                     defaultValue="Cascade Energy Consulting"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -272,7 +272,7 @@ export const InternalDirectoryTab: React.FC = () => {
                     name="email"
                     required
                     placeholder="sarah@company.com"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
 
@@ -309,7 +309,7 @@ export const InternalDirectoryTab: React.FC = () => {
       {/* Edit Staff Modal */}
       {editingContact && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Edit Staff Contact</h3>
               <button onClick={() => setEditingContact(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -332,7 +332,7 @@ export const InternalDirectoryTab: React.FC = () => {
                   required
                   value={editingContact.name}
                   onChange={e => setEditingContact({ ...editingContact, name: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -343,7 +343,7 @@ export const InternalDirectoryTab: React.FC = () => {
                   required
                   value={editingContact.role}
                   onChange={e => setEditingContact({ ...editingContact, role: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -354,7 +354,7 @@ export const InternalDirectoryTab: React.FC = () => {
                     type="text"
                     value={editingContact.title || ''}
                     onChange={e => setEditingContact({ ...editingContact, title: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
 
@@ -364,7 +364,7 @@ export const InternalDirectoryTab: React.FC = () => {
                     type="text"
                     value={editingContact.organization || ''}
                     onChange={e => setEditingContact({ ...editingContact, organization: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -376,7 +376,7 @@ export const InternalDirectoryTab: React.FC = () => {
                     type="email"
                     value={editingContact.email}
                     onChange={e => setEditingContact({ ...editingContact, email: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
 

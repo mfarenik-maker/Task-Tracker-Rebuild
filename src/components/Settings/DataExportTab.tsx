@@ -56,7 +56,7 @@ export const DataExportTab: React.FC = () => {
       {/* Export Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Projects Register Excel (.xlsx) - Highlighted */}
-        <div className="bg-white dark:bg-[#0b1222] border-2 border-emerald-500/30 rounded-xl p-4.5 shadow-xs flex flex-col justify-between space-y-4 relative overflow-hidden">
+        <div className="bg-surface dark:bg-surface border-2 border-emerald-500/30 rounded-xl p-4.5 shadow-xs flex flex-col justify-between space-y-4 relative overflow-hidden">
           <div className="absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-bl-lg tracking-wider">
             Excel (.xlsx)
           </div>
@@ -83,7 +83,7 @@ export const DataExportTab: React.FC = () => {
         </div>
 
         {/* Customer Portfolio CSV */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4.5 shadow-2xs flex flex-col justify-between space-y-4">
+        <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-4.5 shadow-2xs flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center space-x-2 text-slate-900 dark:text-white mb-1.5">
               <FileSpreadsheet className="w-5 h-5 text-blue-600 dark:text-blue-400" />
@@ -108,7 +108,7 @@ export const DataExportTab: React.FC = () => {
         </div>
 
         {/* Projects Register CSV */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4.5 shadow-2xs flex flex-col justify-between space-y-4">
+        <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-4.5 shadow-2xs flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center space-x-2 text-slate-900 dark:text-white mb-1.5">
               <FolderKanban className="w-5 h-5 text-amber-600 dark:text-amber-400" />
@@ -133,7 +133,7 @@ export const DataExportTab: React.FC = () => {
         </div>
 
         {/* Complete Database JSON */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4.5 shadow-2xs flex flex-col justify-between space-y-4">
+        <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-4.5 shadow-2xs flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center space-x-2 text-slate-900 dark:text-white mb-1.5">
               <FileJson className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -172,7 +172,7 @@ export const DataExportTab: React.FC = () => {
 
         <button
           onClick={handleReset}
-          className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg flex items-center space-x-1 shrink-0 self-start sm:self-auto"
+          className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg flex items-center space-x-1 shrink-0 self-start sm:self-auto"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Reset Sample Data</span>

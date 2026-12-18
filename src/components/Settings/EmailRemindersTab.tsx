@@ -175,7 +175,7 @@ export const EmailRemindersTab: React.FC = () => {
             }`}
           >
             <span
-              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface shadow-md ring-0 transition duration-200 ease-in-out ${
                 reminderSettings.enabled ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
@@ -214,7 +214,7 @@ export const EmailRemindersTab: React.FC = () => {
             <button
               onClick={handleSendTest}
               disabled={isSendingTest}
-              className="bg-white dark:bg-slate-800 border border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-slate-700 px-3 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 shrink-0 self-start sm:self-auto"
+              className="bg-surface dark:bg-slate-800 border border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-slate-700 px-3 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 shrink-0 self-start sm:self-auto"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retry</span>
@@ -242,7 +242,7 @@ export const EmailRemindersTab: React.FC = () => {
       )}
 
       {/* Secret Flow URL Card */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs space-y-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <Lock className="w-4 h-4 text-amber-500" />
@@ -266,7 +266,7 @@ export const EmailRemindersTab: React.FC = () => {
               value={flowUrl}
               onChange={e => setFlowUrl(e.target.value)}
               placeholder="https://prod-XX.westus.logic.azure.com:443/workflows/.../triggers/manual/paths/invoke?api-version=2016-06-01..."
-              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg pl-3 pr-20 py-2 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900"
+              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg pl-3 pr-20 py-2 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-900"
             />
             <div className="absolute right-2 top-1.5 flex items-center space-x-1">
               <button
@@ -331,7 +331,7 @@ export const EmailRemindersTab: React.FC = () => {
       </div>
 
       {/* Reminder Options Card */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs space-y-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs space-y-4">
         <h4 className="text-sm font-bold text-slate-900 dark:text-white">
           Data Minimization & Digest Preferences
         </h4>
@@ -402,7 +402,7 @@ export const EmailRemindersTab: React.FC = () => {
                   reminderSendTime: e.target.value || '08:00',
                 })
               }
-              className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 shrink-0"
+              className="bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 shrink-0"
             />
           </div>
 
@@ -460,7 +460,7 @@ export const EmailRemindersTab: React.FC = () => {
       </div>
 
       {/* Action Buttons & Manual Triggers */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs space-y-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -476,7 +476,7 @@ export const EmailRemindersTab: React.FC = () => {
             <button
               onClick={handleSendTest}
               disabled={isSendingTest || isSendingDigest || !flowUrl}
-              className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 shadow-2xs transition-all active:scale-95 disabled:opacity-50"
+              className="bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 shadow-2xs transition-all active:scale-95 disabled:opacity-50"
               title="Dispatches fake sample payload to verify flow delivery"
             >
               {isSendingTest ? (

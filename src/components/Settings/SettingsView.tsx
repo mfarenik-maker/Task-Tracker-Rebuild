@@ -53,7 +53,7 @@ export const SettingsView: React.FC = () => {
       </div>
 
       {/* Main Settings Card */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden transition-colors">
+      <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden transition-colors">
         {/* Navigation Tabs Bar */}
         <div className="flex border-b border-slate-200/80 dark:border-slate-800 px-4 space-x-1 sm:space-x-3 overflow-x-auto scrollbar-none bg-slate-50/50 dark:bg-slate-900/60">
           <button

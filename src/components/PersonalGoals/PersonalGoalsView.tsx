@@ -121,7 +121,7 @@ export const PersonalGoalsView: React.FC = () => {
   return (
     <div className="space-y-6 animate-in fade-in duration-150">
       {/* Top Banner & Header */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center space-x-2.5">
             <div
@@ -159,7 +159,7 @@ export const PersonalGoalsView: React.FC = () => {
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {/* Total Goals Card */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+        <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Goals</span>
             <Target className="w-4 h-4 text-slate-400" />
@@ -173,7 +173,7 @@ export const PersonalGoalsView: React.FC = () => {
         </div>
 
         {/* Task Completion Rate Card */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+        <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
             <span className="text-[11px] font-bold uppercase tracking-wider">Task Progress</span>
             <CheckSquare className="w-4 h-4 text-emerald-500" />
@@ -187,7 +187,7 @@ export const PersonalGoalsView: React.FC = () => {
         </div>
 
         {/* External Resources Card */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+        <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
             <span className="text-[11px] font-bold uppercase tracking-wider">Resources Linked</span>
             <Link2 className="w-4 h-4 text-blue-500" />
@@ -201,7 +201,7 @@ export const PersonalGoalsView: React.FC = () => {
         </div>
 
         {/* Next Target Due Date Card */}
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs">
+        <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
             <span className="text-[11px] font-bold uppercase tracking-wider">Next Deadline</span>
             <Calendar className="w-4 h-4 text-amber-500" />
@@ -216,7 +216,7 @@ export const PersonalGoalsView: React.FC = () => {
       </div>
 
       {/* Filter, Search & Sort Bar */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 shadow-xs space-y-3">
+      <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 shadow-xs space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Status Tabs */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -232,7 +232,7 @@ export const PersonalGoalsView: React.FC = () => {
                 onClick={() => setSelectedStatus(tab.id)}
                 className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-all flex items-center space-x-1.5 ${
                   selectedStatus === tab.id
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
+                    ? 'bg-slate-900 text-white dark:bg-surface dark:text-slate-900 shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -240,7 +240,7 @@ export const PersonalGoalsView: React.FC = () => {
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                     selectedStatus === tab.id
-                      ? 'bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-900'
+                      ? 'bg-surface/20 text-white dark:bg-slate-900/20 dark:text-slate-900'
                       : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >
@@ -314,7 +314,7 @@ export const PersonalGoalsView: React.FC = () => {
 
       {/* Goal Cards Grid */}
       {sortedGoals.length === 0 ? (
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-12 text-center shadow-xs">
+        <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-2xl p-12 text-center shadow-xs">
           <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 border border-amber-200 dark:border-amber-800/60 flex items-center justify-center mx-auto mb-3">
             <Target className="w-6 h-6 stroke-[2]" />
           </div>

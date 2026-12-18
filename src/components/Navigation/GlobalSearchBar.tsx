@@ -209,9 +209,9 @@ export const GlobalSearchBar: React.FC = () => {
       {/* Search Input Bar */}
       <div
         style={isOpen ? { borderColor: theme.accentColor, boxShadow: `0 0 0 2px ${theme.accentColor}25` } : undefined}
-        className={`relative flex items-center w-full bg-slate-50/90 dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 focus-within:bg-white dark:focus-within:bg-slate-800 rounded-xl border transition-all duration-200 shadow-xs ${
+        className={`relative flex items-center w-full bg-slate-50/90 dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 focus-within:bg-surface dark:focus-within:bg-slate-800 rounded-xl border transition-all duration-200 shadow-xs ${
           isOpen
-            ? 'bg-white dark:bg-slate-800 shadow-md'
+            ? 'bg-surface dark:bg-slate-800 shadow-md'
             : 'border-slate-200/90 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600'
         }`}
       >
@@ -245,7 +245,7 @@ export const GlobalSearchBar: React.FC = () => {
               <X className="w-3.5 h-3.5" />
             </button>
           ) : (
-            <div className="hidden sm:flex items-center space-x-0.5 text-[10px] text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-1.5 py-0.5 rounded font-mono font-medium shadow-2xs">
+            <div className="hidden sm:flex items-center space-x-0.5 text-[10px] text-slate-400 dark:text-slate-500 bg-surface dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-1.5 py-0.5 rounded font-mono font-medium shadow-2xs">
               <span className="text-[9px]">⌘</span>K
             </div>
           )}
@@ -254,7 +254,7 @@ export const GlobalSearchBar: React.FC = () => {
 
       {/* Search Dropdown Modal */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#0b1222] rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden max-h-[82vh] flex flex-col animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-surface dark:bg-surface rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden max-h-[82vh] flex flex-col animate-in fade-in slide-in-from-top-2 duration-150">
           {/* Filter Chips Bar (when query is present) */}
           {cleanQuery && (
             <div className="p-2.5 bg-slate-50 dark:bg-slate-900/80 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
@@ -325,7 +325,7 @@ export const GlobalSearchBar: React.FC = () => {
                       <button
                         key={cust.id}
                         onClick={() => handleSelectCustomer(cust.id)}
-                        className="text-left p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-start space-x-2.5 group"
+                        className="text-left p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-surface dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-start space-x-2.5 group"
                       >
                         <div
                           className="w-7 h-7 rounded bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors shrink-0 mt-0.5"

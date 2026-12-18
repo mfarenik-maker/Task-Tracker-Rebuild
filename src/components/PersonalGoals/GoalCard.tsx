@@ -168,7 +168,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({ goal, onEdit, onDelete }) =>
   };
 
   return (
-    <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-xs group">
+    <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-xs group">
       <div>
         {/* Top Badges Row */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -292,7 +292,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({ goal, onEdit, onDelete }) =>
             <button
               type="button"
               onClick={() => setIsAddResourceOpen(true)}
-              className="px-2 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-[10px] flex items-center space-x-1 shadow-2xs transition-colors"
+              className="px-2 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-[10px] flex items-center space-x-1 shadow-2xs transition-colors"
             >
               <Plus className="w-3 h-3" />
               <span>Add Link</span>
@@ -309,7 +309,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({ goal, onEdit, onDelete }) =>
                 goal.resources.map(res => (
                   <div
                     key={res.id}
-                    className="p-2 rounded-lg bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-2 transition-all hover:border-blue-400/60"
+                    className="p-2 rounded-lg bg-surface dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-2 transition-all hover:border-blue-400/60"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center space-x-1.5">
@@ -386,7 +386,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({ goal, onEdit, onDelete }) =>
             <button
               type="button"
               onClick={() => setIsAddTaskOpen(true)}
-              className="px-2 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-[10px] flex items-center space-x-1 shadow-2xs transition-colors"
+              className="px-2 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-[10px] flex items-center space-x-1 shadow-2xs transition-colors"
             >
               <Plus className="w-3 h-3" />
               <span>Add Task</span>
@@ -406,7 +406,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({ goal, onEdit, onDelete }) =>
                     className={`p-2 rounded-lg border flex items-center justify-between gap-2 transition-all ${
                       task.isCompleted
                         ? 'bg-slate-100/70 dark:bg-slate-800/40 border-slate-200/60 dark:border-slate-800/60 opacity-80'
-                        : 'bg-white dark:bg-slate-800/90 border-slate-200/80 dark:border-slate-700/80'
+                        : 'bg-surface dark:bg-slate-800/90 border-slate-200/80 dark:border-slate-700/80'
                     }`}
                   >
                     <button

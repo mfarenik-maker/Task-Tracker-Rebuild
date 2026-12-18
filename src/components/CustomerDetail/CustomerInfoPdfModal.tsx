@@ -106,7 +106,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-4xl shadow-2xl text-slate-900 dark:text-white text-xs max-h-[92vh] flex flex-col overflow-hidden">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-4xl shadow-2xl text-slate-900 dark:text-white text-xs max-h-[92vh] flex flex-col overflow-hidden">
         {/* Header Bar */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 shrink-0 bg-slate-50/70 dark:bg-slate-900/60">
           <div className="flex items-center space-x-2.5">
@@ -132,7 +132,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
           <div className="flex items-center space-x-1.5">
             <button
               onClick={handleCopyTextBriefing}
-              className="p-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1 shadow-2xs transition-colors"
+              className="p-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1 shadow-2xs transition-colors"
               title="Copy clean text summary to clipboard"
             >
               {copiedBriefing ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -141,7 +141,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
 
             <button
               onClick={handlePrint}
-              className="p-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1 shadow-2xs transition-colors"
+              className="p-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1 shadow-2xs transition-colors"
               title="Print document or save via browser print"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -170,7 +170,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
         {/* Scrollable Printable 1-Pager Preview */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-100/80 dark:bg-slate-950/80">
           {/* Virtual 8.5" x 11" Paper Container */}
-          <div className="max-w-[780px] mx-auto bg-white text-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-md p-6 sm:p-8 space-y-4.5 print:p-0 print:border-none print:shadow-none">
+          <div className="max-w-[780px] mx-auto bg-surface text-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-md p-6 sm:p-8 space-y-4.5 print:p-0 print:border-none print:shadow-none">
             {/* Top Decorative Header Strip */}
             <div className="w-full h-1 bg-amber-500 rounded-full mb-2" />
 
@@ -386,7 +386,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
                       </tr>
                     ) : (
                       siteTeam.map((member, idx) => (
-                        <tr key={member.id} className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'}>
+                        <tr key={member.id} className={idx % 2 === 0 ? 'bg-surface' : 'bg-slate-50/60'}>
                           <td className="py-1.5 px-3 font-bold text-slate-900">{member.name}</td>
                           <td className="py-1.5 px-3 text-slate-700">{member.role}</td>
                           <td className="py-1.5 px-3">

@@ -79,7 +79,7 @@ export const MeetingTemplatesTab: React.FC = () => {
         <div className="flex items-center space-x-2 shrink-0">
           <button
             onClick={() => setIsResetConfirmOpen(true)}
-            className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs transition-colors"
+            className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Library Defaults</span>
@@ -165,7 +165,7 @@ export const MeetingTemplatesTab: React.FC = () => {
           return (
             <div
               key={tmpl.id}
-              className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs hover:shadow-xs transition-shadow flex flex-col justify-between group"
+              className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-2xs hover:shadow-xs transition-shadow flex flex-col justify-between group"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -253,7 +253,7 @@ export const MeetingTemplatesTab: React.FC = () => {
       {/* Add Template Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-xl p-6 shadow-xl text-slate-900 dark:text-white text-xs my-8">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-xl p-6 shadow-xl text-slate-900 dark:text-white text-xs my-8">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <div className="flex items-center space-x-2">
                 <div
@@ -303,7 +303,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                     name="name"
                     required
                     placeholder="e.g. Compressed Air Deep Dive Agenda"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
 
@@ -312,7 +312,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                   <select
                     name="category"
                     defaultValue="energy_team"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   >
                     {MEETING_CATEGORIES.map(cat => (
                       <option key={cat.id} value={cat.id}>
@@ -331,7 +331,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                     name="defaultTitle"
                     required
                     placeholder="e.g. Coaching Call - Compressed Air Review"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
                 <div>
@@ -343,7 +343,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                     step={15}
                     min={15}
                     max={240}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -354,7 +354,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                   type="text"
                   name="description"
                   placeholder="e.g. Standard monthly discussion focused on compressed air leak repair logs and demand controls."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -365,7 +365,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                   required
                   rows={4}
                   placeholder={`1. Safety & Production Constraints\n2. Compressor sequencing & pressure bands\n3. Leak survey progress & tagging\n4. Next actions`}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -375,7 +375,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                   name="defaultNotesTemplate"
                   rows={3}
                   placeholder={`Key technical observations:\n• Pressure setpoints:\n• Air receiver capacity:\n• Maintenance obstacles:`}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -385,7 +385,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                   name="defaultActionItems"
                   rows={2}
                   placeholder={`Log compressor baseline amps over weekend shutdown\nDistribute ultrasonic leak detector to maintenance lead`}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -413,7 +413,7 @@ export const MeetingTemplatesTab: React.FC = () => {
       {/* Edit Template Modal */}
       {editingTemplate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-xl p-6 shadow-xl text-slate-900 dark:text-white text-xs my-8">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-xl p-6 shadow-xl text-slate-900 dark:text-white text-xs my-8">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <div className="flex items-center space-x-2">
                 <div
@@ -445,7 +445,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                     required
                     value={editingTemplate.name}
                     onChange={e => setEditingTemplate({ ...editingTemplate, name: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
 
@@ -456,7 +456,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                     onChange={e =>
                       setEditingTemplate({ ...editingTemplate, category: e.target.value as MeetingType })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   >
                     {MEETING_CATEGORIES.map(cat => (
                       <option key={cat.id} value={cat.id}>
@@ -475,7 +475,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                     required
                     value={editingTemplate.defaultTitle}
                     onChange={e => setEditingTemplate({ ...editingTemplate, defaultTitle: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
                 <div>
@@ -492,7 +492,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                         estimatedDurationMinutes: Number(e.target.value) || 60,
                       })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -503,7 +503,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                   type="text"
                   value={editingTemplate.description || ''}
                   onChange={e => setEditingTemplate({ ...editingTemplate, description: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -514,7 +514,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                   required
                   value={editingTemplate.agenda}
                   onChange={e => setEditingTemplate({ ...editingTemplate, agenda: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -526,7 +526,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                   onChange={e =>
                     setEditingTemplate({ ...editingTemplate, defaultNotesTemplate: e.target.value })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -544,7 +544,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                         .filter(Boolean),
                     })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 

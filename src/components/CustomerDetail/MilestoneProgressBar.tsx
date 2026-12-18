@@ -67,7 +67,7 @@ export const MilestoneProgressBar: React.FC<MilestoneProgressBarProps> = ({
           ? 'text-white border-slate-800 shadow-md'
           : isSubtleMode
           ? 'bg-slate-50/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-800'
-          : 'bg-white dark:bg-[#0f172a] text-slate-800 dark:text-slate-100 border-slate-200/90 dark:border-slate-800'
+          : 'bg-surface dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200/90 dark:border-slate-800'
       }`}
       style={isContrastMode ? { backgroundColor: theme.primaryColor } : undefined}
     >
@@ -193,8 +193,8 @@ export const MilestoneProgressBar: React.FC<MilestoneProgressBarProps> = ({
               const isDelayed = el.status === 'delayed';
 
               let cardStyle = isContrastMode
-                ? 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10'
-                : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600';
+                ? 'bg-surface/5 text-slate-300 border-white/10 hover:bg-surface/10'
+                : 'bg-surface dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600';
               let iconNode = <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />;
 
               if (isDone) {
@@ -313,7 +313,7 @@ export const MilestoneProgressBar: React.FC<MilestoneProgressBarProps> = ({
             onClick={() => onNavigateToTab?.('meetings')}
             className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg transition-colors border ${
               isContrastMode
-                ? 'bg-white/10 hover:bg-white/15 text-white border-white/10'
+                ? 'bg-surface/10 hover:bg-surface/15 text-white border-white/10'
                 : 'bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
             }`}
           >

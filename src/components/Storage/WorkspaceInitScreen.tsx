@@ -122,31 +122,31 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 font-sans">
-      <div className="w-full max-w-2xl bg-slate-900/95 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 backdrop-blur-md space-y-6">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-center items-center p-4 sm:p-6 font-sans">
+      <div className="w-full max-w-2xl bg-surface/95 border border-slate-200 rounded-2xl shadow-2xl p-6 sm:p-8 backdrop-blur-md space-y-6">
         {/* Header Icon */}
         <div className="flex items-center space-x-3">
-          <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-lg shadow-amber-500/10 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 shadow-lg shadow-amber-900/10 shrink-0">
             <FolderPlus className="w-6 h-6 stroke-[2.2]" />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
               Initialize your SEM Workspace
             </h1>
-            <p className="text-xs text-slate-400 font-medium">
-              Data Folder: <span className="text-amber-400 font-mono font-semibold">{folderName}</span>
+            <p className="text-xs text-slate-500 font-medium">
+              Data Folder: <span className="text-amber-700 font-mono font-semibold">{folderName}</span>
             </p>
           </div>
         </div>
 
         {/* Informational Message */}
-        <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 space-y-2">
+        <div className="bg-slate-100/70 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-2">
           <p className="leading-relaxed">
             Connected to your selected folder, but no active database file (
-            <code className="text-amber-300 font-mono text-[11px]">sem-coach-data.json</code>) was
+            <code className="text-amber-700 font-mono text-[11px]">sem-coach-data.json</code>) was
             found.
           </p>
-          <p className="text-slate-400 text-[11px] leading-relaxed">
+          <p className="text-slate-500 text-[11px] leading-relaxed">
             Choose how you would like to start your workspace. The file will only be created on disk
             once you confirm below.
           </p>
@@ -160,28 +160,28 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
             onClick={() => setSelectedChoice('empty')}
             className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
               selectedChoice === 'empty'
-                ? 'bg-amber-500/15 border-amber-500 shadow-lg shadow-amber-500/10'
-                : 'bg-slate-950/40 border-slate-800 hover:border-slate-700'
+                ? 'bg-amber-100 border-amber-300 shadow-lg shadow-amber-900/10'
+                : 'bg-slate-100/40 border-slate-200 hover:border-slate-300'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-amber-400">
+              <div className="w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center text-amber-700">
                 <FileSpreadsheet className="w-4 h-4" />
               </div>
               <div
                 className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                   selectedChoice === 'empty'
-                    ? 'border-amber-500 bg-amber-500'
-                    : 'border-slate-600'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]'
+                    : 'border-slate-300'
                 }`}
               >
                 {selectedChoice === 'empty' && (
-                  <div className="w-1.5 h-1.5 rounded-full bg-slate-950" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-50" />
                 )}
               </div>
             </div>
-            <div className="font-bold text-sm text-white mb-1">Start Empty</div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <div className="font-bold text-sm text-slate-900 mb-1">Start Empty</div>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
               Creates a clean database with standard SEM milestone templates and 0 customer records.
             </p>
           </button>
@@ -192,28 +192,28 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
             onClick={() => setSelectedChoice('sample')}
             className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
               selectedChoice === 'sample'
-                ? 'bg-amber-500/15 border-amber-500 shadow-lg shadow-amber-500/10'
-                : 'bg-slate-950/40 border-slate-800 hover:border-slate-700'
+                ? 'bg-amber-100 border-amber-300 shadow-lg shadow-amber-900/10'
+                : 'bg-slate-100/40 border-slate-200 hover:border-slate-300'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-amber-400">
+              <div className="w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center text-amber-700">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div
                 className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                   selectedChoice === 'sample'
-                    ? 'border-amber-500 bg-amber-500'
-                    : 'border-slate-600'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]'
+                    : 'border-slate-300'
                 }`}
               >
                 {selectedChoice === 'sample' && (
-                  <div className="w-1.5 h-1.5 rounded-full bg-slate-950" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-50" />
                 )}
               </div>
             </div>
-            <div className="font-bold text-sm text-white mb-1">Load Sample Data</div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <div className="font-bold text-sm text-slate-900 mb-1">Load Sample Data</div>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
               Prepopulates demonstration energy facilities, M&amp;V models, and projects to explore SEM workflows.
             </p>
           </button>
@@ -227,30 +227,30 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
             }}
             className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
               selectedChoice === 'import_json'
-                ? 'bg-amber-500/15 border-amber-500 shadow-lg shadow-amber-500/10'
-                : 'bg-slate-950/40 border-slate-800 hover:border-slate-700'
+                ? 'bg-amber-100 border-amber-300 shadow-lg shadow-amber-900/10'
+                : 'bg-slate-100/40 border-slate-200 hover:border-slate-300'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-amber-400">
+              <div className="w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center text-amber-700">
                 <Upload className="w-4 h-4" />
               </div>
               <div
                 className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                   selectedChoice === 'import_json'
-                    ? 'border-amber-500 bg-amber-500'
-                    : 'border-slate-600'
+                    ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]'
+                    : 'border-slate-300'
                 }`}
               >
                 {selectedChoice === 'import_json' && (
-                  <div className="w-1.5 h-1.5 rounded-full bg-slate-950" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-50" />
                 )}
               </div>
             </div>
-            <div className="font-bold text-sm text-white mb-1">Import from JSON File</div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <div className="font-bold text-sm text-slate-900 mb-1">Import from JSON File</div>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
               {importedFileName ? (
-                <span className="text-emerald-400 font-semibold truncate block">
+                <span className="text-emerald-700 font-semibold truncate block">
                   ✓ {importedFileName} ({importedJsonPayload?.customers.length || 0} sites)
                 </span>
               ) : (
@@ -273,28 +273,28 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
               onClick={() => setSelectedChoice('import_legacy')}
               className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                 selectedChoice === 'import_legacy'
-                  ? 'bg-amber-500/15 border-amber-500 shadow-lg shadow-amber-500/10'
-                  : 'bg-slate-950/40 border-slate-800 hover:border-slate-700'
+                  ? 'bg-amber-100 border-amber-300 shadow-lg shadow-amber-900/10'
+                  : 'bg-slate-100/40 border-slate-200 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-amber-400">
+                <div className="w-8 h-8 rounded-lg bg-slate-200 flex items-center justify-center text-amber-700">
                   <Database className="w-4 h-4" />
                 </div>
                 <div
                   className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                     selectedChoice === 'import_legacy'
-                      ? 'border-amber-500 bg-amber-500'
-                      : 'border-slate-600'
+                      ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]'
+                      : 'border-slate-300'
                   }`}
                 >
                   {selectedChoice === 'import_legacy' && (
-                    <div className="w-1.5 h-1.5 rounded-full bg-slate-950" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-slate-50" />
                   )}
                 </div>
               </div>
-              <div className="font-bold text-sm text-white mb-1">Import Browser Data</div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+              <div className="font-bold text-sm text-slate-900 mb-1">Import Browser Data</div>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
                 Found existing records in browser storage. Migrate them into your folder file and purge browser cache.
               </p>
             </button>
@@ -302,22 +302,22 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
         </div>
 
         {importError && (
-          <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-800 text-rose-300 text-xs">
+          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
             {importError}
           </div>
         )}
 
         {/* Optional Local Encryption Option */}
-        <div className="p-4 rounded-xl bg-slate-950/50 border border-slate-800 space-y-3">
-          <label className="flex items-center space-x-2 text-xs font-semibold text-slate-200 cursor-pointer">
+        <div className="p-4 rounded-xl bg-slate-100/50 border border-slate-200 space-y-3">
+          <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer">
             <input
               type="checkbox"
               checked={enableEncryption}
               onChange={e => setEnableEncryption(e.target.checked)}
-              className="rounded border-slate-750 text-amber-500 focus:ring-amber-400"
+              className="rounded border-slate-200 text-amber-700 focus:ring-amber-500"
             />
             <span className="flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-amber-400" />
+              <Lock className="w-3.5 h-3.5 text-amber-700" />
               <span>Encrypt this file with a passphrase (AES-GCM-256)</span>
             </span>
           </label>
@@ -326,19 +326,19 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
             <div className="pt-2 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Passphrase (min 8 chars)</label>
+                  <label className="block text-[11px] text-slate-500 mb-1">Passphrase (min 8 chars)</label>
                   <div className="relative">
                     <input
                       type={showPassphrase ? 'text' : 'password'}
                       value={passphrase}
                       onChange={e => setPassphrase(e.target.value)}
                       placeholder="Enter passphrase..."
-                      className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 pr-8 py-2 text-xs text-white"
+                      className="w-full bg-surface border border-slate-300 rounded-lg px-3 pr-8 py-2 text-xs text-slate-900"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassphrase(!showPassphrase)}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500"
                     >
                       {showPassphrase ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -346,22 +346,22 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-slate-400 mb-1">Confirm Passphrase</label>
+                  <label className="block text-[11px] text-slate-500 mb-1">Confirm Passphrase</label>
                   <input
                     type={showPassphrase ? 'text' : 'password'}
                     value={confirmPassphrase}
                     onChange={e => setConfirmPassphrase(e.target.value)}
                     placeholder="Confirm passphrase..."
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                    className="w-full bg-surface border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900"
                   />
                 </div>
               </div>
 
               {passphraseError && (
-                <p className="text-[11px] text-rose-400 font-medium">{passphraseError}</p>
+                <p className="text-[11px] text-rose-700 font-medium">{passphraseError}</p>
               )}
 
-              <p className="text-[10px] text-amber-400/90 leading-relaxed">
+              <p className="text-[10px] text-amber-700 leading-relaxed">
                 Notice: When encryption is enabled, all data sections are sealed. A forgotten passphrase cannot be recovered.
               </p>
             </div>
@@ -373,7 +373,7 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
           type="button"
           onClick={handleConfirm}
           disabled={isInitializing}
-          className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-linear-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 text-slate-950 shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 transition-all transform active:scale-98 cursor-pointer"
+          className="w-full py-3.5 px-4 rounded-full font-bold text-sm bg-[var(--brand-primary)] hover:opacity-90 disabled:opacity-60 text-white shadow-lg shadow-amber-900/10 flex items-center justify-center gap-2 transition-all transform active:scale-98 cursor-pointer"
         >
           {isInitializing ? (
             <>
@@ -400,7 +400,7 @@ export const WorkspaceInitScreen: React.FC<WorkspaceInitScreenProps> = ({
 
         <div className="text-center">
           <p className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5">
-            <Shield className="w-3.5 h-3.5 text-emerald-400" />
+            <Shield className="w-3.5 h-3.5 text-emerald-700" />
             <span>Files are written locally with zero network calls</span>
           </p>
         </div>

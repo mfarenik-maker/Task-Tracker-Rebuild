@@ -98,12 +98,12 @@ export const Sidebar: React.FC = () => {
   }
 
   return (
-    <aside className="w-64 bg-white dark:bg-[#0b1222] text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800/80 flex flex-col justify-between shrink-0 min-h-screen sticky top-0 h-screen z-20 select-none shadow-[1px_0_4px_rgba(0,0,0,0.02)] transition-colors duration-200 relative">
+    <aside className="w-64 bg-surface dark:bg-surface text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800/80 flex flex-col justify-between shrink-0 min-h-screen sticky top-0 h-screen z-20 select-none shadow-[1px_0_4px_rgba(0,0,0,0.02)] transition-colors duration-200 relative">
       {/* Arrow Button on the Outside Edge to Hide Sidebar */}
       <button
         type="button"
         onClick={toggleSidebar}
-        className="absolute -right-3.5 top-20 z-40 w-7 h-7 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-amber-500/80 dark:hover:border-amber-400 shadow-md hover:shadow-lg flex items-center justify-center text-slate-600 hover:text-amber-600 dark:text-slate-300 dark:hover:text-amber-400 transition-all hover:scale-110 active:scale-95 cursor-pointer group"
+        className="absolute -right-3.5 top-20 z-40 w-7 h-7 rounded-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-amber-500/80 dark:hover:border-amber-400 shadow-md hover:shadow-lg flex items-center justify-center text-slate-600 hover:text-amber-600 dark:text-slate-300 dark:hover:text-amber-400 transition-all hover:scale-110 active:scale-95 cursor-pointer group"
         title="Click arrow to hide sidebar (Ctrl+B)"
         aria-label="Click arrow to hide sidebar"
       >
@@ -116,7 +116,7 @@ export const Sidebar: React.FC = () => {
         <div className="p-3.5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center space-x-2.5 min-w-0">
             <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center font-black shadow-sm transition-colors shrink-0"
+              className="w-9 h-9 rounded-full flex items-center justify-center font-black shadow-sm transition-colors shrink-0"
               style={{ backgroundColor: theme.primaryColor, color: theme.accentColor }}
             >
               <Zap className="w-5 h-5 fill-current" />
@@ -453,7 +453,7 @@ export const Sidebar: React.FC = () => {
         {/* Quick Dark Mode Toggle Button */}
         <button
           onClick={toggleThemeMode}
-          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs"
+          className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-surface dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs"
           title={`Switch to ${theme.mode === 'dark' ? 'Light' : 'Dark'} mode`}
         >
           <div className="flex items-center space-x-2">

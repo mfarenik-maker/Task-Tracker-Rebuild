@@ -488,7 +488,7 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(
     // Clean textarea styling that seamlessly pairs with the toolbar
     const textareaBaseClass =
       className ||
-      'w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-b-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-amber-500 focus:bg-white dark:focus:bg-slate-800 text-xs leading-relaxed';
+      'w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-b-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-amber-500 focus:bg-surface dark:focus:bg-slate-800 text-xs leading-relaxed';
 
     // Ensure top corners are rounded if alone, but flat when toolbar is attached
     const combinedTextareaClass = textareaBaseClass

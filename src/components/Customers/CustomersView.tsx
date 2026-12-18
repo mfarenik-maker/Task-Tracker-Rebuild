@@ -127,7 +127,7 @@ export const CustomersView: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white dark:bg-[#0b1222] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors">
+      <div className="bg-surface dark:bg-surface p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors">
         {/* Cohort Tabs */}
         <div className="flex items-center space-x-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           {cohortTabs.map(cohort => {
@@ -207,7 +207,7 @@ export const CustomersView: React.FC = () => {
               <div
                 key={customer.id}
                 onClick={() => setSelectedCustomerId(customer.id)}
-                className="bg-white dark:bg-[#0b1222] hover:bg-slate-50/50 dark:hover:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-xl p-5 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
+                className="bg-surface dark:bg-surface hover:bg-slate-50/50 dark:hover:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-xl p-5 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
               >
                 <div>
                   {/* Top Badges */}
@@ -348,7 +348,7 @@ export const CustomersView: React.FC = () => {
           })}
         </div>
       ) : (
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-12 text-center transition-colors">
+        <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-12 text-center transition-colors">
           <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-400 mb-3">
             <Building2 className="w-6 h-6" />
           </div>

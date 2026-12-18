@@ -308,7 +308,7 @@ export const SecurityVaultTab: React.FC = () => {
       )}
 
       {/* SECTION 1: Local Data Folder Status & Verified Properties */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 gap-2">
           <div className="flex items-center space-x-2">
             <HardDrive className="w-4 h-4 text-amber-500" />
@@ -476,7 +476,7 @@ export const SecurityVaultTab: React.FC = () => {
       </div>
 
       {/* SECTION 2: Optional Encryption Configuration */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center space-x-2">
             <Lock className="w-4 h-4 text-amber-500" />
@@ -575,7 +575,7 @@ export const SecurityVaultTab: React.FC = () => {
       </div>
 
       {/* SECTION 3: Rolling Backups (backups/ folder) */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center space-x-2">
             <History className="w-4 h-4 text-amber-500" />
@@ -651,7 +651,7 @@ export const SecurityVaultTab: React.FC = () => {
       {/* Restore Backup Confirmation Modal */}
       {selectedBackupToRestore && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <div className="bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-start space-x-3">
               <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 shrink-0">
                 <ShieldAlert className="w-6 h-6" />
@@ -699,7 +699,7 @@ export const SecurityVaultTab: React.FC = () => {
       )}
 
       {/* SECTION 4: Coach Profile & Desktop Outlook Notifications */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center space-x-2">
             <Mail className="w-4 h-4 text-amber-500" />
@@ -736,7 +736,7 @@ export const SecurityVaultTab: React.FC = () => {
                 setCoachProfile(prev => ({ ...prev, name: val, initials: calcInitials || prev.initials }));
               }}
               placeholder="e.g. SEM Coach"
-              className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-xs font-semibold"
+              className="w-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-xs font-semibold"
             />
           </div>
 
@@ -755,7 +755,7 @@ export const SecurityVaultTab: React.FC = () => {
                 }))
               }
               placeholder="SC"
-              className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-xs font-bold uppercase tracking-wider text-center"
+              className="w-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-xs font-bold uppercase tracking-wider text-center"
             />
           </div>
 
@@ -773,7 +773,7 @@ export const SecurityVaultTab: React.FC = () => {
                 }))
               }
               placeholder="Lead SEM Coach"
-              className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-xs"
+              className="w-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-xs"
             />
           </div>
         </div>
@@ -817,7 +817,7 @@ export const SecurityVaultTab: React.FC = () => {
       </div>
 
       {/* SECTION 5: Encrypted Archive (.semvault) Export & Restore */}
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+      <div className="bg-surface dark:bg-surface border border-slate-200/90 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center space-x-2">
             <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -922,7 +922,7 @@ export const SecurityVaultTab: React.FC = () => {
                     {selectedVaultFile ? selectedVaultFile.name : 'Choose .semvault file...'}
                   </span>
                 </div>
-                <span className="bg-white dark:bg-slate-700 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-600 text-[10px] font-bold text-slate-600 dark:text-slate-300 shrink-0">
+                <span className="bg-surface dark:bg-slate-700 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-600 text-[10px] font-bold text-slate-600 dark:text-slate-300 shrink-0">
                   Browse
                 </span>
               </div>

@@ -139,7 +139,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
           {siteMeetings.map(mtg => (
             <div
               key={mtg.id}
-              className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-4.5 shadow-2xs space-y-3 transition-colors"
+              className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4.5 shadow-2xs space-y-3 transition-colors"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
                 <div>
@@ -247,7 +247,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
       {/* Add Meeting Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-xl p-6 shadow-xl text-slate-900 text-xs my-8">
+          <div className="bg-surface border border-slate-200 rounded-2xl w-full max-w-xl p-6 shadow-xl text-slate-900 text-xs my-8">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div className="flex items-center space-x-2">
                 <div className="p-2 bg-amber-50 rounded-lg text-amber-600">
@@ -290,7 +290,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                 <select
                   value={selectedTemplateId}
                   onChange={e => handleApplyTemplate(e.target.value)}
-                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 shadow-2xs focus:outline-none focus:border-amber-500"
+                  className="w-full bg-surface border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 shadow-2xs focus:outline-none focus:border-amber-500"
                 >
                   <option value="">-- Select a standardized agenda template (optional) --</option>
                   {meetingTemplates.map(tmpl => (
@@ -301,7 +301,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                 </select>
               </div>
               {selectedTemplateId && (
-                <div className="text-[11px] text-slate-600 bg-white/80 p-2 rounded-lg border border-amber-200/50">
+                <div className="text-[11px] text-slate-600 bg-surface/80 p-2 rounded-lg border border-amber-200/50">
                   <span className="font-semibold text-amber-900">Applied template:</span>{' '}
                   {meetingTemplates.find(t => t.id === selectedTemplateId)?.description || 'Standard agenda and notes outline loaded into form below.'}
                 </div>
@@ -336,7 +336,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   value={addTitle}
                   onChange={e => setAddTitle(e.target.value)}
                   placeholder="e.g. Monthly Coaching Call - Treasure Hunt Prioritization"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -355,7 +355,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   <select
                     value={addType}
                     onChange={e => setAddType(e.target.value as MeetingType)}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs sm:text-sm"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface text-xs sm:text-sm"
                   >
                     {MEETING_CATEGORIES.map(cat => (
                       <option key={cat.id} value={cat.id}>
@@ -373,7 +373,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   placeholder="Kurt Lindqvist, Jordan Lee, Tyler Jensen"
                   value={addAttendees}
                   onChange={e => setAddAttendees(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -387,7 +387,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   value={addAgenda}
                   onChange={e => setAddAgenda(e.target.value)}
                   placeholder="1. Review baseline regression...&#10;2. Compressed air audit status..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -402,7 +402,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   value={addNotes}
                   onChange={e => setAddNotes(e.target.value)}
                   placeholder="Key technical findings, operational constraints, decisions made..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -416,7 +416,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   value={addActionItems}
                   onChange={e => setAddActionItems(e.target.value)}
                   placeholder="Jordan to email ultrasonic logger guide&#10;Kurt to lock in Kaizen dates"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -444,7 +444,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
       {/* Edit Meeting Modal */}
       {editingMeeting && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs my-8">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs my-8">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Edit Meeting Log</h3>
               <button onClick={() => setEditingMeeting(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -467,7 +467,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   required
                   value={editingMeeting.title}
                   onChange={e => setEditingMeeting({ ...editingMeeting, title: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -486,7 +486,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   <select
                     value={editingMeeting.type}
                     onChange={e => setEditingMeeting({ ...editingMeeting, type: e.target.value as MeetingType })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white text-xs sm:text-sm"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface text-xs sm:text-sm"
                   >
                     {MEETING_CATEGORIES.map(cat => (
                       <option key={cat.id} value={cat.id}>
@@ -508,7 +508,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                       attendees: e.target.value.split(',').map(s => s.trim()).filter(Boolean),
                     })
                   }
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -519,7 +519,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   value={editingMeeting.agenda || ''}
                   onChange={e => setEditingMeeting({ ...editingMeeting, agenda: e.target.value })}
                   placeholder="1. Review baseline regression...&#10;2. Compressed air audit status..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -530,7 +530,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   required
                   value={editingMeeting.notes}
                   onChange={e => setEditingMeeting({ ...editingMeeting, notes: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -545,7 +545,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                       actionItems: e.target.value.split('\n').map(s => s.trim()).filter(Boolean),
                     })
                   }
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 

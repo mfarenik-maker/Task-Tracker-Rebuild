@@ -262,7 +262,7 @@ export const ProgramTemplatesTab: React.FC = () => {
               setImportSourceTrack(otherTracks[0] || 'First Year');
               setIsImportModalOpen(true);
             }}
-            className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs"
+            className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs"
             title="Import elements from another track into current curriculum"
           >
             <Copy className="w-3.5 h-3.5" style={{ color: theme.accentColor }} />
@@ -272,7 +272,7 @@ export const ProgramTemplatesTab: React.FC = () => {
           {/* Reset Track Defaults Button */}
           <button
             onClick={() => setIsResetConfirmOpen(true)}
-            className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs"
+            className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Track Defaults</span>
@@ -286,7 +286,7 @@ export const ProgramTemplatesTab: React.FC = () => {
               setSourceTrackToCopy(selectedProgram || 'First Year');
               setIsAddTrackModalOpen(true);
             }}
-            className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs"
+            className="bg-surface dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 shadow-2xs"
           >
             <Plus className="w-3.5 h-3.5" style={{ color: theme.accentColor }} />
             <span>New Program Track</span>
@@ -363,7 +363,7 @@ export const ProgramTemplatesTab: React.FC = () => {
       {/* Elements List with Drag & Drop */}
       <div className="space-y-2.5">
         {currentElements.length === 0 ? (
-          <div className="bg-white dark:bg-[#0b1222] border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 text-center space-y-3">
+          <div className="bg-surface dark:bg-surface border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 text-center space-y-3">
             <Layers className="w-8 h-8 mx-auto text-slate-400" />
             <h4 className="font-bold text-sm text-slate-800 dark:text-slate-200">No template elements yet in {selectedProgram}</h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
@@ -405,7 +405,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                 onDragOver={e => handleDragOver(e, index)}
                 onDrop={e => handleDrop(e, index)}
                 onDragEnd={handleDragEnd}
-                className={`bg-white dark:bg-[#0b1222] border rounded-xl p-3 sm:p-3.5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-2xs ${
+                className={`bg-surface dark:bg-surface border rounded-xl p-3 sm:p-3.5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-2xs ${
                   isDragging
                     ? 'opacity-40 scale-[0.99] border-dashed border-amber-500 bg-amber-50/20 dark:bg-amber-950/20'
                     : isDragOver
@@ -515,7 +515,7 @@ export const ProgramTemplatesTab: React.FC = () => {
       {/* Add Element to Template Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 Add Template Element to {selectedProgram}
@@ -553,7 +553,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                   name="name"
                   required
                   placeholder="e.g. Energy Management Assessment (EMA)"
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -562,7 +562,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                   <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Type</label>
                   <select
                     name="type"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   >
                     <option value="workshop">Cohort Workshop</option>
                     <option value="milestone">Core Milestone</option>
@@ -581,7 +581,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                     name="relativeSchedule"
                     required
                     placeholder="e.g. Month 2 or Week 6"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -591,7 +591,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                   <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Mandatory?</label>
                   <select
                     name="isMandatory"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   >
                     <option value="true">Yes, Mandatory</option>
                     <option value="false">No, Recommended</option>
@@ -607,7 +607,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                   name="defaultNotes"
                   rows={2}
                   placeholder="e.g. Baseline interviews with plant manager, facilities, and maintenance."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -635,7 +635,7 @@ export const ProgramTemplatesTab: React.FC = () => {
       {/* Edit Element Modal */}
       {editingTemplate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Configure Template Element</h3>
               <button onClick={() => setEditingTemplate(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -658,7 +658,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                   required
                   value={editingTemplate.name}
                   onChange={e => setEditingTemplate({ ...editingTemplate, name: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -668,7 +668,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                   <select
                     value={editingTemplate.type}
                     onChange={e => setEditingTemplate({ ...editingTemplate, type: e.target.value as ElementType })}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   >
                     <option value="workshop">Cohort Workshop</option>
                     <option value="milestone">Core Milestone</option>
@@ -687,7 +687,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                     onChange={e =>
                       setEditingTemplate({ ...editingTemplate, relativeSchedule: e.target.value })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -703,7 +703,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                         isMandatory: e.target.value === 'true',
                       })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   >
                     <option value="true">Yes, Mandatory</option>
                     <option value="false">No, Recommended</option>
@@ -718,7 +718,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                     onChange={e =>
                       setEditingTemplate({ ...editingTemplate, order: Number(e.target.value) || 1 })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -731,7 +731,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                   onChange={e =>
                     setEditingTemplate({ ...editingTemplate, defaultNotes: e.target.value })
                   }
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -773,7 +773,7 @@ export const ProgramTemplatesTab: React.FC = () => {
       {/* New Track Modal (with Copy Elements from Existing Track) */}
       {isAddTrackModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs max-h-[90vh] flex flex-col">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4 shrink-0">
               <div className="flex items-center space-x-2">
                 <div
@@ -804,7 +804,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                   placeholder="e.g. Summer Continuous Cohort or Mining & Metals Track"
                   value={newTrackName}
                   onChange={e => setNewTrackName(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -879,7 +879,7 @@ export const ProgramTemplatesTab: React.FC = () => {
                     <select
                       value={sourceTrackToCopy}
                       onChange={e => setSourceTrackToCopy(e.target.value)}
-                      className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-slate-900 dark:text-white font-medium text-xs focus:outline-none"
+                      className="bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-slate-900 dark:text-white font-medium text-xs focus:outline-none"
                     >
                       {availablePrograms.map(prog => {
                         const count = programTemplates.filter(t => t.program === prog).length;
@@ -942,8 +942,8 @@ export const ProgramTemplatesTab: React.FC = () => {
                                 onClick={() => toggleElement(el.id)}
                                 className={`flex items-center justify-between p-2 rounded-lg border text-[11px] cursor-pointer transition-colors ${
                                   isChecked
-                                    ? 'bg-white dark:bg-slate-800 border-amber-300 dark:border-amber-700/60'
-                                    : 'bg-white/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-60'
+                                    ? 'bg-surface dark:bg-slate-800 border-amber-300 dark:border-amber-700/60'
+                                    : 'bg-surface/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-60'
                                 }`}
                               >
                                 <div className="flex items-center space-x-2 min-w-0">
@@ -1004,7 +1004,7 @@ export const ProgramTemplatesTab: React.FC = () => {
       {/* Copy / Import Elements into Existing Track Modal */}
       {isImportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs max-h-[90vh] flex flex-col">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4 shrink-0">
               <div className="flex items-center space-x-2">
                 <div
@@ -1155,8 +1155,8 @@ export const ProgramTemplatesTab: React.FC = () => {
                             onClick={() => toggleElement(el.id)}
                             className={`flex items-center justify-between p-2 rounded-lg border text-[11px] cursor-pointer transition-colors ${
                               isChecked
-                                ? 'bg-white dark:bg-slate-800 border-amber-300 dark:border-amber-700/60'
-                                : 'bg-white/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-60'
+                                ? 'bg-surface dark:bg-slate-800 border-amber-300 dark:border-amber-700/60'
+                                : 'bg-surface/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-60'
                             }`}
                           >
                             <div className="flex items-center space-x-2 min-w-0">

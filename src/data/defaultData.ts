@@ -1450,8 +1450,26 @@ export interface ThemePresetOption {
 
 export const THEME_PRESETS: ThemePresetOption[] = [
   {
+    // Stored as 'emerald_green' so data files stay readable by earlier versions of the app.
+    id: 'emerald_green',
+    name: 'Calm Forest (Default)',
+    description: 'Soft ivory surfaces with deep forest green actions and sage highlights.',
+    primaryColor: '#0f5132',
+    accentColor: '#5a9f74',
+    accentLabel: 'Sage Green',
+  },
+  {
+    // Stored as 'indigo_teal' so data files stay readable by earlier versions of the app.
+    id: 'indigo_teal',
+    name: 'Calm Teal',
+    description: 'Warm sand surfaces with deep teal actions and soft aqua highlights.',
+    primaryColor: '#0e4f4f',
+    accentColor: '#3e8f8c',
+    accentLabel: 'Soft Teal',
+  },
+  {
     id: 'navy_amber',
-    name: 'Industrial Navy & Amber (Default)',
+    name: 'Industrial Navy & Amber (Classic)',
     description: 'Classic SEM engineering palette with deep naval blue headers and warm industrial amber accents.',
     primaryColor: '#0a192f',
     accentColor: '#f59e0b',
@@ -1464,14 +1482,6 @@ export const THEME_PRESETS: ThemePresetOption[] = [
     primaryColor: '#0f172a',
     accentColor: '#0284c7',
     accentLabel: 'Electric Blue',
-  },
-  {
-    id: 'emerald_green',
-    name: 'Clean Energy & Emerald',
-    description: 'Sustainability and energy-efficiency focus with deep forest green and vivid emerald.',
-    primaryColor: '#064e3b',
-    accentColor: '#10b981',
-    accentLabel: 'Emerald Green',
   },
   {
     id: 'bronze_ochre',
@@ -1489,20 +1499,15 @@ export const THEME_PRESETS: ThemePresetOption[] = [
     accentColor: '#f43f5e',
     accentLabel: 'Vibrant Coral',
   },
-  {
-    id: 'indigo_teal',
-    name: 'Deep Graphite & Luminous Teal',
-    description: 'Refined executive palette featuring deep graphite slate and luminous teal highlights.',
-    primaryColor: '#111827',
-    accentColor: '#0d9488',
-    accentLabel: 'Luminous Teal',
-  },
 ];
 
+/** The original app's default theme. Files still using it are shown with the new default. */
+export const LEGACY_DEFAULT_THEME_COLORS = { primaryColor: '#0a192f', accentColor: '#f59e0b' };
+
 export const DEFAULT_THEME: ThemeConfig = {
-  preset: 'navy_amber',
-  primaryColor: '#0a192f',
-  accentColor: '#f59e0b',
+  preset: 'emerald_green',
+  primaryColor: '#0f5132',
+  accentColor: '#5a9f74',
   timelineStyle: 'light',
   mode: 'light',
 };

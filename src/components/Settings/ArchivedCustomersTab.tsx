@@ -35,7 +35,7 @@ export const ArchivedCustomersTab: React.FC = () => {
           {archivedCustomers.map(cust => (
             <div
               key={cust.id}
-              className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between text-xs"
+              className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between text-xs"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">

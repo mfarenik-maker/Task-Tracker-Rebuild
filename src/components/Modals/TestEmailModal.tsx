@@ -81,7 +81,7 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl text-slate-900 dark:text-white overflow-hidden text-xs animate-fadeIn">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl text-slate-900 dark:text-white overflow-hidden text-xs animate-fadeIn">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
           <div className="flex items-center space-x-2">
@@ -178,7 +178,7 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
                 value={recipient}
                 onChange={e => setRecipient(e.target.value)}
                 placeholder="coach@cohort.local or corporate address"
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-900"
               />
               <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                 The test email draft is addressed directly to you at this Outlook destination.
@@ -193,7 +193,7 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
                 type="text"
                 value={subject}
                 onChange={e => setSubject(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-900"
               />
             </div>
 
@@ -205,7 +205,7 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
                 value={customNote}
                 onChange={e => setCustomNote(e.target.value)}
                 rows={2}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-900"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-900"
               />
             </div>
           </div>
@@ -217,7 +217,7 @@ export const TestEmailModal: React.FC<TestEmailModalProps> = ({
                 <span className="font-semibold text-slate-700 dark:text-slate-300">To:</span>
                 <span className="text-slate-900 dark:text-white font-mono text-[10px]">{recipient}</span>
               </div>
-              <span className="bg-white dark:bg-slate-700 px-2 py-0.5 rounded text-[10px] text-slate-600 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-600">
+              <span className="bg-surface dark:bg-slate-700 px-2 py-0.5 rounded text-[10px] text-slate-600 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-600">
                 Message Preview
               </span>
             </div>

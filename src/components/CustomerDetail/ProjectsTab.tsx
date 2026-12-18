@@ -176,7 +176,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
         <div className="flex items-center space-x-2 self-start sm:self-auto">
           <button
             onClick={handleExportExcel}
-            className="bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all shadow-2xs active:scale-95"
+            className="bg-surface dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-all shadow-2xs active:scale-95"
             title="Download formatted Excel workbook (.xlsx) with project details, probability weighting and site overview"
           >
             <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -196,7 +196,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
 
       {/* Projects Table */}
       {filteredProjects.length > 0 ? (
-        <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-2xs transition-colors">
+        <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-2xs transition-colors">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
               <thead className="bg-slate-50 dark:bg-slate-900/90 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-bold">
@@ -304,7 +304,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
       {/* Add Project Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 text-xs">
+          <div className="bg-surface border border-slate-200 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <h3 className="text-base font-bold text-slate-900">Add Energy Efficiency Project</h3>
               <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-slate-700">
@@ -343,7 +343,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                   name="name"
                   required
                   placeholder="e.g. Compressor Pressure Deadband Optimization"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -355,7 +355,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     name="kwhSavingsEstimated"
                     min="0"
                     defaultValue="0"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -366,7 +366,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     name="thermsSavingsEstimated"
                     min="0"
                     defaultValue="0"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
               </div>
@@ -381,7 +381,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     max="100"
                     defaultValue="80"
                     required
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -389,7 +389,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                   <label className="block text-slate-700 font-semibold mb-1">System Category</label>
                   <select
                     name="category"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="compressed_air">Compressed Air</option>
                     <option value="hvac_refrigeration">HVAC / Refrigeration</option>
@@ -411,7 +411,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     name="owner"
                     required
                     placeholder="e.g. Lead Facility Engineer"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -431,7 +431,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                   <label className="block text-slate-700 font-semibold mb-1">Status</label>
                   <select
                     name="status"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="identified">Identified</option>
                     <option value="investigating">Investigating</option>
@@ -449,7 +449,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     name="costEstimated"
                     min="0"
                     placeholder="e.g. 5000"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
               </div>
@@ -460,7 +460,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                   name="notes"
                   rows={2}
                   placeholder="Measurement approach, baseline assumptions..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -488,7 +488,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
       {/* Edit Project Modal */}
       {editingProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Edit Energy Project</h3>
               <button onClick={() => setEditingProject(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -511,7 +511,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                   required
                   value={editingProject.name}
                   onChange={e => setEditingProject({ ...editingProject, name: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -524,7 +524,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     onChange={e =>
                       setEditingProject({ ...editingProject, kwhSavingsEstimated: Number(e.target.value) || 0 })
                     }
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -536,7 +536,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     onChange={e =>
                       setEditingProject({ ...editingProject, thermsSavingsEstimated: Number(e.target.value) || 0 })
                     }
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
               </div>
@@ -552,7 +552,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     onChange={e =>
                       setEditingProject({ ...editingProject, probability: Number(e.target.value) || 0 })
                     }
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -563,7 +563,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     onChange={e =>
                       setEditingProject({ ...editingProject, status: e.target.value as ProjectStatus })
                     }
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="identified">Identified</option>
                     <option value="investigating">Investigating</option>
@@ -582,7 +582,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                     type="text"
                     value={editingProject.owner}
                     onChange={e => setEditingProject({ ...editingProject, owner: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
 
@@ -605,7 +605,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                       onChange={e =>
                         setEditingProject({ ...editingProject, verifiedSavingsKwh: Number(e.target.value) || 0 })
                       }
-                      className="w-full bg-white border border-emerald-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-surface border border-emerald-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
 
@@ -617,7 +617,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                       onChange={e =>
                         setEditingProject({ ...editingProject, verifiedSavingsTherms: Number(e.target.value) || 0 })
                       }
-                      className="w-full bg-white border border-emerald-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-surface border border-emerald-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
@@ -629,7 +629,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
                   rows={2}
                   value={editingProject.notes || ''}
                   onChange={e => setEditingProject({ ...editingProject, notes: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 

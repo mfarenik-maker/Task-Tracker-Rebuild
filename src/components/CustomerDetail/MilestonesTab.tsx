@@ -143,7 +143,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
               className={`border rounded-xl p-3.5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 isDone
                   ? 'bg-slate-50/70 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800'
-                  : 'bg-white dark:bg-[#0f172a] border-slate-200 dark:border-slate-800 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700'
+                  : 'bg-surface dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
               <div className="flex-1 min-w-0">
@@ -184,7 +184,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 border transition-colors ${
                     isDone
                       ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700'
-                      : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
+                      : 'bg-surface dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'
                   }`}
                 >
                   <Check className="w-3.5 h-3.5" />
@@ -215,7 +215,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
       {/* Add Custom Milestone Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 text-xs">
+          <div className="bg-surface border border-slate-200 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <h3 className="text-base font-bold text-slate-900">Add Site Milestone or Workshop</h3>
               <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-slate-700">
@@ -251,7 +251,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   name="name"
                   required
                   placeholder="e.g. Ultrasonic Compressed Air Survey"
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   <label className="block text-slate-700 font-semibold mb-1">Element Type</label>
                   <select
                     name="type"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="milestone">Core Milestone</option>
                     <option value="workshop">Cohort Workshop</option>
@@ -274,7 +274,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   <label className="block text-slate-700 font-semibold mb-1">Status</label>
                   <select
                     name="status"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="upcoming">Upcoming</option>
                     <option value="in_progress">In Progress</option>
@@ -298,7 +298,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   <label className="block text-slate-700 font-semibold mb-1">Mandatory Element?</label>
                   <select
                     name="isMandatory"
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="true">Yes, Mandatory</option>
                     <option value="false">No, Recommended</option>
@@ -312,7 +312,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   name="notes"
                   rows={2}
                   placeholder="Objectives, deliverables, handouts..."
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -340,7 +340,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
       {/* Edit Milestone Modal */}
       {editingElement && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
+          <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-xl text-slate-900 dark:text-white text-xs">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Edit Program Element</h3>
               <button onClick={() => setEditingElement(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -363,7 +363,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   required
                   value={editingElement.name}
                   onChange={e => setEditingElement({ ...editingElement, name: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 
@@ -373,7 +373,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   <select
                     value={editingElement.type}
                     onChange={e => setEditingElement({ ...editingElement, type: e.target.value as ElementType })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="milestone">Core Milestone</option>
                     <option value="workshop">Cohort Workshop</option>
@@ -388,7 +388,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   <select
                     value={editingElement.status}
                     onChange={e => setEditingElement({ ...editingElement, status: e.target.value as ProgramElement['status'] })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   >
                     <option value="upcoming">Upcoming</option>
                     <option value="in_progress">In Progress</option>
@@ -415,7 +415,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                     type="number"
                     value={editingElement.order}
                     onChange={e => setEditingElement({ ...editingElement, order: Number(e.target.value) || 1 })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                   />
                 </div>
               </div>
@@ -426,7 +426,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
                   rows={2}
                   value={editingElement.notes || ''}
                   onChange={e => setEditingElement({ ...editingElement, notes: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
 

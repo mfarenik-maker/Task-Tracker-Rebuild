@@ -41,7 +41,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs animate-in fade-in duration-150">
       <div 
-        className="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl text-slate-900 transition-all transform scale-100"
+        className="bg-surface border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-2xl text-slate-900 transition-all transform scale-100"
         role="dialog"
         aria-modal="true"
       >

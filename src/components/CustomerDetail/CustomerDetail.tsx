@@ -60,28 +60,30 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customer }) => {
       />
 
       {/* Tabs Bar */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden transition-colors">
-        <div className="flex border-b border-slate-200/80 dark:border-slate-800 px-4 space-x-1 sm:space-x-3 overflow-x-auto scrollbar-none bg-slate-50/50 dark:bg-slate-900/60">
+      <div className="bg-surface dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden transition-colors">
+        <div className="px-4 pt-4 pb-3 border-b border-slate-200/70 dark:border-slate-800 overflow-x-auto scrollbar-none">
+        <div role="tablist" className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-slate-800/80 shadow-[inset_0_1px_2px_rgb(60_52_30/0.08)]">
           <button
             onClick={() => setActiveTab('milestones')}
             style={
               activeTab === 'milestones'
-                ? { borderColor: theme.accentColor, color: theme.mode === 'dark' ? '#ffffff' : theme.primaryColor }
+                ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
                 : undefined
             }
-            className={`py-3 px-3 text-xs sm:text-sm font-bold flex items-center space-x-2 border-b-2 transition-all whitespace-nowrap ${
+            data-shape="segment"
+            className={`py-2 px-4 rounded-full text-xs sm:text-sm font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'milestones'
                 ? ''
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-surface/70 dark:hover:bg-slate-700/60'
             }`}
           >
             <Calendar
               className="w-4 h-4"
-              style={activeTab === 'milestones' ? { color: theme.accentColor } : undefined}
+              style={activeTab === 'milestones' ? { color: '#b7d9c1' } : undefined}
             />
             <span>Program Milestones & Workshops</span>
             <span
-              style={activeTab === 'milestones' ? { backgroundColor: theme.primaryColor, color: '#ffffff' } : undefined}
+              style={activeTab === 'milestones' ? { backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff' } : undefined}
               className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 activeTab === 'milestones'
                   ? ''
@@ -96,22 +98,23 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customer }) => {
             onClick={() => setActiveTab('projects')}
             style={
               activeTab === 'projects'
-                ? { borderColor: theme.accentColor, color: theme.mode === 'dark' ? '#ffffff' : theme.primaryColor }
+                ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
                 : undefined
             }
-            className={`py-3 px-3 text-xs sm:text-sm font-bold flex items-center space-x-2 border-b-2 transition-all whitespace-nowrap ${
+            data-shape="segment"
+            className={`py-2 px-4 rounded-full text-xs sm:text-sm font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'projects'
                 ? ''
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-surface/70 dark:hover:bg-slate-700/60'
             }`}
           >
             <FolderKanban
               className="w-4 h-4"
-              style={activeTab === 'projects' ? { color: theme.accentColor } : undefined}
+              style={activeTab === 'projects' ? { color: '#b7d9c1' } : undefined}
             />
             <span>Projects & Opportunities</span>
             <span
-              style={activeTab === 'projects' ? { backgroundColor: theme.primaryColor, color: '#ffffff' } : undefined}
+              style={activeTab === 'projects' ? { backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff' } : undefined}
               className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 activeTab === 'projects'
                   ? ''
@@ -126,18 +129,19 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customer }) => {
             onClick={() => setActiveTab('tasks')}
             style={
               activeTab === 'tasks'
-                ? { borderColor: theme.accentColor, color: theme.mode === 'dark' ? '#ffffff' : theme.primaryColor }
+                ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
                 : undefined
             }
-            className={`py-3 px-3 text-xs sm:text-sm font-bold flex items-center space-x-2 border-b-2 transition-all whitespace-nowrap ${
+            data-shape="segment"
+            className={`py-2 px-4 rounded-full text-xs sm:text-sm font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'tasks'
                 ? ''
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-surface/70 dark:hover:bg-slate-700/60'
             }`}
           >
             <CheckSquare
               className="w-4 h-4"
-              style={activeTab === 'tasks' ? { color: theme.accentColor } : undefined}
+              style={activeTab === 'tasks' ? { color: '#b7d9c1' } : undefined}
             />
             <span>Tasks & Reminders</span>
             {taskCount > 0 ? (
@@ -149,7 +153,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customer }) => {
               </span>
             ) : (
               <span
-                style={activeTab === 'tasks' ? { backgroundColor: theme.primaryColor, color: '#ffffff' } : undefined}
+                style={activeTab === 'tasks' ? { backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff' } : undefined}
                 className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                   activeTab === 'tasks'
                     ? ''
@@ -165,22 +169,23 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customer }) => {
             onClick={() => setActiveTab('meetings')}
             style={
               activeTab === 'meetings'
-                ? { borderColor: theme.accentColor, color: theme.mode === 'dark' ? '#ffffff' : theme.primaryColor }
+                ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
                 : undefined
             }
-            className={`py-3 px-3 text-xs sm:text-sm font-bold flex items-center space-x-2 border-b-2 transition-all whitespace-nowrap ${
+            data-shape="segment"
+            className={`py-2 px-4 rounded-full text-xs sm:text-sm font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'meetings'
                 ? ''
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-surface/70 dark:hover:bg-slate-700/60'
             }`}
           >
             <MessageSquare
               className="w-4 h-4"
-              style={activeTab === 'meetings' ? { color: theme.accentColor } : undefined}
+              style={activeTab === 'meetings' ? { color: '#b7d9c1' } : undefined}
             />
             <span>Meeting Logs & Notes</span>
             <span
-              style={activeTab === 'meetings' ? { backgroundColor: theme.primaryColor, color: '#ffffff' } : undefined}
+              style={activeTab === 'meetings' ? { backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff' } : undefined}
               className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 activeTab === 'meetings'
                   ? ''
@@ -195,22 +200,23 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customer }) => {
             onClick={() => setActiveTab('team')}
             style={
               activeTab === 'team'
-                ? { borderColor: theme.accentColor, color: theme.mode === 'dark' ? '#ffffff' : theme.primaryColor }
+                ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
                 : undefined
             }
-            className={`py-3 px-3 text-xs sm:text-sm font-bold flex items-center space-x-2 border-b-2 transition-all whitespace-nowrap ${
+            data-shape="segment"
+            className={`py-2 px-4 rounded-full text-xs sm:text-sm font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'team'
                 ? ''
-                : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-surface/70 dark:hover:bg-slate-700/60'
             }`}
           >
             <Users
               className="w-4 h-4"
-              style={activeTab === 'team' ? { color: theme.accentColor } : undefined}
+              style={activeTab === 'team' ? { color: '#b7d9c1' } : undefined}
             />
             <span>Energy Team</span>
             <span
-              style={activeTab === 'team' ? { backgroundColor: theme.primaryColor, color: '#ffffff' } : undefined}
+              style={activeTab === 'team' ? { backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff' } : undefined}
               className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 activeTab === 'team'
                   ? ''
@@ -220,6 +226,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customer }) => {
               {teamCount}
             </span>
           </button>
+        </div>
         </div>
 
         {/* Tab Body */}

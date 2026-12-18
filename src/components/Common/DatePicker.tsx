@@ -314,7 +314,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
           placeholder={isRangeNeeded ? 'MM-DD-YYYY to MM-DD-YYYY' : placeholder}
           required={required}
           disabled={disabled}
-          className={`w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg pl-9 pr-8 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs sm:text-sm font-mono tracking-wide transition-all ${
+          className={`w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg pl-9 pr-8 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs sm:text-sm font-mono tracking-wide transition-all ${
             isOpen ? 'ring-2 ring-amber-500/30 border-amber-500' : ''
           } ${className}`}
         />
@@ -334,7 +334,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
       {/* Calendar Picker Box Popover */}
       {isOpen && (
         <div
-          className="absolute z-50 mt-1.5 left-0 w-80 sm:w-84 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-3.5 text-slate-900 dark:text-white text-xs animate-in fade-in zoom-in-95 duration-100"
+          className="absolute z-50 mt-1.5 left-0 w-80 sm:w-84 bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-3.5 text-slate-900 dark:text-white text-xs animate-in fade-in zoom-in-95 duration-100"
           style={{ minWidth: '310px' }}
         >
           {/* Header Bar: Range Checkbox & Quick Format Info */}

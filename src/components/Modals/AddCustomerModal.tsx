@@ -200,7 +200,7 @@ export const AddCustomerModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-[#0b1222] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl shadow-2xl my-8 overflow-hidden text-slate-900 dark:text-white text-xs animate-fadeIn">
+      <div className="bg-surface dark:bg-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl shadow-2xl my-8 overflow-hidden text-slate-900 dark:text-white text-xs animate-fadeIn">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/60">
           <div className="flex items-center space-x-2">
@@ -244,7 +244,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder="e.g. Pacific Northwest Cold Storage LLC"
-                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -255,7 +255,7 @@ export const AddCustomerModal: React.FC = () => {
                 <select
                   value={program}
                   onChange={e => setProgram(e.target.value as ProgramType)}
-                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 >
                   {availablePrograms.map(p => (
                     <option key={p} value={p}>
@@ -277,7 +277,7 @@ export const AddCustomerModal: React.FC = () => {
                     value={siteAddress}
                     onChange={e => setSiteAddress(e.target.value)}
                     placeholder="e.g. 14200 Industrial Parkway, Gresham, OR 97030"
-                    className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg pl-9 pr-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                    className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg pl-9 pr-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                   />
                 </div>
               </div>
@@ -305,7 +305,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={kwhBaseload}
                   onChange={e => handleKwhBaseloadChange(e.target.value)}
                   placeholder="e.g. 15,000,000"
-                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -320,7 +320,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={kwhGoal}
                   onChange={e => setKwhGoal(e.target.value === '' ? '' : Number(e.target.value))}
                   placeholder="e.g. 750,000 (auto 5%)"
-                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -335,7 +335,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={thermsBaseload}
                   onChange={e => handleThermsBaseloadChange(e.target.value)}
                   placeholder="e.g. 350,000"
-                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -350,7 +350,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={thermsGoal}
                   onChange={e => setThermsGoal(e.target.value === '' ? '' : Number(e.target.value))}
                   placeholder="e.g. 17,500 (auto 5%)"
-                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
             </div>
@@ -402,7 +402,7 @@ export const AddCustomerModal: React.FC = () => {
                         className={`p-3 rounded-xl border text-left transition-all relative flex flex-col justify-between ${
                           isSelected
                             ? 'text-white border-transparent shadow-xs'
-                            : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                            : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-surface dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
@@ -414,7 +414,7 @@ export const AddCustomerModal: React.FC = () => {
                             className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${
                               isSelected
                                 ? 'border-amber-400 bg-amber-400'
-                                : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700'
+                                : 'border-slate-300 dark:border-slate-600 bg-surface dark:bg-slate-700'
                             }`}
                             style={isSelected ? { backgroundColor: theme.accentColor, borderColor: theme.accentColor } : undefined}
                           >
@@ -449,7 +449,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={mvNotes}
                   onChange={e => setMvNotes(e.target.value)}
                   placeholder="e.g. Weather normalized regression for electric, project calcs for steam boiler"
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800 text-xs"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800 text-xs"
                 />
               </div>
 
@@ -462,7 +462,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={description}
                   onChange={e => setDescription(e.target.value)}
                   placeholder="Primary manufacturing processes, SEUs (induction furnace, chillers, boilers), operating shifts..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
             </div>
@@ -487,7 +487,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={sharepoint}
                   onChange={e => setSharepoint(e.target.value)}
                   placeholder="https://sharepoint.com/..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -500,7 +500,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={mural}
                   onChange={e => setMural(e.target.value)}
                   placeholder="https://app.mural.co/..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -513,7 +513,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={gazebo}
                   onChange={e => setGazebo(e.target.value)}
                   placeholder="https://gazebo.utilitysem.com/..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -526,7 +526,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={fileShare}
                   onChange={e => setFileShare(e.target.value)}
                   placeholder="OneDrive, Google Drive, Box, Dropbox..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
             </div>
@@ -541,7 +541,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={customName}
                   onChange={e => setCustomName(e.target.value)}
                   placeholder="e.g. Submeter Portal, Power BI Dashboard"
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
 
@@ -554,7 +554,7 @@ export const AddCustomerModal: React.FC = () => {
                   value={customUrl}
                   onChange={e => setCustomUrl(e.target.value)}
                   placeholder="https://..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-800"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>
             </div>
@@ -613,7 +613,7 @@ export const AddCustomerModal: React.FC = () => {
                       placeholder="Name *"
                       value={member.name}
                       onChange={e => updateTeamRow(index, 'name', e.target.value)}
-                      className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 text-slate-900 dark:text-white"
+                      className="w-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -623,7 +623,7 @@ export const AddCustomerModal: React.FC = () => {
                       placeholder="Role (e.g. Champion)"
                       value={member.role}
                       onChange={e => updateTeamRow(index, 'role', e.target.value)}
-                      className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 text-slate-900 dark:text-white"
+                      className="w-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -633,7 +633,7 @@ export const AddCustomerModal: React.FC = () => {
                       placeholder="Email"
                       value={member.email}
                       onChange={e => updateTeamRow(index, 'email', e.target.value)}
-                      className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 text-slate-900 dark:text-white"
+                      className="w-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 text-slate-900 dark:text-white"
                     />
                   </div>
 
@@ -643,7 +643,7 @@ export const AddCustomerModal: React.FC = () => {
                       placeholder="(555) 000-0000"
                       value={member.phone}
                       onChange={e => updateTeamRow(index, 'phone', e.target.value)}
-                      className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 text-slate-900 dark:text-white font-mono text-[11px]"
+                      className="w-full bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 text-slate-900 dark:text-white font-mono text-[11px]"
                     />
                   </div>
 
@@ -654,7 +654,7 @@ export const AddCustomerModal: React.FC = () => {
                       className={`w-full border rounded px-1.5 py-1.5 font-semibold text-[10px] ${
                         member.isInternal
                           ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300'
-                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                          : 'bg-surface dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                       }`}
                       title={member.isInternal ? 'Internal Coach' : 'Facility Team'}
                     >
