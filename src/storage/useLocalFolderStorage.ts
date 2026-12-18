@@ -1,0 +1,498 @@
+import { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  AppDataPayload,
+  BackupItem,
+  StorageError,
+  StorageSyncStatus,
+} from './StorageTypes';
+import { LocalFolderProvider, DATA_FILE_NAME } from './LocalFolderProvider';
+import {
+  DEFAULT_CUSTOMERS,
+  DEFAULT_PROJECTS,
+  DEFAULT_TASKS,
+  DEFAULT_MEETINGS,
+  DEFAULT_TEAM_MEMBERS,
+  DEFAULT_INTERNAL_DIRECTORY,
+  DEFAULT_PROGRAM_TEMPLATES,
+  DEFAULT_PROGRAM_ELEMENTS,
+  DEFAULT_MEETING_TEMPLATES,
+  DEFAULT_PERSONAL_GOALS,
+  DEFAULT_REMINDER_SETTINGS,
+} from '../data/defaultData';
+import { CURRENT_SCHEMA_VERSION } from './schemaValidator';
+
+interface UseLocalFolderStorageProps {
+  getCurrentData: () => AppDataPayload;
+  onDataLoaded: (data: AppDataPayload) => void;
+  isDataDirty: boolean;
+  onSaveSuccess: () => void;
+}
+
+export function useLocalFolderStorage({
+  getCurrentData,
+  onDataLoaded,
+  isDataDirty,
+  onSaveSuccess,
+}: UseLocalFolderStorageProps) {
+  const [provider] = useState(() => new LocalFolderProvider());
+
+  const [syncStatus, setSyncStatus] = useState<StorageSyncStatus>('uninitialized');
+  const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
+  const [folderName, setFolderName] = useState<string | null>(null);
+  const [isSupported, setIsSupported] = useState<boolean>(() => provider.isSupported());
+  const [hasFolderHandle, setHasFolderHandle] = useState<boolean>(false);
+  const [isDisconnected, setIsDisconnected] = useState<boolean>(false);
+  const [isWorkspaceUninitialized, setIsWorkspaceUninitialized] = useState(false);
+  const [startupError, setStartupError] = useState<StorageError | null>(null);
+  const [showConflictModal, setShowConflictModal] = useState(false);
+  const [conflictDiskTime, setConflictDiskTime] = useState<number | null>(null);
+  const [externalChangeDetected, setExternalChangeDetected] = useState(false);
+
+  // Optional Encryption State
+  const [encryptionPassphrase, setEncryptionPassphrase] = useState<string | null>(() => {
+    // Session in-memory only
+    return null;
+  });
+  const [needsPassphrase, setNeedsPassphrase] = useState(false);
+  const [pendingEncryptedPkg, setPendingEncryptedPkg] = useState<{
+    salt: string;
+    iv: string;
+    ciphertext: string;
+    checksum: string;
+  } | null>(null);
+
+  const [backups, setBackups] = useState<BackupItem[]>([]);
+  const [isBackupsLoading, setIsBackupsLoading] = useState(false);
+
+  const isSavingRef = useRef(false);
+  const hasPendingSaveRef = useRef(false);
+  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  // STARTUP FLOW
+  const runStartupLoad = useCallback(async () => {
+    setStartupError(null);
+    setIsWorkspaceUninitialized(false);
+    setNeedsPassphrase(false);
+    setExternalChangeDetected(false);
+
+    if (!provider.isSupported()) {
+      setIsSupported(false);
+      setSyncStatus('error');
+      setStartupError({
+        message: 'Please open this app in Microsoft Edge or Google Chrome (File System Access API required).',
+      });
+      return;
+    }
+
+    const hasHandle = await provider.hasStoredHandle();
+    setHasFolderHandle(hasHandle);
+
+    if (!hasHandle) {
+      // Step 3a: No folder chosen yet. Show "Choose your data folder" screen.
+      setSyncStatus('uninitialized');
+      return;
+    }
+
+    setSyncStatus('loading');
+    const loadRes = await provider.load();
+
+    if (loadRes.status === 'unsupported') {
+      setIsSupported(false);
+      setSyncStatus('error');
+      setStartupError({
+        message: 'Please open this app in Microsoft Edge or Google Chrome.',
+      });
+      return;
+    }
+
+    if (loadRes.status === 'disconnected') {
+      // Step 3b: Needs permission reconnect
+      setIsDisconnected(true);
+      setSyncStatus('disconnected');
+      setFolderName(provider.getFolderName());
+      return;
+    }
+
+    if (loadRes.status === 'not_found') {
+      // Step 3d: sem-coach-data.json does not exist yet. One-time setup screen.
+      setIsWorkspaceUninitialized(true);
+      setSyncStatus('uninitialized');
+      setFolderName(provider.getFolderName());
+      return;
+    }
+
+    if (loadRes.status === 'needs_passphrase') {
+      // Encrypted file requires passphrase
+      setNeedsPassphrase(true);
+      setPendingEncryptedPkg({
+        salt: loadRes.salt,
+        iv: loadRes.iv,
+        ciphertext: loadRes.ciphertext,
+        checksum: loadRes.checksum,
+      });
+      setFolderName(provider.getFolderName());
+      setSyncStatus('uninitialized');
+      return;
+    }
+
+    if (loadRes.status === 'error') {
+      setStartupError(loadRes.error);
+      setSyncStatus('error');
+      setFolderName(provider.getFolderName());
+      return;
+    }
+
+    if (loadRes.status === 'success') {
+      onDataLoaded(loadRes.data);
+      setLastSavedAt(loadRes.lastModified);
+      setFolderName(provider.getFolderName());
+      setSyncStatus('saved');
+      setIsDisconnected(false);
+      setIsWorkspaceUninitialized(false);
+    }
+  }, [provider, onDataLoaded]);
+
+  useEffect(() => {
+    runStartupLoad();
+  }, [runStartupLoad]);
+
+  // SINGLE-FLIGHT SAVE WORKER
+  const executeSave = useCallback(
+    async (forceOverwrite: boolean = false): Promise<void> => {
+      if (!provider.canSave()) {
+        console.warn('[Save Guard] Saving rejected: workspace is not loaded or initialized.');
+        return;
+      }
+
+      if (isSavingRef.current) {
+        hasPendingSaveRef.current = true;
+        return;
+      }
+
+      isSavingRef.current = true;
+      setSyncStatus('saving');
+
+      try {
+        const payload = getCurrentData();
+        const result = await provider.save(payload, forceOverwrite, encryptionPassphrase);
+
+        if (result.status === 'success') {
+          setSyncStatus('saved');
+          setLastSavedAt(result.lastModified);
+          setShowConflictModal(false);
+          setExternalChangeDetected(false);
+          onSaveSuccess();
+        } else if (result.status === 'conflict') {
+          setSyncStatus('conflict');
+          setConflictDiskTime(result.diskLastModified);
+          setShowConflictModal(true);
+        } else if (result.status === 'disconnected') {
+          setSyncStatus('disconnected');
+          setIsDisconnected(true);
+        } else {
+          setSyncStatus('error');
+          setStartupError(result.error);
+        }
+      } catch (err: unknown) {
+        console.error('[Storage Save Error]', err);
+        setSyncStatus('error');
+        setStartupError({
+          message: err instanceof Error ? err.message : String(err),
+        });
+      } finally {
+        isSavingRef.current = false;
+        if (hasPendingSaveRef.current) {
+          hasPendingSaveRef.current = false;
+          executeSave(false);
+        }
+      }
+    },
+    [provider, getCurrentData, encryptionPassphrase, onSaveSuccess]
+  );
+
+  // DEBOUNCED SAVE: ~3 seconds after last edit
+  useEffect(() => {
+    if (!isDataDirty || !provider.canSave()) {
+      return;
+    }
+
+    setSyncStatus('unsaved');
+
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+    }
+
+    saveTimeoutRef.current = setTimeout(() => {
+      executeSave(false);
+    }, 3000);
+
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+    };
+  }, [isDataDirty, provider, executeSave]);
+
+  // BEFOREUNLOAD WARNING FOR UNSAVED CHANGES
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (
+        syncStatus === 'unsaved' ||
+        syncStatus === 'saving' ||
+        syncStatus === 'error' ||
+        syncStatus === 'conflict' ||
+        isDataDirty
+      ) {
+        e.preventDefault();
+        e.returnValue = 'You have unsaved changes that have not yet written to disk.';
+        return e.returnValue;
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [syncStatus, isDataDirty]);
+
+  // PERIODIC LOCAL DISK CHECK: every 30 seconds
+  useEffect(() => {
+    if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
+
+    pollIntervalRef.current = setInterval(async () => {
+      if (provider.canSave() && !isSavingRef.current) {
+        const check = await provider.checkExternalChange();
+        if (check.changed) {
+          setExternalChangeDetected(true);
+          setConflictDiskTime(check.diskLastModified || null);
+        }
+      }
+    }, 30000);
+
+    return () => {
+      if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
+    };
+  }, [provider]);
+
+  // USER ACTION: CHOOSE FOLDER
+  const chooseFolder = async (): Promise<void> => {
+    try {
+      const res = await provider.chooseFolder();
+      setFolderName(res.folderName);
+      setHasFolderHandle(true);
+      await runStartupLoad();
+    } catch (err: unknown) {
+      const storageErr = err as StorageError;
+      if (storageErr?.code !== 'USER_CANCELLED') {
+        setStartupError(storageErr);
+        setSyncStatus('error');
+      }
+    }
+  };
+
+  // USER ACTION: RECONNECT PERMISSION
+  const reconnectFolder = async (): Promise<void> => {
+    const res = await provider.reconnect();
+    if (res.success) {
+      setIsDisconnected(false);
+      if (res.folderName) setFolderName(res.folderName);
+      await runStartupLoad();
+    } else {
+      setStartupError({
+        message: 'Permission was not granted to the data folder. Please click Reconnect and allow access.',
+      });
+      setSyncStatus('disconnected');
+    }
+  };
+
+  // USER ACTION: SUBMIT PASSPHRASE FOR ENCRYPTED FILE
+  const submitPassphrase = async (passphrase: string): Promise<boolean> => {
+    if (!pendingEncryptedPkg) return false;
+    setSyncStatus('loading');
+
+    const res = await provider.decryptAndLoad(pendingEncryptedPkg, passphrase);
+    if (res.status === 'success') {
+      setEncryptionPassphrase(passphrase);
+      onDataLoaded(res.data);
+      setLastSavedAt(res.lastModified);
+      setNeedsPassphrase(false);
+      setPendingEncryptedPkg(null);
+      setSyncStatus('saved');
+      return true;
+    } else if (res.status === 'error') {
+      setStartupError(res.error);
+      setSyncStatus('error');
+      return false;
+    }
+    return false;
+  };
+
+  // USER ACTION: INITIALIZE WORKSPACE (One-Time Setup on Not Found)
+  const initializeWorkspace = async (
+    choice: 'empty' | 'sample' | 'import_json' | 'import_legacy',
+    importedPayload?: AppDataPayload,
+    passphrase?: string
+  ): Promise<void> => {
+    setSyncStatus('saving');
+    let initialPayload: AppDataPayload;
+
+    if (choice === 'sample') {
+      initialPayload = {
+        schemaVersion: CURRENT_SCHEMA_VERSION,
+        customers: DEFAULT_CUSTOMERS,
+        teamMembers: DEFAULT_TEAM_MEMBERS,
+        internalDirectory: DEFAULT_INTERNAL_DIRECTORY,
+        programTemplates: DEFAULT_PROGRAM_TEMPLATES,
+        programElements: DEFAULT_PROGRAM_ELEMENTS,
+        projects: DEFAULT_PROJECTS,
+        tasks: DEFAULT_TASKS,
+        meetings: DEFAULT_MEETINGS,
+        meetingTemplates: DEFAULT_MEETING_TEMPLATES,
+        personalGoals: DEFAULT_PERSONAL_GOALS,
+        reminderSettings: DEFAULT_REMINDER_SETTINGS,
+        exportedAt: new Date().toISOString(),
+      };
+    } else if ((choice === 'import_json' || choice === 'import_legacy') && importedPayload) {
+      initialPayload = {
+        ...importedPayload,
+        schemaVersion: CURRENT_SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+      };
+    } else {
+      // Start empty
+      initialPayload = {
+        schemaVersion: CURRENT_SCHEMA_VERSION,
+        customers: [],
+        teamMembers: [],
+        internalDirectory: [],
+        programTemplates: DEFAULT_PROGRAM_TEMPLATES,
+        programElements: DEFAULT_PROGRAM_ELEMENTS,
+        projects: [],
+        tasks: [],
+        meetings: [],
+        meetingTemplates: DEFAULT_MEETING_TEMPLATES,
+        personalGoals: [],
+        reminderSettings: DEFAULT_REMINDER_SETTINGS,
+        exportedAt: new Date().toISOString(),
+      };
+    }
+
+    try {
+      const activePassphrase = passphrase || encryptionPassphrase;
+      if (passphrase) setEncryptionPassphrase(passphrase);
+
+      const res = await provider.initializeWorkspace(initialPayload, activePassphrase);
+      onDataLoaded(initialPayload);
+      setLastSavedAt(res.lastModified);
+      setIsWorkspaceUninitialized(false);
+      setSyncStatus('saved');
+      onSaveSuccess();
+    } catch (err: unknown) {
+      const storageErr = err as StorageError;
+      setStartupError({
+        message: storageErr?.message || 'Failed to initialize master file in folder.',
+      });
+      setSyncStatus('error');
+    }
+  };
+
+  // CONFLICT RESOLUTION: "Load the file on disk (discard my unsaved edits)"
+  const loadSavedVersion = async () => {
+    setShowConflictModal(false);
+    setExternalChangeDetected(false);
+    setSyncStatus('loading');
+    const loadRes = await provider.load();
+    if (loadRes.status === 'success') {
+      onDataLoaded(loadRes.data);
+      setLastSavedAt(loadRes.lastModified);
+      setSyncStatus('saved');
+      onSaveSuccess();
+    } else if (loadRes.status === 'error') {
+      setStartupError(loadRes.error);
+      setSyncStatus('error');
+    }
+  };
+
+  // CONFLICT RESOLUTION: "Overwrite with mine"
+  const overwriteWithMine = async () => {
+    setShowConflictModal(false);
+    setExternalChangeDetected(false);
+    await executeSave(true);
+  };
+
+  // CONFLICT RESOLUTION: "Save mine as a separate file"
+  const downloadMineAsFile = () => {
+    const payload = getCurrentData();
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `sem-coach-conflict-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // BACKUPS MANAGEMENT
+  const refreshBackups = useCallback(async () => {
+    if (!provider.canSave()) return;
+    setIsBackupsLoading(true);
+    try {
+      const list = await provider.listBackups();
+      setBackups(list);
+    } catch (err) {
+      console.warn('[Fetch Backups Notice]', err);
+    } finally {
+      setIsBackupsLoading(false);
+    }
+  }, [provider]);
+
+  const restoreFromBackup = async (backupName: string): Promise<boolean> => {
+    setSyncStatus('loading');
+    try {
+      const res = await provider.restoreBackup(backupName);
+      if (res.status === 'success') {
+        onDataLoaded(res.data);
+        await provider.save(res.data, true, encryptionPassphrase);
+        setSyncStatus('saved');
+        setLastSavedAt(Date.now());
+        onSaveSuccess();
+        return true;
+      }
+    } catch (err) {
+      console.error('[Restore Backup Error]', err);
+    }
+    return false;
+  };
+
+  return {
+    syncStatus,
+    lastSavedAt,
+    folderName,
+    dataFileName: DATA_FILE_NAME,
+    isSupported,
+    hasFolderHandle,
+    isDisconnected,
+    isWorkspaceUninitialized,
+    startupError,
+    showConflictModal,
+    conflictDiskTime,
+    externalChangeDetected,
+    dismissExternalChangeBanner: () => setExternalChangeDetected(false),
+    needsPassphrase,
+    submitPassphrase,
+    encryptionPassphrase,
+    setEncryptionPassphrase,
+    backups,
+    isBackupsLoading,
+    chooseFolder,
+    reconnectFolder,
+    retryStartup: runStartupLoad,
+    saveNow: () => executeSave(false),
+    initializeWorkspace,
+    loadSavedVersion,
+    overwriteWithMine,
+    downloadMineAsFile,
+    refreshBackups,
+    restoreFromBackup,
+  };
+}

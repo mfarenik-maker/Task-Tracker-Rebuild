@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------
+# DATA SAFETY: this repository is PUBLIC.
+# The app's data (customers, tasks, notes) must NEVER be committed.
+# These rules make Git ignore every kind of file the app writes.
+# ---------------------------------------------------------------
+
+# The app's data file and its automatic backups
+sem-coach-data*.json
+**/sem-coach-data*.json
+backups/
+**/backups/
+sem-backup-*.json
+sem-coach-conflict-backup-*.json
+sem-coach-database-*.json
+
+# Encrypted vault exports
+*.semvault
+
+# Spreadsheet / document exports
+*.csv
+*.xlsx
+*.xls
+*.pdf
+
+# Any other JSON file, except the project's own config files
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!public/manifest.json
+
+# Secrets and local settings
+.env*
+!.env.example
+
+# Build output and tooling
+node_modules/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+*.log
