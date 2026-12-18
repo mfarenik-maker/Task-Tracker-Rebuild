@@ -204,7 +204,7 @@ export const GlobalSearchBar: React.FC = () => {
             setQuery(e.target.value);
             if (!isOpen) setIsOpen(true);
           }}
-          placeholder="Search notes, tasks, meetings, customers, contacts..."
+          placeholder="Search notes, tasks, meetings, contacts..."
           className="w-full py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500 bg-transparent focus:outline-none pr-10 font-medium [&::-webkit-search-cancel-button]:hidden"
           style={{ boxShadow: 'none' }}
         />
@@ -223,7 +223,7 @@ export const GlobalSearchBar: React.FC = () => {
               <X className="w-3.5 h-3.5" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline text-[10px] text-slate-500 bg-surface border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 rounded-md font-mono">
+            <kbd className="hidden sm:inline whitespace-nowrap text-[10px] text-slate-500 bg-surface border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 rounded-md font-mono">
               Ctrl K
             </kbd>
           )}
