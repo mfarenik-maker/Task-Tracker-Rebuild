@@ -3,7 +3,7 @@
  * Data-safety check. This repository is PUBLIC.
  * Fails (exit code 1) if any file tracked by Git looks like app data
  * (the data file, backups, exports) or contains a Power Automate flow
- * address with its secret signature.
+ * address with its secret signature, or a personal email address.
  *
  * Runs automatically on GitHub for every change (see .github/workflows/data-guard.yml).
  * Run locally with: npm run check:data
@@ -29,6 +29,11 @@ const BLOCKED_NAME_PATTERNS = [
 // A Power Automate / Logic Apps trigger URL carries its secret in "sig=".
 const SECRET_CONTENT_PATTERNS = [
   [/sig=[A-Za-z0-9_\-%]{20,}/, 'Power Automate flow address with its secret signature'],
+  // Real personal email addresses (sample data uses made-up .local / example addresses).
+  [
+    /[A-Za-z0-9._%+-]+@(gmail|googlemail|outlook|hotmail|live|msn|yahoo|icloud|me|aol|proton|protonmail)\.(com|net|me)\b/i,
+    'personal email address',
+  ],
 ];
 
 const problems = [];
