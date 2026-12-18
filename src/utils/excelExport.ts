@@ -1,4 +1,5 @@
 import ExcelJS from 'exceljs';
+import { toLocalDateString } from './localDate';
 import { Customer, Project } from '../types';
 
 /**
@@ -103,7 +104,7 @@ export const exportCustomerProjectsToExcel = async (
       owner: p.owner,
       dueDate: p.dueDate,
       notes: p.notes || '',
-      updatedAt: p.updatedAt || new Date().toISOString().split('T')[0],
+      updatedAt: p.updatedAt || toLocalDateString(),
     });
   });
 
@@ -177,7 +178,7 @@ export const exportCustomerProjectsToExcel = async (
   const a = document.createElement('a');
   a.href = url;
   const sanitizedName = customer.name.replace(/[^a-zA-Z0-9_-]/g, '_');
-  const dateStr = new Date().toISOString().split('T')[0];
+  const dateStr = toLocalDateString();
   a.download = `SEM_Projects_${sanitizedName}_${dateStr}.xlsx`;
   a.click();
   URL.revokeObjectURL(url);
@@ -344,7 +345,7 @@ export const exportAllPortfolioProjectsToExcel = async (
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  const dateStr = new Date().toISOString().split('T')[0];
+  const dateStr = toLocalDateString();
   a.download = `SEM_Portfolio_All_Projects_${dateStr}.xlsx`;
   a.click();
   URL.revokeObjectURL(url);

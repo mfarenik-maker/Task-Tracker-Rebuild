@@ -46,6 +46,8 @@ export const TopNavbar: React.FC = () => {
     loadSavedVersion,
     dismissExternalChangeBanner,
     reconnectFolder,
+    saveError,
+    dismissSaveError,
   } = useApp();
 
   const currentCustomer = selectedCustomerId
@@ -93,6 +95,39 @@ export const TopNavbar: React.FC = () => {
               onClick={dismissExternalChangeBanner}
               className="p-1 hover:bg-amber-600 rounded text-slate-950 cursor-pointer"
               title="Dismiss banner"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Save failure banner: edits stay in the app and can be retried (no data is thrown away) */}
+      {saveError && syncStatus === 'error' && (
+        <div
+          role="alert"
+          className="bg-rose-50 dark:bg-rose-950/80 text-rose-900 dark:text-rose-100 border-b border-rose-200 dark:border-rose-900 px-4 py-2 text-xs font-semibold flex items-center justify-between gap-3 sticky top-0 z-40 animate-fadeIn"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span className="truncate">
+              Couldn't save your latest changes. They're still here in the app. ({saveError.message})
+            </span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => saveNow()}
+              className="px-3 py-1 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs flex items-center gap-1 cursor-pointer"
+            >
+              <RefreshCw className="w-3 h-3" />
+              <span>Try saving again</span>
+            </button>
+            <button
+              type="button"
+              onClick={dismissSaveError}
+              className="p-1 rounded-full hover:bg-rose-100 dark:hover:bg-rose-900 cursor-pointer"
+              title="Hide this message"
             >
               <X className="w-3.5 h-3.5" />
             </button>

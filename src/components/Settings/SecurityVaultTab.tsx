@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { toLocalDateString } from '../../utils/localDate';
 import { useApp } from '../../context/AppContext';
 import { encryptData, decryptData, EncryptedPackage } from '../../utils/security';
 import { validateAppDataPayload, CURRENT_SCHEMA_VERSION } from '../../storage/schemaValidator';
@@ -155,7 +156,7 @@ export const SecurityVaultTab: React.FC = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `sem-encrypted-vault-${new Date().toISOString().split('T')[0]}.semvault`;
+      a.download = `sem-encrypted-vault-${toLocalDateString()}.semvault`;
       a.click();
       URL.revokeObjectURL(url);
 
@@ -595,7 +596,7 @@ export const SecurityVaultTab: React.FC = () => {
         </div>
 
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Before each save, the application captures an hourly snapshot into the <code className="font-mono bg-slate-100 dark:bg-slate-800 px-1 border border-slate-200 dark:border-slate-700 rounded">backups/</code> folder inside your data directory. At most one snapshot per hour is generated, retaining the 30 most recent files.
+          Before each save, the application captures an hourly snapshot into the <code className="font-mono bg-slate-100 dark:bg-slate-800 px-1 border border-slate-200 dark:border-slate-700 rounded">backups/</code> folder inside your data directory. Each snapshot is a copy of the file as it was just before being overwritten, so you can undo a bad change. At most one snapshot per hour is generated, retaining the 30 most recent files. While encryption is active, new snapshots are encrypted too; snapshots made before you turned it on stay readable until you delete them.
         </p>
 
         {isBackupsLoading && backups.length === 0 ? (

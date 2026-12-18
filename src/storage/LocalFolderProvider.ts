@@ -16,6 +16,15 @@ import { validateAppDataPayload, CURRENT_SCHEMA_VERSION } from './schemaValidato
 import { encryptData, decryptData, EncryptedPackage } from '../utils/security';
 
 export const DATA_FILE_NAME = 'sem-coach-data.json';
+
+function isEncryptedPackageText(text: string): boolean {
+  try {
+    const obj = JSON.parse(text) as Record<string, unknown>;
+    return !!obj && obj.algorithm === 'AES-GCM-256' && typeof obj.ciphertext === 'string';
+  } catch {
+    return false;
+  }
+}
 export const BACKUPS_DIR_NAME = 'backups';
 
 export class LocalFolderProvider implements StorageProvider {
@@ -431,9 +440,11 @@ export class LocalFolderProvider implements StorageProvider {
       }
     }
 
-    // CREATE ROLLING BACKUP IN "backups" SUBFOLDER BEFORE OVERWRITING
+    // CREATE ROLLING BACKUP IN "backups" SUBFOLDER BEFORE OVERWRITING.
+    // The backup is a copy of the file as it is on disk right now (the version about to be
+    // replaced), so a bad change can always be undone from the backups folder.
     try {
-      await this.createBackup(data);
+      await this.createBackup(data, encryptionPassphrase, currentFile);
     } catch (backupErr) {
       console.warn('[Rolling Backup Notice]', backupErr);
     }
@@ -510,9 +521,12 @@ export class LocalFolderProvider implements StorageProvider {
    * At most one per hour (skips if one exists from the current hour).
    * Keeps newest 30, deletes older.
    */
-  public async createBackup(data: AppDataPayload): Promise<void> {
+  public async createBackup(
+    data: AppDataPayload,
+    encryptionPassphrase?: string | null,
+    previousFile?: File
+  ): Promise<void> {
     const dir = await this.ensurePermission();
-    const backupsDir = await dir.getDirectoryHandle(BACKUPS_DIR_NAME, { create: true });
 
     const existingBackups = await this.listBackups();
 
@@ -524,10 +538,26 @@ export class LocalFolderProvider implements StorageProvider {
       return; // At most one per hour
     }
 
+    // Prefer the previous on-disk version; fall back to the data being saved only when
+    // there is no previous file (e.g. first save).
+    let backupContent: string;
+    const previousText = previousFile && previousFile.size > 0 ? await previousFile.text() : '';
+    if (previousText.trim()) {
+      backupContent = previousText;
+    } else {
+      backupContent = JSON.stringify(data, null, 2);
+    }
+
+    // When the passphrase lock is on, every backup is written encrypted too.
+    if (encryptionPassphrase && encryptionPassphrase.trim() && !isEncryptedPackageText(backupContent)) {
+      const pkg = await encryptData(backupContent, encryptionPassphrase);
+      backupContent = JSON.stringify(pkg, null, 2);
+    }
+
+    const backupsDir = await dir.getDirectoryHandle(BACKUPS_DIR_NAME, { create: true });
     const timestampName = `sem-backup-${now.toISOString().replace(/[:.]/g, '-')}.json`;
     const backupFileHandle = await backupsDir.getFileHandle(timestampName, { create: true });
 
-    const backupContent = JSON.stringify(data, null, 2);
     const writable = await (backupFileHandle as any).createWritable();
     await writable.write(backupContent);
     await writable.close();
@@ -593,7 +623,10 @@ export class LocalFolderProvider implements StorageProvider {
   /**
    * Restores a backup file from the "backups" subfolder.
    */
-  public async restoreBackup(backupName: string): Promise<StorageLoadResult> {
+  public async restoreBackup(
+    backupName: string,
+    encryptionPassphrase?: string | null
+  ): Promise<StorageLoadResult> {
     const dir = await this.ensurePermission();
     const backupsDir = await dir.getDirectoryHandle(BACKUPS_DIR_NAME, { create: false });
     const fileHandle = await backupsDir.getFileHandle(backupName, { create: false });
@@ -612,6 +645,32 @@ export class LocalFolderProvider implements StorageProvider {
           }`,
         },
       };
+    }
+
+    // Encrypted backup (written while the passphrase lock was on)
+    const maybePkg = parsed as Record<string, unknown>;
+    if (maybePkg && maybePkg.algorithm === 'AES-GCM-256' && typeof maybePkg.ciphertext === 'string') {
+      if (!encryptionPassphrase) {
+        return {
+          status: 'error',
+          error: {
+            message: `Backup "${backupName}" is encrypted. Turn on the passphrase lock with the same passphrase to restore it.`,
+          },
+        };
+      }
+      try {
+        const plain = await decryptData(maybePkg as unknown as EncryptedPackage, encryptionPassphrase);
+        parsed = JSON.parse(plain);
+      } catch (decryptErr: unknown) {
+        return {
+          status: 'error',
+          error: {
+            message: `Backup "${backupName}" could not be decrypted with the current passphrase. (${
+              decryptErr instanceof Error ? decryptErr.message : String(decryptErr)
+            })`,
+          },
+        };
+      }
     }
 
     const validation = validateAppDataPayload(parsed);

@@ -87,8 +87,12 @@ export interface StorageProvider {
     encryptionPassphrase?: string | null
   ): Promise<{ lastModified: number }>;
   listBackups(): Promise<BackupItem[]>;
-  createBackup(data: AppDataPayload): Promise<void>;
-  restoreBackup(backupName: string): Promise<StorageLoadResult>;
+  createBackup(
+    data: AppDataPayload,
+    encryptionPassphrase?: string | null,
+    previousFile?: File
+  ): Promise<void>;
+  restoreBackup(backupName: string, encryptionPassphrase?: string | null): Promise<StorageLoadResult>;
   checkExternalChange(): Promise<{ changed: boolean; diskLastModified?: number }>;
   canSave(): boolean;
   getLastModified(): number | null;

@@ -73,6 +73,8 @@ import {
   GlobalSavingsStats,
 } from './savingsStats';
 import { validateAppDataPayload, CURRENT_SCHEMA_VERSION } from '../storage/schemaValidator';
+import { toLocalDateString } from '../utils/localDate';
+import { csvText } from '../utils/csv';
 
 export type ViewType = 'dashboard' | 'customers' | 'settings' | 'goals';
 
@@ -200,6 +202,8 @@ interface AppContextType {
   isDisconnected: boolean;
   isWorkspaceUninitialized: boolean;
   startupError: StorageError | null;
+  saveError: StorageError | null;
+  dismissSaveError: () => void;
   showConflictModal: boolean;
   conflictDiskTime: number | null;
   externalChangeDetected: boolean;
@@ -370,11 +374,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
 
   const [isDataDirty, setIsDataDirty] = useState<boolean>(false);
+  // Increases on every in-memory data change (drives autosave timing and save bookkeeping)
+  const [dataRevision, setDataRevision] = useState<number>(0);
   const hasLoadedDataRef = useRef<boolean>(false);
   const [loadedEpoch, setLoadedEpoch] = useState<number>(0);
 
   // DATA LOADED CALLBACK
-  const handleDataLoaded = useCallback((data: AppDataPayload) => {
+  const handleDataLoaded = useCallback((data: AppDataPayload, options?: { needsSave?: boolean }) => {
     hasLoadedDataRef.current = false;
     setCustomers(data.customers || []);
     setTeamMembers(data.teamMembers || []);
@@ -410,6 +416,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setTimeout(() => {
       hasLoadedDataRef.current = true;
       setLoadedEpoch(prev => prev + 1);
+      if (options?.needsSave) {
+        // Data came from an import (JSON file or vault), not from the data file on disk:
+        // mark it unsaved so autosave writes it and closing the app warns until it does.
+        setIsDataDirty(true);
+        setDataRevision(prev => prev + 1);
+      }
     }, 100);
   }, []);
 
@@ -453,6 +465,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     getCurrentData,
     onDataLoaded: handleDataLoaded,
     isDataDirty,
+    dataRevision,
     onSaveSuccess: () => setIsDataDirty(false),
   });
 
@@ -460,6 +473,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (!hasLoadedDataRef.current) return;
     setIsDataDirty(true);
+    setDataRevision(prev => prev + 1);
   }, [
     customers,
     teamMembers,
@@ -556,7 +570,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return templateList.map((tmpl, idx) => {
       const targetDate = new Date(today);
       targetDate.setDate(targetDate.getDate() + idx * 28 + 14);
-      const dateString = targetDate.toISOString().split('T')[0];
+      const dateString = toLocalDateString(targetDate);
 
       return {
         id: `pe-${customerId}-${Date.now().toString(36)}-${idx}`,
@@ -577,7 +591,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     initialTeam: Array<Omit<EnergyTeamMember, 'id' | 'customerId'>> = []
   ): Customer => {
     const customerId = `cust-${Date.now()}`;
-    const now = new Date().toISOString().split('T')[0];
+    const now = toLocalDateString();
 
     const newCustomer: Customer = {
       ...customerData,
@@ -610,7 +624,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateCustomer = (updatedCustomer: Customer) => {
-    const now = new Date().toISOString().split('T')[0];
+    const now = toLocalDateString();
     setCustomers(prev =>
       prev.map(c => (c.id === updatedCustomer.id ? { ...updatedCustomer, updatedAt: now } : c))
     );
@@ -620,7 +634,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCustomers(prev =>
       prev.map(c =>
         c.id === id
-          ? { ...c, status: 'archived', updatedAt: new Date().toISOString().split('T')[0] }
+          ? { ...c, status: 'archived', updatedAt: toLocalDateString() }
           : c
       )
     );
@@ -630,7 +644,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCustomers(prev =>
       prev.map(c =>
         c.id === id
-          ? { ...c, status: 'active', updatedAt: new Date().toISOString().split('T')[0] }
+          ? { ...c, status: 'active', updatedAt: toLocalDateString() }
           : c
       )
     );
@@ -802,7 +816,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const addProject = (projectData: Omit<Project, 'id' | 'updatedAt'>) => {
-    const now = new Date().toISOString().split('T')[0];
+    const now = toLocalDateString();
     const newProj: Project = {
       ...projectData,
       id: `proj-${Date.now()}`,
@@ -812,7 +826,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateProject = (updated: Project) => {
-    const now = new Date().toISOString().split('T')[0];
+    const now = toLocalDateString();
     setProjects(prev => prev.map(p => (p.id === updated.id ? { ...updated, updatedAt: now } : p)));
   };
 
@@ -1502,13 +1516,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       personalGoals,
       coachProfile,
       theme,
+      reminderSettings,
+      lastDigestSentAt,
       exportedAt: new Date().toISOString(),
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sem-coach-database-${new Date().toISOString().split('T')[0]}.json`;
+    a.download = `sem-coach-database-${toLocalDateString()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -1529,17 +1545,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     ];
 
     const rows = customers.map(c => [
-      `"${c.id}"`,
-      `"${c.name.replace(/"/g, '""')}"`,
-      `"${c.status}"`,
-      `"${c.program}"`,
-      `"${c.siteAddress.replace(/"/g, '""')}"`,
+      csvText(c.id),
+      csvText(c.name),
+      csvText(c.status),
+      csvText(c.program),
+      csvText(c.siteAddress),
       c.kwhBaseload,
       c.thermsBaseload,
       c.kwhGoal,
       c.thermsGoal,
-      `"${c.mvMethod.replace(/"/g, '""')}"`,
-      `"${c.createdAt}"`,
+      csvText(c.mvMethod),
+      csvText(c.createdAt),
     ]);
 
     const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
@@ -1547,7 +1563,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sem-customers-portfolio-${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `sem-customers-portfolio-${toLocalDateString()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -1574,21 +1590,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const rows = projects.map(p => {
       const cust = customers.find(c => c.id === p.customerId);
       return [
-        `"${p.id}"`,
-        `"${p.customerId}"`,
-        `"${(cust?.name || '').replace(/"/g, '""')}"`,
-        `"${p.name.replace(/"/g, '""')}"`,
-        `"${p.category}"`,
+        csvText(p.id),
+        csvText(p.customerId),
+        csvText(cust?.name || ''),
+        csvText(p.name),
+        csvText(p.category),
         p.kwhSavingsEstimated,
         p.thermsSavingsEstimated,
         p.probability,
-        `"${p.owner.replace(/"/g, '""')}"`,
-        `"${p.dueDate}"`,
-        `"${p.status}"`,
+        csvText(p.owner),
+        csvText(p.dueDate),
+        csvText(p.status),
         p.costEstimated || 0,
         p.verifiedSavingsKwh || 0,
         p.verifiedSavingsTherms || 0,
-        `"${(p.notes || '').replace(/"/g, '""')}"`,
+        csvText(p.notes || ''),
       ];
     });
 
@@ -1597,7 +1613,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sem-projects-register-${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `sem-projects-register-${toLocalDateString()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -1642,7 +1658,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     const data = validation.data;
-    handleDataLoaded(data);
+    handleDataLoaded(data, { needsSave: true });
 
     const counts: Record<string, number> = {
       customers: data.customers.length,
@@ -1780,6 +1796,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isDisconnected: storage.isDisconnected,
         isWorkspaceUninitialized: storage.isWorkspaceUninitialized,
         startupError: storage.startupError,
+        saveError: storage.saveError,
+        dismissSaveError: storage.dismissSaveError,
         showConflictModal: storage.showConflictModal,
         conflictDiskTime: storage.conflictDiskTime,
         externalChangeDetected: storage.externalChangeDetected,

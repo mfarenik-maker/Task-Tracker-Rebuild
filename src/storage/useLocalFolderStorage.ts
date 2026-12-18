@@ -25,6 +25,12 @@ interface UseLocalFolderStorageProps {
   getCurrentData: () => AppDataPayload;
   onDataLoaded: (data: AppDataPayload) => void;
   isDataDirty: boolean;
+  /**
+   * Increases by one on every in-memory data change. Used to (a) restart the 3-second
+   * autosave timer after each edit and (b) tell whether edits happened while a save
+   * was running, so those edits are never marked as saved without being written.
+   */
+  dataRevision: number;
   onSaveSuccess: () => void;
 }
 
@@ -32,6 +38,7 @@ export function useLocalFolderStorage({
   getCurrentData,
   onDataLoaded,
   isDataDirty,
+  dataRevision,
   onSaveSuccess,
 }: UseLocalFolderStorageProps) {
   const [provider] = useState(() => new LocalFolderProvider());
@@ -49,10 +56,28 @@ export function useLocalFolderStorage({
   const [externalChangeDetected, setExternalChangeDetected] = useState(false);
 
   // Optional Encryption State
-  const [encryptionPassphrase, setEncryptionPassphrase] = useState<string | null>(() => {
+  const [encryptionPassphrase, setEncryptionPassphraseState] = useState<string | null>(() => {
     // Session in-memory only
     return null;
   });
+  // Ref copy so a save started right after changing the passphrase uses the NEW value
+  // (previously the first save after turning the lock on was still written unencrypted).
+  const encryptionPassphraseRef = useRef<string | null>(null);
+  const setEncryptionPassphrase = useCallback((passphrase: string | null) => {
+    encryptionPassphraseRef.current = passphrase;
+    setEncryptionPassphraseState(passphrase);
+  }, []);
+
+  // Non-blocking save error (shown as a banner; edits stay in memory and can be retried)
+  const [saveError, setSaveError] = useState<StorageError | null>(null);
+
+  // Always-current references used by the save worker
+  const getCurrentDataRef = useRef(getCurrentData);
+  getCurrentDataRef.current = getCurrentData;
+  const onSaveSuccessRef = useRef(onSaveSuccess);
+  onSaveSuccessRef.current = onSaveSuccess;
+  const dataRevisionRef = useRef(dataRevision);
+  dataRevisionRef.current = dataRevision;
   const [needsPassphrase, setNeedsPassphrase] = useState(false);
   const [pendingEncryptedPkg, setPendingEncryptedPkg] = useState<{
     salt: string;
@@ -158,58 +183,75 @@ export function useLocalFolderStorage({
   }, [runStartupLoad]);
 
   // SINGLE-FLIGHT SAVE WORKER
+  // Reads data, passphrase and revision through refs so it always saves the latest state,
+  // including the follow-up save queued while another save was running.
+  const executeSaveRef = useRef<(forceOverwrite?: boolean) => Promise<void>>(async () => {});
   const executeSave = useCallback(
-    async (forceOverwrite: boolean = false): Promise<void> => {
-      if (!provider.canSave()) {
-        console.warn('[Save Guard] Saving rejected: workspace is not loaded or initialized.');
-        return;
-      }
-
-      if (isSavingRef.current) {
-        hasPendingSaveRef.current = true;
-        return;
-      }
-
-      isSavingRef.current = true;
-      setSyncStatus('saving');
-
-      try {
-        const payload = getCurrentData();
-        const result = await provider.save(payload, forceOverwrite, encryptionPassphrase);
-
-        if (result.status === 'success') {
-          setSyncStatus('saved');
-          setLastSavedAt(result.lastModified);
-          setShowConflictModal(false);
-          setExternalChangeDetected(false);
-          onSaveSuccess();
-        } else if (result.status === 'conflict') {
-          setSyncStatus('conflict');
-          setConflictDiskTime(result.diskLastModified);
-          setShowConflictModal(true);
-        } else if (result.status === 'disconnected') {
-          setSyncStatus('disconnected');
-          setIsDisconnected(true);
-        } else {
-          setSyncStatus('error');
-          setStartupError(result.error);
-        }
-      } catch (err: unknown) {
-        console.error('[Storage Save Error]', err);
-        setSyncStatus('error');
-        setStartupError({
-          message: err instanceof Error ? err.message : String(err),
-        });
-      } finally {
-        isSavingRef.current = false;
-        if (hasPendingSaveRef.current) {
-          hasPendingSaveRef.current = false;
-          executeSave(false);
-        }
-      }
-    },
-    [provider, getCurrentData, encryptionPassphrase, onSaveSuccess]
+    (forceOverwrite: boolean = false): Promise<void> => executeSaveRef.current(forceOverwrite),
+    []
   );
+  executeSaveRef.current = async (forceOverwrite: boolean = false): Promise<void> => {
+    if (!provider.canSave()) {
+      console.warn('[Save Guard] Saving rejected: workspace is not loaded or initialized.');
+      return;
+    }
+
+    if (isSavingRef.current) {
+      hasPendingSaveRef.current = true;
+      return;
+    }
+
+    isSavingRef.current = true;
+    setSyncStatus('saving');
+
+    let savedEverything = false;
+    try {
+      const revisionAtStart = dataRevisionRef.current;
+      const payload = getCurrentDataRef.current();
+      const result = await provider.save(payload, forceOverwrite, encryptionPassphraseRef.current);
+
+      if (result.status === 'success') {
+        setLastSavedAt(result.lastModified);
+        setShowConflictModal(false);
+        setExternalChangeDetected(false);
+        setSaveError(null);
+        if (dataRevisionRef.current === revisionAtStart) {
+          // Nothing changed while saving: everything in memory is now on disk.
+          savedEverything = true;
+          setSyncStatus('saved');
+          onSaveSuccessRef.current();
+        } else {
+          // Edits arrived during the save: keep them marked unsaved and save again.
+          setSyncStatus('unsaved');
+          hasPendingSaveRef.current = true;
+        }
+      } else if (result.status === 'conflict') {
+        setSyncStatus('conflict');
+        setConflictDiskTime(result.diskLastModified);
+        setShowConflictModal(true);
+      } else if (result.status === 'disconnected') {
+        setSyncStatus('disconnected');
+        setIsDisconnected(true);
+      } else {
+        setSyncStatus('error');
+        setSaveError(result.error);
+      }
+    } catch (err: unknown) {
+      console.error('[Storage Save Error]', err);
+      setSyncStatus('error');
+      setSaveError({
+        message: err instanceof Error ? err.message : String(err),
+      });
+    } finally {
+      isSavingRef.current = false;
+      if (hasPendingSaveRef.current && !savedEverything) {
+        hasPendingSaveRef.current = false;
+        void executeSaveRef.current(false);
+      } else {
+        hasPendingSaveRef.current = false;
+      }
+    }
+  };
 
   // DEBOUNCED SAVE: ~3 seconds after last edit
   useEffect(() => {
@@ -232,7 +274,7 @@ export function useLocalFolderStorage({
         clearTimeout(saveTimeoutRef.current);
       }
     };
-  }, [isDataDirty, provider, executeSave]);
+  }, [isDataDirty, dataRevision, provider, executeSave]);
 
   // BEFOREUNLOAD WARNING FOR UNSAVED CHANGES
   useEffect(() => {
@@ -309,8 +351,15 @@ export function useLocalFolderStorage({
     if (!pendingEncryptedPkg) return false;
     setSyncStatus('loading');
 
-    const res = await provider.decryptAndLoad(pendingEncryptedPkg, passphrase);
+    let res;
+    try {
+      res = await provider.decryptAndLoad(pendingEncryptedPkg, passphrase);
+    } catch (err: unknown) {
+      setSyncStatus('uninitialized');
+      throw err;
+    }
     if (res.status === 'success') {
+      setStartupError(null);
       setEncryptionPassphrase(passphrase);
       onDataLoaded(res.data);
       setLastSavedAt(res.lastModified);
@@ -318,11 +367,10 @@ export function useLocalFolderStorage({
       setPendingEncryptedPkg(null);
       setSyncStatus('saved');
       return true;
-    } else if (res.status === 'error') {
-      setStartupError(res.error);
-      setSyncStatus('error');
-      return false;
     }
+    // Wrong passphrase: stay on the passphrase screen (it shows its own message)
+    // instead of setting a blocking error that survives a later correct attempt.
+    setSyncStatus('uninitialized');
     return false;
   };
 
@@ -377,7 +425,7 @@ export function useLocalFolderStorage({
     }
 
     try {
-      const activePassphrase = passphrase || encryptionPassphrase;
+      const activePassphrase = passphrase || encryptionPassphraseRef.current;
       if (passphrase) setEncryptionPassphrase(passphrase);
 
       const res = await provider.initializeWorkspace(initialPayload, activePassphrase);
@@ -449,17 +497,38 @@ export function useLocalFolderStorage({
   const restoreFromBackup = async (backupName: string): Promise<boolean> => {
     setSyncStatus('loading');
     try {
-      const res = await provider.restoreBackup(backupName);
+      const res = await provider.restoreBackup(backupName, encryptionPassphraseRef.current);
       if (res.status === 'success') {
         onDataLoaded(res.data);
-        await provider.save(res.data, true, encryptionPassphrase);
-        setSyncStatus('saved');
-        setLastSavedAt(Date.now());
-        onSaveSuccess();
-        return true;
+        const saveRes = await provider.save(res.data, true, encryptionPassphraseRef.current);
+        if (saveRes.status === 'success') {
+          setSyncStatus('saved');
+          setLastSavedAt(saveRes.lastModified);
+          setSaveError(null);
+          onSaveSuccess();
+          return true;
+        }
+        // Restored into the app but NOT written to disk: report failure honestly.
+        if (saveRes.status === 'disconnected') {
+          setIsDisconnected(true);
+          setSyncStatus('disconnected');
+        } else {
+          setSyncStatus('error');
+          setSaveError(
+            saveRes.status === 'error' || saveRes.status === 'conflict'
+              ? saveRes.error
+              : { message: 'Restored backup could not be written to the data folder.' }
+          );
+        }
+        return false;
+      }
+      setSyncStatus(provider.canSave() ? 'saved' : 'error');
+      if (res.status === 'error') {
+        setSaveError(res.error);
       }
     } catch (err) {
       console.error('[Restore Backup Error]', err);
+      setSyncStatus('error');
     }
     return false;
   };
@@ -474,6 +543,8 @@ export function useLocalFolderStorage({
     isDisconnected,
     isWorkspaceUninitialized,
     startupError,
+    saveError,
+    dismissSaveError: () => setSaveError(null),
     showConflictModal,
     conflictDiskTime,
     externalChangeDetected,
