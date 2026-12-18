@@ -180,6 +180,7 @@
   --neu-inset: inset 3px 3px 6px rgb(116 102 70 / 0.16), inset -3px -3px 6px rgb(255 255 255 / 0.85);
   --neu-pressed: inset 4px 4px 9px rgb(116 102 70 / 0.22), inset -4px -4px 9px rgb(255 255 255 / 0.7);
   --neu-edge: rgb(110 95 60 / 0.14);
+  --raised-tile: #fcfbf7;
 }
 .dark {
   --page-bg: #151915;
@@ -265,9 +266,12 @@ html:not(.dark) :is([class^="border-slate-200"], [class*=" border-slate-200"], [
 [class*="bg-surface"] :is([class^="bg-surface"], [class*=" bg-surface"]):is([class*="rounded-lg"], [class*="rounded-xl"]):not(button):not(input):not(select):not(textarea) {
   box-shadow: var(--neu-raised-sm);
 }
-/* Quiet, recessed wells (stone-tinted boxes) look pressed into the surface */
+/* Boxes inside other boxes sit on top as a raised, slightly lighter layer */
 :is([class^="bg-slate-50"], [class*=" bg-slate-50"]):is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"]):not(button):not(input):not(select):not(textarea):not(label) {
-  box-shadow: var(--neu-inset);
+  box-shadow: var(--neu-raised-sm);
+}
+html:not(.dark) :is([class^="bg-slate-50"], [class*=" bg-slate-50"]):is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"]):not(button):not(input):not(select):not(textarea):not(label) {
+  background-color: var(--raised-tile);
 }
 
 /* Solid action buttons (primary/accent color set inline) become raised pills */
