@@ -422,3 +422,34 @@ button[role="switch"] > span {
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #4f554e;
 }
+
+/* ---------------------------------------------------------------
+ * PROGRAM TRACK COLORS
+ * The color itself comes from src/utils/trackColors.ts as an inline
+ * --track variable, so every theme can carry its own track palette.
+ * --------------------------------------------------------------- */
+.track-dot {
+  background-color: var(--track);
+}
+.track-text {
+  color: color-mix(in srgb, var(--track) 78%, black);
+}
+.dark .track-text {
+  color: color-mix(in srgb, var(--track) 62%, white);
+}
+.track-badge {
+  background-color: color-mix(in srgb, var(--track) 13%, transparent);
+  border-color: color-mix(in srgb, var(--track) 42%, transparent) !important;
+  color: color-mix(in srgb, var(--track) 72%, black);
+}
+.dark .track-badge {
+  background-color: color-mix(in srgb, var(--track) 22%, transparent);
+  border-color: color-mix(in srgb, var(--track) 50%, transparent) !important;
+  color: color-mix(in srgb, var(--track) 55%, white);
+}
+.track-group {
+  background-color: color-mix(in srgb, var(--track) 10%, transparent);
+}
+.dark .track-group {
+  background-color: color-mix(in srgb, var(--track) 16%, transparent);
+}

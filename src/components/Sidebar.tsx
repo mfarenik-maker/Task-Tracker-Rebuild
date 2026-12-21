@@ -5,6 +5,7 @@ import {
   getCustomerProgramGroup,
   SidebarProgramGroupKey,
 } from '../utils/customerGrouping';
+import { trackStyle } from '../utils/trackColors';
 import {
   LayoutDashboard,
   Building2,
@@ -75,19 +76,6 @@ export const Sidebar: React.FC = () => {
       ...prev,
       [groupKey]: !prev[groupKey],
     }));
-  };
-
-  const getCohortDotColor = (program: string) => {
-    switch (program) {
-      case 'First Year':
-        return 'bg-blue-500';
-      case 'Fall Continuous':
-        return 'bg-amber-500';
-      case 'Winter Continuous':
-        return 'bg-cyan-500';
-      default:
-        return 'bg-purple-500';
-    }
   };
 
   const isAppearanceActive = currentView === 'settings' && settingsActiveTab === 'appearance' && !selectedCustomerId;
@@ -259,10 +247,9 @@ export const Sidebar: React.FC = () => {
                         type="button"
                         onClick={() => toggleGroup(group.key)}
                         aria-expanded={isGroupExpanded}
-                        className={`w-full flex items-center justify-between px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
-                          isEmpty
-                            ? 'text-slate-400 dark:text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/60'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                        style={trackStyle(group.label, theme.preset)}
+                        className={`w-full flex items-center justify-between px-2 py-1 rounded-lg text-[11px] font-bold transition-colors hover:brightness-95 dark:hover:brightness-125 ${
+                          isEmpty ? 'opacity-60' : 'track-group'
                         }`}
                       >
                         <div className="flex items-center space-x-1.5 min-w-0">
@@ -271,12 +258,8 @@ export const Sidebar: React.FC = () => {
                           ) : (
                             <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
                           )}
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${getCohortDotColor(group.label)} ${
-                              isEmpty ? 'opacity-40' : ''
-                            }`}
-                          />
-                          <span className="truncate">{group.label}</span>
+                          <span className="w-2 h-2 rounded-full shrink-0 track-dot" />
+                          <span className="truncate track-text">{group.label}</span>
                         </div>
                         <span
                           className={`text-[10px] font-bold px-1.5 rounded-full shrink-0 ${
@@ -297,11 +280,12 @@ export const Sidebar: React.FC = () => {
                               <button
                                 key={cust.id}
                                 onClick={() => navigateToCustomer(cust.id, 'milestones')}
-                                style={
-                                  isSelected
+                                style={{
+                                  ...trackStyle(cust.program, theme.preset),
+                                  ...(isSelected
                                     ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
-                                    : undefined
-                                }
+                                    : {}),
+                                }}
                                 className={`w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all flex items-center justify-between group ${
                                   isSelected
                                     ? 'font-bold shadow-2xs'
@@ -310,12 +294,9 @@ export const Sidebar: React.FC = () => {
                               >
                                 <div className="flex items-center space-x-2 min-w-0 pr-1">
                                   <span
-                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${!isSelected ? getCohortDotColor(cust.program) : ''}`}
-                                    style={
-                                      isSelected
-                                        ? { backgroundColor: theme.accentColor }
-                                        : undefined
-                                    }
+                                    className={`w-2 h-2 rounded-full shrink-0 track-dot ${
+                                      isSelected ? 'ring-2 ring-white/80' : ''
+                                    }`}
                                   />
                                   <span className="truncate">{cust.name}</span>
                                 </div>

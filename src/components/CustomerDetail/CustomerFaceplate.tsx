@@ -27,6 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import { CustomerInfoPdfModal } from './CustomerInfoPdfModal';
+import { trackStyle } from '../../utils/trackColors';
 
 interface CustomerFaceplateProps {
   customer: Customer;
@@ -77,18 +78,6 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
     setTimeout(() => setCopiedLink(null), 2000);
   };
 
-  const getProgramBadge = (program: string) => {
-    switch (program) {
-      case 'First Year':
-        return 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
-      case 'Fall Continuous':
-        return 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800';
-      case 'Winter Continuous':
-        return 'bg-cyan-50 dark:bg-cyan-950/50 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800';
-      default:
-        return 'bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800';
-    }
-  };
 
   return (
     <div className="bg-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-6 text-slate-800 dark:text-slate-100 transition-colors">
@@ -106,7 +95,8 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
             <span>Back to Customers</span>
           </button>
 
-          <span className={`text-xs font-bold px-3 py-1 rounded-full border ${getProgramBadge(customer.program)}`}>
+          <span className={`text-xs font-bold px-3 py-1 rounded-full border track-badge`}
+                  style={trackStyle(customer.program, theme.preset)}>
             {customer.program} Track
           </span>
 

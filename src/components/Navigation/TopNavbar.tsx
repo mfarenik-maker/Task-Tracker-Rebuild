@@ -22,6 +22,7 @@ import {
   FolderKey,
   X,
 } from 'lucide-react';
+import { trackStyle } from '../../utils/trackColors';
 
 export const TopNavbar: React.FC = () => {
   const {
@@ -56,18 +57,6 @@ export const TopNavbar: React.FC = () => {
 
   const activeCustomers = customers.filter(c => c.status === 'active');
 
-  const getProgramBadge = (program: string) => {
-    switch (program) {
-      case 'First Year':
-        return 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
-      case 'Fall Continuous':
-        return 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800';
-      case 'Winter Continuous':
-        return 'bg-cyan-50 dark:bg-cyan-950/50 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800';
-      default:
-        return 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
-    }
-  };
 
   return (
     <>
@@ -187,9 +176,8 @@ export const TopNavbar: React.FC = () => {
                   {currentCustomer.name}
                 </span>
                 <span
-                  className={`hidden md:inline text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getProgramBadge(
-                    currentCustomer.program
-                  )}`}
+                  className={`hidden md:inline text-[10px] font-semibold px-2 py-0.5 rounded-full border track-badge`}
+                  style={trackStyle(currentCustomer.program, theme.preset)}
                 >
                   {currentCustomer.program}
                 </span>
