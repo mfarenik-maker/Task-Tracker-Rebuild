@@ -98,7 +98,7 @@ export const MeetingTemplatesTab: React.FC = () => {
 
       {/* Filter Tabs by Category */}
       <div className="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 flex-wrap">
-        <div className="flex items-center space-x-1.5 overflow-x-auto scrollbar-none py-1">
+        <div className="flex items-center space-x-1.5 overflow-x-auto pt-1 pb-2">
           <button
             onClick={() => setSelectedCategory('all')}
             style={selectedCategory === 'all' ? { backgroundColor: theme.primaryColor, color: '#ffffff' } : undefined}

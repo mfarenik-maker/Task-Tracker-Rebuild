@@ -296,7 +296,7 @@ export const ProgramTemplatesTab: React.FC = () => {
 
       {/* Program Selector Tabs & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
-        <div className="flex items-center space-x-1.5 overflow-x-auto scrollbar-none py-1">
+        <div className="flex items-center space-x-1.5 overflow-x-auto pt-1 pb-2">
           {availablePrograms.map(prog => {
             const isSelected = selectedProgram === prog;
             return (

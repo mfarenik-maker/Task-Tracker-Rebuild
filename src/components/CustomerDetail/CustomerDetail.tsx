@@ -61,7 +61,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customer }) => {
 
       {/* Tabs Bar */}
       <div className="bg-surface dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden transition-colors">
-        <div className="px-4 pt-4 pb-3 border-b border-slate-200/70 dark:border-slate-800 overflow-x-auto scrollbar-none">
+        <div className="px-4 pt-4 pb-3 border-b border-slate-200/70 dark:border-slate-800 overflow-x-auto">
         <div role="tablist" className="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-slate-800/80 shadow-[inset_0_1px_2px_rgb(60_52_30/0.08)]">
           <button
             onClick={() => setActiveTab('milestones')}

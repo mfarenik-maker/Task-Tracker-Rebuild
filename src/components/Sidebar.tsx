@@ -6,12 +6,12 @@ import {
   SidebarProgramGroupKey,
 } from '../utils/customerGrouping';
 import { trackStyle } from '../utils/trackColors';
+import { SETTINGS_SECTIONS } from './Settings/settingsSections';
 import {
   LayoutDashboard,
   Building2,
   Settings,
   Plus,
-  Zap,
   ChevronDown,
   ChevronRight,
   ChevronLeft,
@@ -47,6 +47,7 @@ export const Sidebar: React.FC = () => {
   } = useApp();
 
   const [isCustomersExpanded, setIsCustomersExpanded] = useState(true);
+  const [isSettingsExpanded, setIsSettingsExpanded] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState<Record<SidebarProgramGroupKey, boolean>>({
     'First Year': true,
     'Fall Continuous': true,
@@ -81,6 +82,11 @@ export const Sidebar: React.FC = () => {
   const isAppearanceActive = currentView === 'settings' && settingsActiveTab === 'appearance' && !selectedCustomerId;
   const isSettingsActive = currentView === 'settings' && settingsActiveTab !== 'appearance' && !selectedCustomerId;
 
+  // Open the settings list whenever a settings page is showing
+  useEffect(() => {
+    if (isSettingsActive) setIsSettingsExpanded(true);
+  }, [isSettingsActive]);
+
   if (isSidebarHidden) {
     return null;
   }
@@ -103,15 +109,17 @@ export const Sidebar: React.FC = () => {
         {/* Brand Header */}
         <div className="p-3.5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center space-x-2.5 min-w-0">
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center font-black shadow-sm transition-colors shrink-0"
-              style={{ backgroundColor: theme.primaryColor, color: theme.accentColor }}
-            >
-              <Zap className="w-5 h-5 fill-current" />
+            <div className="w-10 h-10 rounded-full flex items-center justify-center bg-ivory shadow-sm shrink-0 ring-1 ring-black/5">
+              <img
+                src={`${import.meta.env.BASE_URL}logo.png`}
+                alt="SEM Coach Sidekick logo"
+                className="w-9 h-9 object-contain"
+                draggable={false}
+              />
             </div>
             <div className="min-w-0">
               <h1 className="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white flex items-center gap-1 truncate">
-                SEM Coach <span style={{ color: theme.accentColor }} className="font-bold">Pro</span>
+                SEM Coach <span style={{ color: theme.accentColor }} className="font-bold">Sidekick</span>
               </h1>
               <p className="text-[10px] text-slate-400 font-medium truncate">
                 Industrial Energy Management
@@ -395,36 +403,60 @@ export const Sidebar: React.FC = () => {
             </button>
           </div>
 
-          {/* Settings & Templates */}
+          {/* Settings & Templates: expands to list every settings page */}
           <div className="pt-0.5">
             <button
-              onClick={() => {
-                setSelectedCustomerId(null);
-                setCurrentView('settings');
-              }}
-              style={
-                isSettingsActive
-                  ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
-                  : undefined
-              }
+              type="button"
+              onClick={() => setIsSettingsExpanded(prev => !prev)}
+              aria-expanded={isSettingsExpanded}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                 isSettingsActive
-                  ? 'shadow-xs'
+                  ? 'text-slate-900 dark:text-white'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <div className="flex items-center space-x-2.5">
                 <Settings
                   className="w-4 h-4"
-                  style={
-                    isSettingsActive
-                      ? { color: theme.accentColor }
-                      : undefined
-                  }
+                  style={isSettingsActive ? { color: theme.accentColor } : undefined}
                 />
                 <span>Settings & Templates</span>
               </div>
+              {isSettingsExpanded ? (
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              ) : (
+                <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              )}
             </button>
+
+            {isSettingsExpanded && (
+              <div className="mt-1 pl-2 pr-1 space-y-0.5 border-l-2 border-slate-100 dark:border-slate-800 ml-4">
+                {SETTINGS_SECTIONS.filter(section => section.id !== 'appearance').map(section => {
+                  const isActive = isSettingsActive && settingsActiveTab === section.id;
+                  const Icon = section.icon;
+                  return (
+                    <button
+                      key={section.id}
+                      type="button"
+                      onClick={() => navigateToSettings(section.id)}
+                      aria-current={isActive ? 'page' : undefined}
+                      style={isActive ? { backgroundColor: theme.primaryColor, color: '#ffffff' } : undefined}
+                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all flex items-center gap-2 ${
+                        isActive
+                          ? 'font-bold shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      <Icon
+                        className="w-3.5 h-3.5 shrink-0"
+                        style={isActive ? { color: theme.accentColor } : undefined}
+                      />
+                      <span className="truncate">{section.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </nav>
       </div>

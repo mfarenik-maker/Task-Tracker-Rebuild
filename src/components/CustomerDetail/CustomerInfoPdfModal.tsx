@@ -178,7 +178,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
                 <span className="text-[9px] font-extrabold uppercase tracking-widest text-amber-600 block">
-                  SEM Coach Pro  •  Facility Briefing & Transition Handoff
+                  SEM Coach Sidekick  •  Facility Briefing & Transition Handoff
                 </span>
                 <h1 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-0.5">
                   {customer.name}
@@ -413,7 +413,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
             {/* Document Footer */}
             <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[9px] text-slate-400">
               <span>CONFIDENTIAL — Internal SEM Energy Coaching & Facility Transition Handoff Document</span>
-              <span>Page 1 of 1 • SEM Coach Pro</span>
+              <span>Page 1 of 1 • SEM Coach Sidekick</span>
             </div>
           </div>
         </div>

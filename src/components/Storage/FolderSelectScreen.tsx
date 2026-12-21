@@ -52,7 +52,7 @@ export const FolderSelectScreen: React.FC<FolderSelectScreenProps> = ({
               Choose your data folder
             </h1>
             <p className="text-xs text-slate-500 font-medium">
-              SEM Coach Pro • Local Storage Security
+              SEM Coach Sidekick • Local Storage Security
             </p>
           </div>
         </div>
@@ -69,7 +69,7 @@ export const FolderSelectScreen: React.FC<FolderSelectScreenProps> = ({
                 Please open this app in <strong>Microsoft Edge</strong> or <strong>Google Chrome</strong>.
               </p>
               <p className="text-[11px] text-rose-700">
-                SEM Coach Pro uses the standard File System Access API to store your cohort data directly inside your synced company OneDrive folder with zero cloud network leaks.
+                SEM Coach Sidekick uses the standard File System Access API to store your cohort data directly inside your synced company OneDrive folder with zero cloud network leaks.
               </p>
             </div>
 

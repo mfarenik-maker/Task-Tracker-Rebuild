@@ -118,7 +118,7 @@ export const CustomersView: React.FC = () => {
       {/* Filter and Search Bar */}
       <div className="bg-surface dark:bg-surface p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors">
         {/* Cohort Tabs */}
-        <div className="flex items-center space-x-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+        <div className="flex items-center space-x-2 overflow-x-auto pb-2">
           {cohortTabs.map(cohort => {
             const isSelected = selectedCohort === cohort;
             const count =

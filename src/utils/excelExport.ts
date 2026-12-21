@@ -42,8 +42,8 @@ export const exportCustomerProjectsToExcel = async (
 ): Promise<void> => {
   const siteProjects = projects.filter(p => p.customerId === customer.id);
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'SEM Coach Pro';
-  workbook.lastModifiedBy = 'SEM Coach Pro';
+  workbook.creator = 'SEM Coach Sidekick';
+  workbook.lastModifiedBy = 'SEM Coach Sidekick';
   workbook.created = new Date();
   workbook.modified = new Date();
 
@@ -192,8 +192,8 @@ export const exportAllPortfolioProjectsToExcel = async (
   projects: Project[]
 ): Promise<void> => {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'SEM Coach Pro';
-  workbook.lastModifiedBy = 'SEM Coach Pro';
+  workbook.creator = 'SEM Coach Sidekick';
+  workbook.lastModifiedBy = 'SEM Coach Sidekick';
   workbook.created = new Date();
   workbook.modified = new Date();
 

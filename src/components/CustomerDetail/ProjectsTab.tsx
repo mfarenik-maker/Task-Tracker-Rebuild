@@ -152,7 +152,7 @@ export const ProjectsTab: React.FC<ProjectsTabProps> = ({ customer }) => {
 
       {/* Filter and Action Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-        <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex items-center space-x-1.5 overflow-x-auto pb-2">
           {(['all', 'identified', 'approved', 'implementing', 'completed', 'verified'] as const).map(st => (
             <button
               key={st}

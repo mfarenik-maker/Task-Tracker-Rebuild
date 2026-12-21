@@ -248,7 +248,7 @@ export const GlobalSearchBar: React.FC = () => {
           ) : (
             <>
               {/* Filter chips */}
-              <div className="p-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+              <div className="p-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto">
                 <button
                   type="button"
                   data-shape="segment"
