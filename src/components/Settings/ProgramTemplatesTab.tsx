@@ -23,6 +23,7 @@ import {
   Info,
 } from 'lucide-react';
 import { DEFAULT_PROGRAM_TEMPLATES } from '../../data/defaultData';
+import { FormattedText } from '../Common/FormattedText';
 
 export const ProgramTemplatesTab: React.FC = () => {
   const {
@@ -458,7 +459,7 @@ export const ProgramTemplatesTab: React.FC = () => {
 
                     {el.defaultNotes && (
                       <p className="text-slate-500 dark:text-slate-400 text-[11px] whitespace-pre-wrap break-words">
-                        {el.defaultNotes}
+                        <FormattedText text={el.defaultNotes} />
                       </p>
                     )}
                   </div>

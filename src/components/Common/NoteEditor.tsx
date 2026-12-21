@@ -1,5 +1,6 @@
 import React, { useRef, useState, useCallback, useImperativeHandle, forwardRef } from 'react';
-import { List } from 'lucide-react';
+import { List, Bold, Italic, Underline } from 'lucide-react';
+import { toggleFormat, FormatKind } from '../../utils/richText';
 
 export interface NoteEditorProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   containerClassName?: string;
@@ -397,9 +398,36 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(
       );
     };
 
+    const applyFormat = (kind: FormatKind) => {
+      const textarea = textareaRef.current;
+      if (!textarea) return;
+      const res = toggleFormat(textarea.value, textarea.selectionStart, textarea.selectionEnd, kind);
+      applyTextChange(
+        textarea,
+        res.replacement,
+        res.rangeStart,
+        res.rangeEnd,
+        res.newCursorStart,
+        res.newCursorEnd,
+        dispatchChange
+      );
+    };
+
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
       const textarea = textareaRef.current;
       if (!textarea) return;
+
+      // Ctrl+B / Ctrl+I / Ctrl+U: bold, italic, underline (Cmd on Mac)
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
+        const key = e.key.toLowerCase();
+        const kind: FormatKind | null =
+          key === 'b' ? 'bold' : key === 'i' ? 'italic' : key === 'u' ? 'underline' : null;
+        if (kind) {
+          e.preventDefault();
+          applyFormat(kind);
+          return;
+        }
+      }
 
       // 5. Accessibility: press Esc to release tab trapping so Tab moves focus normally
       if (e.key === 'Escape') {
@@ -496,7 +524,7 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(
       .concat(' border-t-0 focus:z-10');
 
     return (
-      <div className={`w-full group/note-editor ${containerClassName}`}>
+      <div className={`note-editor w-full group/note-editor ${containerClassName}`}>
         {/* Subtle compact toolbar above the textarea */}
         <div className="flex items-center justify-between px-2.5 py-1 bg-slate-100/90 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-t-lg text-slate-500 dark:text-slate-400 text-[10px] select-none transition-colors">
           <div className="flex items-center space-x-1">
@@ -509,6 +537,40 @@ export const NoteEditor = forwardRef<NoteEditorRef, NoteEditorProps>(
             >
               <List className="w-3.5 h-3.5" />
               <span className="font-semibold text-[10px]">Bullet</span>
+            </button>
+            <span className="w-px h-3.5 bg-slate-300 dark:bg-slate-600 mx-0.5" />
+            <button
+              type="button"
+              onMouseDown={e => e.preventDefault()}
+              onClick={() => applyFormat('bold')}
+              tabIndex={-1}
+              title="Bold (Ctrl+B)"
+              aria-label="Bold (Ctrl+B)"
+              className="p-1 text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 rounded transition-colors"
+            >
+              <Bold className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => e.preventDefault()}
+              onClick={() => applyFormat('italic')}
+              tabIndex={-1}
+              title="Italic (Ctrl+I)"
+              aria-label="Italic (Ctrl+I)"
+              className="p-1 text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 rounded transition-colors"
+            >
+              <Italic className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onMouseDown={e => e.preventDefault()}
+              onClick={() => applyFormat('underline')}
+              tabIndex={-1}
+              title="Underline (Ctrl+U)"
+              aria-label="Underline (Ctrl+U)"
+              className="p-1 text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 rounded transition-colors"
+            >
+              <Underline className="w-3.5 h-3.5" />
             </button>
           </div>
 

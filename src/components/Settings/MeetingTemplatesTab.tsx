@@ -16,6 +16,7 @@ import {
   BookOpen,
   Sparkles,
 } from 'lucide-react';
+import { FormattedText } from '../Common/FormattedText';
 
 export const MeetingTemplatesTab: React.FC = () => {
   const {
@@ -30,6 +31,12 @@ export const MeetingTemplatesTab: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<MeetingType | 'all'>('all');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingTemplate, setEditingTemplate] = useState<MeetingTemplate | null>(null);
+  // Raw action items text while editing, split into a list only on save (keeps spaces typeable)
+  const [editActionItemsText, setEditActionItemsText] = useState('');
+  const openEditTemplate = (tmpl: MeetingTemplate) => {
+    setEditActionItemsText((tmpl.defaultActionItems || []).join('\n'));
+    setEditingTemplate(tmpl);
+  };
   const [templateToDelete, setTemplateToDelete] = useState<MeetingTemplate | null>(null);
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
 
@@ -194,7 +201,7 @@ export const MeetingTemplatesTab: React.FC = () => {
 
                   <div className="flex items-center space-x-1 shrink-0">
                     <button
-                      onClick={() => setEditingTemplate(tmpl)}
+                      onClick={() => openEditTemplate(tmpl)}
                       className="p-1.5 text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 rounded border border-slate-200 dark:border-slate-700 transition-colors"
                       title="Edit Template"
                     >
@@ -233,7 +240,7 @@ export const MeetingTemplatesTab: React.FC = () => {
                     <span>Default Agenda Outline</span>
                   </div>
                   <div className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed line-clamp-4">
-                    {tmpl.agenda}
+                    <FormattedText text={tmpl.agenda} />
                   </div>
                 </div>
 
@@ -432,7 +439,13 @@ export const MeetingTemplatesTab: React.FC = () => {
             <form
               onSubmit={e => {
                 e.preventDefault();
-                updateMeetingTemplate(editingTemplate);
+                updateMeetingTemplate({
+                  ...editingTemplate,
+                  defaultActionItems: editActionItemsText
+                    .split('\n')
+                    .map(s => s.trim())
+                    .filter(Boolean),
+                });
                 setEditingTemplate(null);
               }}
               className="space-y-3.5"
@@ -534,16 +547,8 @@ export const MeetingTemplatesTab: React.FC = () => {
                 <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Default Action Items (One per line)</label>
                 <NoteEditor
                   rows={2}
-                  value={(editingTemplate.defaultActionItems || []).join('\n')}
-                  onChange={e =>
-                    setEditingTemplate({
-                      ...editingTemplate,
-                      defaultActionItems: e.target.value
-                        .split('\n')
-                        .map(s => s.trim())
-                        .filter(Boolean),
-                    })
-                  }
+                  value={editActionItemsText}
+                  onChange={e => setEditActionItemsText(e.target.value)}
                   className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:bg-surface dark:focus:bg-slate-800"
                 />
               </div>

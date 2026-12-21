@@ -1,6 +1,7 @@
 import ExcelJS from 'exceljs';
 import { toLocalDateString } from './localDate';
 import { Customer, Project } from '../types';
+import { stripFormatting } from './richText';
 
 /**
  * Format category code into readable English name
@@ -103,7 +104,7 @@ export const exportCustomerProjectsToExcel = async (
       cost: p.costEstimated || 0,
       owner: p.owner,
       dueDate: p.dueDate,
-      notes: p.notes || '',
+      notes: stripFormatting(p.notes),
       updatedAt: p.updatedAt || toLocalDateString(),
     });
   });
@@ -259,7 +260,7 @@ export const exportAllPortfolioProjectsToExcel = async (
       cost: p.costEstimated || 0,
       owner: p.owner,
       dueDate: p.dueDate,
-      notes: p.notes || '',
+      notes: stripFormatting(p.notes),
       updatedAt: p.updatedAt || '',
     });
   });

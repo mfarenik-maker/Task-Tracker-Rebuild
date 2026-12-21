@@ -27,6 +27,7 @@ import {
   ArrowUpRight,
   MoreVertical,
 } from 'lucide-react';
+import { FormattedText } from '../Common/FormattedText';
 
 interface GoalCardProps {
   goal: PersonalGoal;
@@ -239,7 +240,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({ goal, onEdit, onDelete }) =>
         {/* Goal Description */}
         {goal.description && (
           <p className="text-slate-600 dark:text-slate-400 text-xs mb-4 leading-relaxed whitespace-pre-wrap break-words">
-            {goal.description}
+            <FormattedText text={goal.description} />
           </p>
         )}
 
@@ -332,7 +333,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({ goal, onEdit, onDelete }) =>
                       </div>
                       {res.notes && (
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 whitespace-pre-wrap break-words">
-                          {res.notes}
+                          <FormattedText text={res.notes} />
                         </p>
                       )}
                       <div className="text-[10px] text-slate-400 truncate mt-0.5 font-mono">

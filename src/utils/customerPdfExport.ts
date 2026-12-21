@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import { Customer, EnergyTeamMember, normalizeMvMethod } from '../types';
 import { formatDisplayDate, formatPhoneNumber } from './dateAndPhoneUtils';
+import { stripFormatting } from './richText';
 
 export interface CustomerPdfExportOptions {
   customer: Customer;
@@ -256,7 +257,7 @@ export const exportCustomerInfoPdf = ({
   doc.setFontSize(7.5);
   doc.setTextColor(cDarkText[0], cDarkText[1], cDarkText[2]);
   const facilityProfileText =
-    customer.description ||
+    stripFormatting(customer.description) ||
     'Standard manufacturing and industrial operations profile. Baseline equipment includes compressed air systems, process chillers, rooftop HVAC units, and motor drive trains.';
   const splitProfile = doc.splitTextToSize(facilityProfileText, rightMidWidth - 7);
   doc.text(splitProfile.slice(0, 5), rightMidX + 3.5, currentY + 11.5);
@@ -477,7 +478,7 @@ export const exportCustomerInfoPdf = ({
       rowX += colEmail;
 
       // Phone / Notes
-      const phoneOrNotes = (member.phone ? formatPhoneNumber(member.phone) : '') || member.notes || '—';
+      const phoneOrNotes = (member.phone ? formatPhoneNumber(member.phone) : '') || stripFormatting(member.notes) || '—';
       doc.text(doc.splitTextToSize(phoneOrNotes, colPhone - 3)[0] || '', rowX, currentY + 4.8);
 
       currentY += rowHeight;

@@ -17,6 +17,7 @@ import {
   X,
   Bell,
 } from 'lucide-react';
+import { FormattedText } from '../Common/FormattedText';
 
 interface TasksTabProps {
   customer: Customer;
@@ -158,7 +159,7 @@ export const TasksTab: React.FC<TasksTabProps> = ({ customer }) => {
 
                     {t.notes && (
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 whitespace-pre-wrap break-words">
-                        {t.notes}
+                        <FormattedText text={t.notes} />
                       </p>
                     )}
 
