@@ -133,7 +133,7 @@ export const GlobalSearchBar: React.FC = () => {
   const openResult = (r: SearchResult) => {
     switch (r.kind) {
       case 'customer':
-        navigateToCustomer(r.id, 'milestones');
+        navigateToCustomer(r.id, 'projects');
         break;
       case 'project':
         navigateToCustomer(r.customerId!, 'projects');
