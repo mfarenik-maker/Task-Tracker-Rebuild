@@ -33,7 +33,7 @@ export const ReconnectFolderScreen: React.FC<ReconnectFolderScreenProps> = ({
         {/* Message */}
         <div className="bg-slate-100/70 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-2 leading-relaxed">
           <p>
-            SEM Coach Pro is linked to your folder:{' '}
+            SEM Coach Sidekick is linked to your folder:{' '}
             <strong className="text-amber-700 font-mono">{folderName || 'Selected Folder'}</strong>.
           </p>
           <p className="text-slate-500 text-[11px]">

@@ -1,5 +1,5 @@
 /**
- * Standardized Date and Phone Number utilities for SEM Coach Pro.
+ * Standardized Date and Phone Number utilities for SEM Coach Sidekick.
  * Date format standard: MM-DD-YYYY (or "MM-DD-YYYY to MM-DD-YYYY" for date ranges).
  * Phone number standard: (XXX) XXX-XXXX (with optional extension).
  */

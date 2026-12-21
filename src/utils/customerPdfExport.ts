@@ -504,7 +504,7 @@ export const exportCustomerInfoPdf = ({
   doc.text('CONFIDENTIAL — Internal SEM Energy Coaching & Facility Handoff Document. Contains proprietary industrial metrics.', marginX, footerY);
 
   doc.setFont('helvetica', 'bold');
-  doc.text('Page 1 of 1  •  SEM Coach Pro', pageWidth - marginX, footerY, { align: 'right' });
+  doc.text('Page 1 of 1  •  SEM Coach Sidekick', pageWidth - marginX, footerY, { align: 'right' });
 
   // 9. Save PDF to disk
   const sanitizedName = customer.name.replace(/[^a-zA-Z0-9_-]/g, '_');
