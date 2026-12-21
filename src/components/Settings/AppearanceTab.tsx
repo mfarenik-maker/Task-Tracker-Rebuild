@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { THEME_PRESETS, ThemePresetOption } from '../../data/defaultData';
+import { getTrackPalette } from '../../utils/trackColors';
+import { PRIMARY_PROGRAM_TRACKS } from '../../utils/customerGrouping';
 import { ThemePreset, TimelineStyle, ThemeMode } from '../../types';
 import {
   Palette,
@@ -320,9 +322,23 @@ export const AppearanceTab: React.FC = () => {
                     )}
                   </div>
 
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mb-3">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed mb-2">
                     {preset.description}
                   </p>
+
+                  {/* Program track colors that come with this theme */}
+                  <div className="flex flex-wrap items-center gap-1 mb-3" aria-label="Program track colors">
+                    {PRIMARY_PROGRAM_TRACKS.map(track => (
+                      <span
+                        key={track}
+                        className="track-badge border text-[9.5px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-1"
+                        style={{ ['--track' as string]: getTrackPalette(preset.id)[track] } as React.CSSProperties}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full track-dot" />
+                        {track}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
                 {/* Color swatches strip with preview tokens */}

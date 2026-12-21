@@ -19,6 +19,7 @@ import {
   FileDown,
 } from 'lucide-react';
 import { CustomerInfoPdfModal } from '../CustomerDetail/CustomerInfoPdfModal';
+import { trackStyle } from '../../utils/trackColors';
 
 export const CustomersView: React.FC = () => {
   const {
@@ -65,18 +66,6 @@ export const CustomersView: React.FC = () => {
     return matchesCohort && matchesSearch;
   });
 
-  const getProgramBadge = (program: string) => {
-    switch (program) {
-      case 'First Year':
-        return 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
-      case 'Fall Continuous':
-        return 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800';
-      case 'Winter Continuous':
-        return 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800';
-      default:
-        return 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800';
-    }
-  };
 
   const getMvBadge = (method?: string) => {
     const type = normalizeMvMethod(method);
@@ -213,7 +202,8 @@ export const CustomersView: React.FC = () => {
                   {/* Top Badges */}
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${getProgramBadge(customer.program)}`}>
+                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border track-badge`}
+                  style={trackStyle(customer.program, theme.preset)}>
                         {customer.program}
                       </span>
                       <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getMvBadge(customer.mvMethod).cls}`}>
