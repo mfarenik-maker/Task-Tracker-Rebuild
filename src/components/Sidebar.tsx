@@ -287,7 +287,7 @@ export const Sidebar: React.FC = () => {
                             return (
                               <button
                                 key={cust.id}
-                                onClick={() => navigateToCustomer(cust.id, 'milestones')}
+                                onClick={() => navigateToCustomer(cust.id, 'projects')}
                                 style={{
                                   ...trackStyle(cust.program, theme.preset),
                                   ...(isSelected

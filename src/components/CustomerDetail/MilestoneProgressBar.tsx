@@ -10,6 +10,7 @@ import {
   Video,
   AlertCircle,
   TrendingUp,
+  Pencil,
 } from 'lucide-react';
 import { formatDisplayDate } from '../../utils/dateAndPhoneUtils';
 
@@ -17,7 +18,9 @@ interface MilestoneProgressBarProps {
   programElements: ProgramElement[];
   meetings: MeetingLog[];
   programName: string;
-  onNavigateToTab?: (tab: 'milestones' | 'meetings') => void;
+  onNavigateToTab?: (tab: 'meetings') => void;
+  /** Opens the milestone editing window; with an id, opens that milestone's edit form. */
+  onEditMilestones?: (elementId?: string) => void;
 }
 
 export const MilestoneProgressBar: React.FC<MilestoneProgressBarProps> = ({
@@ -25,6 +28,7 @@ export const MilestoneProgressBar: React.FC<MilestoneProgressBarProps> = ({
   meetings,
   programName,
   onNavigateToTab,
+  onEditMilestones,
 }) => {
   const { theme } = useApp();
 
@@ -217,7 +221,7 @@ export const MilestoneProgressBar: React.FC<MilestoneProgressBarProps> = ({
               return (
                 <div
                   key={el.id}
-                  onClick={() => onNavigateToTab?.('milestones')}
+                  onClick={() => onEditMilestones?.(el.id)}
                   style={
                     isInProgress
                       ? {
@@ -228,7 +232,7 @@ export const MilestoneProgressBar: React.FC<MilestoneProgressBarProps> = ({
                       : undefined
                   }
                   className={`p-2 rounded-lg border text-left cursor-pointer transition-all hover:scale-[1.02] flex flex-col justify-between ${cardStyle}`}
-                  title={`${el.name} (${el.status})`}
+                  title={`${el.name} (${el.status}) - click to edit`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span
@@ -324,11 +328,13 @@ export const MilestoneProgressBar: React.FC<MilestoneProgressBarProps> = ({
           </button>
 
           <button
-            onClick={() => onNavigateToTab?.('milestones')}
-            className="text-[11px] font-semibold hover:underline transition-colors"
-            style={{ color: theme.accentColor }}
+            type="button"
+            onClick={() => onEditMilestones?.()}
+            style={{ backgroundColor: theme.primaryColor, color: '#ffffff' }}
+            className="flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold transition-opacity hover:opacity-90"
           >
-            Manage Milestones →
+            <Pencil className="w-3.5 h-3.5" style={{ color: theme.accentColor }} />
+            <span>Edit Milestones</span>
           </button>
         </div>
       </div>

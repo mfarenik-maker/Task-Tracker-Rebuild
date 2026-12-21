@@ -95,6 +95,7 @@ interface AppContextType {
   setCurrentView: (view: ViewType) => void;
   selectedCustomerId: string | null;
   setSelectedCustomerId: (id: string | null) => void;
+  /** 'milestones' and 'team' open those sections as windows on the customer page. */
   customerActiveTab: 'milestones' | 'projects' | 'tasks' | 'meetings' | 'team';
   setCustomerActiveTab: (tab: 'milestones' | 'projects' | 'tasks' | 'meetings' | 'team') => void;
   navigateToCustomer: (customerId: string, tab?: 'milestones' | 'projects' | 'tasks' | 'meetings' | 'team') => void;
@@ -387,7 +388,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Navigation State
   const [currentView, setCurrentView] = useState<ViewType>('dashboard');
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
-  const [customerActiveTab, setCustomerActiveTab] = useState<'milestones' | 'projects' | 'tasks' | 'meetings' | 'team'>('milestones');
+  const [customerActiveTab, setCustomerActiveTab] = useState<'milestones' | 'projects' | 'tasks' | 'meetings' | 'team'>('projects');
   const [settingsActiveTab, setSettingsActiveTab] = useState<string>('templates');
   const [isAddCustomerOpen, setIsAddCustomerOpen] = useState(false);
   const [emailModalTask, setEmailModalTask] = useState<Task | null>(null);
@@ -566,7 +567,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const navigateToCustomer = (
     customerId: string,
-    tab: 'milestones' | 'projects' | 'tasks' | 'meetings' | 'team' = 'milestones'
+    tab: 'milestones' | 'projects' | 'tasks' | 'meetings' | 'team' = 'projects'
   ) => {
     setSelectedCustomerId(customerId);
     setCustomerActiveTab(tab);

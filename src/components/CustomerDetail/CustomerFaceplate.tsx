@@ -25,6 +25,7 @@ import {
   FolderUp,
   ArrowRightLeft,
   X,
+  Users,
 } from 'lucide-react';
 import { CustomerInfoPdfModal } from './CustomerInfoPdfModal';
 import { trackStyle } from '../../utils/trackColors';
@@ -33,9 +34,11 @@ import { FormattedText } from '../Common/FormattedText';
 interface CustomerFaceplateProps {
   customer: Customer;
   onEdit: () => void;
+  /** Opens the energy team window */
+  onOpenEnergyTeam?: () => void;
 }
 
-export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, onEdit }) => {
+export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, onEdit, onOpenEnergyTeam }) => {
   const {
     setSelectedCustomerId,
     setCurrentView,
@@ -43,8 +46,10 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
     updateCustomer,
     programTemplates,
     getCustomerSavingsStats,
+    teamMembers,
     theme,
   } = useApp();
+  const siteTeam = teamMembers.filter(m => m.customerId === customer.id);
   const [copiedLink, setCopiedLink] = useState<string | null>(null);
   const [isArchiveConfirmOpen, setIsArchiveConfirmOpen] = useState(false);
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
@@ -665,6 +670,49 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
                 </div>
               )}
             </div>
+          </div>
+
+          {/* Energy Team box: opens the full energy team in a window */}
+          <div className="bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+            <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-center space-x-1.5">
+                <Users className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+                <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                  Energy Team
+                </span>
+                <span className="text-[10px] px-1.5 rounded-full font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+                  {siteTeam.length}
+                </span>
+              </div>
+            </div>
+
+            {siteTeam.length > 0 ? (
+              <ul className="space-y-1.5 mb-3">
+                {siteTeam.slice(0, 3).map(member => (
+                  <li key={member.id} className="flex items-center justify-between gap-2 text-xs min-w-0">
+                    <span className="font-semibold text-slate-800 dark:text-slate-100 truncate">{member.name}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate shrink-0 max-w-[55%] text-right">
+                      {member.role}
+                    </span>
+                  </li>
+                ))}
+                {siteTeam.length > 3 && (
+                  <li className="text-[11px] text-slate-500 dark:text-slate-400">+ {siteTeam.length - 3} more</li>
+                )}
+              </ul>
+            ) : (
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-3">No team members added yet.</p>
+            )}
+
+            <button
+              type="button"
+              onClick={onOpenEnergyTeam}
+              style={{ backgroundColor: theme.primaryColor, color: '#ffffff' }}
+              className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90"
+            >
+              <Users className="w-3.5 h-3.5" style={{ color: theme.accentColor }} />
+              <span>Open Energy Team</span>
+            </button>
           </div>
         </div>
       </div>

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
-@import "@fontsource-variable/newsreader";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -20,7 +19,7 @@
  */
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-serif: var(--font-sans);
 
   --color-brand-primary: var(--brand-primary);
   --color-brand-accent: var(--brand-accent);
@@ -218,19 +217,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Elegant serif for titles and headline numbers (Calm System typography) */
-h1,
-h2,
-h3,
-.font-black:where(.text-base, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl),
-.font-serif {
-  font-family: var(--font-serif) !important;
-  letter-spacing: -0.01em !important;
-}
+/* One font everywhere (Inter): titles use the same font as notes and
+   milestone headings, just heavier. */
 h1,
 h2,
 .font-black:where(.text-base, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl) {
-  font-weight: 560 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
 }
 h3 {
   font-weight: 600 !important;

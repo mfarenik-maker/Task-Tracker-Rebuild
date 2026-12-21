@@ -20,15 +20,19 @@ import { FormattedText } from '../Common/FormattedText';
 
 interface MilestonesTabProps {
   customer: Customer;
+  /** Open the edit form for this milestone straight away (when clicked in the progress box). */
+  initialEditElementId?: string | null;
 }
 
-export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
+export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer, initialEditElementId }) => {
   const { programElements, updateProgramElement, addProgramElement, deleteProgramElement, theme } = useApp();
 
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [addDateOrRange, setAddDateOrRange] = useState('');
-  const [editingElement, setEditingElement] = useState<ProgramElement | null>(null);
+  const [editingElement, setEditingElement] = useState<ProgramElement | null>(
+    () => (initialEditElementId && programElements.find(pe => pe.id === initialEditElementId)) || null
+  );
   const [elementToDelete, setElementToDelete] = useState<ProgramElement | null>(null);
 
   const siteElements = programElements
