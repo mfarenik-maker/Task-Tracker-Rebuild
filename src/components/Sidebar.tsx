@@ -7,7 +7,6 @@ import {
 } from '../utils/customerGrouping';
 import { trackStyle } from '../utils/trackColors';
 import { SETTINGS_SECTIONS } from './Settings/settingsSections';
-import { SidecarLogo } from './Common/SidecarLogo';
 import {
   LayoutDashboard,
   Building2,
@@ -110,11 +109,13 @@ export const Sidebar: React.FC = () => {
         {/* Brand Header */}
         <div className="p-3.5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center space-x-2.5 min-w-0">
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center font-black shadow-sm transition-colors shrink-0"
-              style={{ backgroundColor: theme.primaryColor, color: theme.accentColor }}
-            >
-              <SidecarLogo className="w-[30px] h-[30px]" />
+            <div className="w-10 h-10 rounded-full flex items-center justify-center bg-ivory shadow-sm shrink-0 ring-1 ring-black/5">
+              <img
+                src={`${import.meta.env.BASE_URL}logo.png`}
+                alt="SEM Coach Sidekick logo"
+                className="w-9 h-9 object-contain"
+                draggable={false}
+              />
             </div>
             <div className="min-w-0">
               <h1 className="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white flex items-center gap-1 truncate">
