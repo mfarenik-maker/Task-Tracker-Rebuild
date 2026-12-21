@@ -14,8 +14,10 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
-const REMINDERS_README_URL =
-  'https://github.com/mfarenik-maker/Task-Tracker-Rebuild/blob/main/reminders/README.md';
+// "HEAD" means the repository's default branch, so this link keeps working
+// whatever that branch is called. The folder page shows the files and the
+// setup steps (README) underneath.
+const REMINDERS_README_URL = 'https://github.com/mfarenik-maker/Task-Tracker-Rebuild/tree/HEAD/reminders';
 
 /** mailto: links get unreliable past ~1,800 characters, so long lists are trimmed. */
 const MAX_MAILTO_BODY = 1600;
