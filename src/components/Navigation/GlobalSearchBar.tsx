@@ -185,7 +185,7 @@ export const GlobalSearchBar: React.FC = () => {
         className={`relative flex items-center w-full rounded-full bg-slate-100/80 dark:bg-slate-800/80 transition-all duration-200 ${
           isOpen ? 'ring-2 ring-amber-400/50' : ''
         }`}
-        style={{ boxShadow: 'var(--neu-inset)' }}
+        style={{ boxShadow: 'var(--field-raised)' }}
       >
         <div className="pl-4 pr-2 flex items-center pointer-events-none">
           <Search className="w-4 h-4 text-slate-500 dark:text-slate-400" />

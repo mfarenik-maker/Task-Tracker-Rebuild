@@ -16,6 +16,7 @@ import {
   Check,
   X,
 } from 'lucide-react';
+import { FormattedText } from '../Common/FormattedText';
 
 interface MilestonesTabProps {
   customer: Customer;
@@ -172,7 +173,7 @@ export const MilestonesTab: React.FC<MilestonesTabProps> = ({ customer }) => {
 
                 {el.notes && (
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 whitespace-pre-wrap break-words">
-                    {el.notes}
+                    <FormattedText text={el.notes} />
                   </p>
                 )}
               </div>

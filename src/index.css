@@ -181,6 +181,7 @@
   --neu-pressed: inset 4px 4px 9px rgb(116 102 70 / 0.22), inset -4px -4px 9px rgb(255 255 255 / 0.7);
   --neu-edge: rgb(110 95 60 / 0.14);
   --raised-tile: #fcfbf7;
+  --field-raised: 0 1px 2px rgb(70 58 30 / 0.1), 0 4px 10px -3px rgb(70 58 30 / 0.22);
 }
 .dark {
   /* Slate gray dark mode (cool gray, not near-black) */
@@ -195,6 +196,7 @@
   --color-slate-900: #3a414b;
   --color-slate-950: #252a31;
   --raised-tile: #3a414b;
+  --field-raised: 0 1px 2px rgb(10 14 20 / 0.35), 0 4px 10px -3px rgb(10 14 20 / 0.5);
   --neu-light: rgb(255 255 255 / 0.035);
   --neu-shade: rgb(10 14 20 / 0.5);
   --neu-shade-soft: rgb(10 14 20 / 0.32);
@@ -234,12 +236,13 @@ h3 {
   font-weight: 600 !important;
 }
 
-/* Inset text fields (the "pressed in" layer) */
+/* Text fields sit slightly raised on top of the window they are in
+   (soft shadow outside the box, nothing inside it) */
 @layer base {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
   select,
   textarea {
-    box-shadow: var(--neu-inset);
+    box-shadow: var(--field-raised);
   }
   input:focus-visible,
   select:focus-visible,
@@ -476,4 +479,21 @@ button[role="switch"] > span {
 }
 .dark :is(.overflow-x-auto, .overflow-x-scroll, .overflow-auto) {
   scrollbar-color: #7c8594 rgb(255 255 255 / 0.08);
+}
+
+/* ---------------------------------------------------------------
+ * RAISED TEXT FIELDS
+ * In light mode, plain text boxes get a slightly lighter fill than
+ * the window behind them so they read as a layer on top of it.
+ * Note boxes (toolbar + text area) are raised as one piece.
+ * --------------------------------------------------------------- */
+html:not(.dark) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), select, textarea):is([class*="bg-slate-50"], [class*="bg-slate-100"]) {
+  background-color: var(--raised-tile);
+}
+.note-editor {
+  border-radius: 0.5rem;
+  box-shadow: var(--field-raised);
+}
+.note-editor textarea {
+  box-shadow: none;
 }

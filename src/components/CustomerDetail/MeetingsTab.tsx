@@ -20,6 +20,7 @@ import {
   Sparkles,
   ChevronDown,
 } from 'lucide-react';
+import { FormattedText } from '../Common/FormattedText';
 
 interface MeetingsTabProps {
   customer: Customer;
@@ -38,6 +39,15 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingMeeting, setEditingMeeting] = useState<MeetingLog | null>(null);
+  // Raw text of the list fields while editing, so spaces and new lines can be typed
+  // freely. They are split into lists only when the meeting is saved.
+  const [editAttendeesText, setEditAttendeesText] = useState('');
+  const [editActionItemsText, setEditActionItemsText] = useState('');
+  const openEditMeeting = (mtg: MeetingLog) => {
+    setEditAttendeesText(mtg.attendees.join(', '));
+    setEditActionItemsText(mtg.actionItems.join('\n'));
+    setEditingMeeting(mtg);
+  };
   const [meetingToDelete, setMeetingToDelete] = useState<MeetingLog | null>(null);
 
   // Add Meeting Form State
@@ -164,7 +174,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
 
                 <div className="flex items-center space-x-1 shrink-0 self-end sm:self-auto">
                   <button
-                    onClick={() => setEditingMeeting(mtg)}
+                    onClick={() => openEditMeeting(mtg)}
                     className="p-1.5 text-slate-500 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 rounded border border-slate-200"
                     title="Edit"
                   >
@@ -202,7 +212,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                     Agenda
                   </div>
                   <div className="whitespace-pre-wrap break-words leading-relaxed">
-                    {mtg.agenda}
+                    <FormattedText text={mtg.agenda} />
                   </div>
                 </div>
               )}
@@ -214,7 +224,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                   Technical Notes & Observations
                 </div>
                 <p className="whitespace-pre-wrap break-words leading-relaxed text-slate-700">
-                  {mtg.notes}
+                  <FormattedText text={mtg.notes} />
                 </p>
               </div>
 
@@ -229,7 +239,7 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                     {mtg.actionItems.map((act, i) => (
                       <li key={i} className="flex items-start space-x-1.5">
                         <span className="text-amber-500 font-bold shrink-0">•</span>
-                        <span>{act}</span>
+                        <span><FormattedText text={act} /></span>
                       </li>
                     ))}
                   </ul>
@@ -455,7 +465,11 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
             <form
               onSubmit={e => {
                 e.preventDefault();
-                updateMeeting(editingMeeting);
+                updateMeeting({
+                  ...editingMeeting,
+                  attendees: editAttendeesText.split(',').map(s => s.trim()).filter(Boolean),
+                  actionItems: editActionItemsText.split('\n').map(s => s.trim()).filter(Boolean),
+                });
                 setEditingMeeting(null);
               }}
               className="space-y-3.5"
@@ -501,13 +515,8 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                 <label className="block text-slate-700 font-semibold mb-1">Attendees (comma-separated)</label>
                 <input
                   type="text"
-                  value={editingMeeting.attendees.join(', ')}
-                  onChange={e =>
-                    setEditingMeeting({
-                      ...editingMeeting,
-                      attendees: e.target.value.split(',').map(s => s.trim()).filter(Boolean),
-                    })
-                  }
+                  value={editAttendeesText}
+                  onChange={e => setEditAttendeesText(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>
@@ -538,13 +547,8 @@ export const MeetingsTab: React.FC<MeetingsTabProps> = ({ customer }) => {
                 <label className="block text-slate-700 font-semibold mb-1">Action Items (one per line)</label>
                 <NoteEditor
                   rows={2}
-                  value={editingMeeting.actionItems.join('\n')}
-                  onChange={e =>
-                    setEditingMeeting({
-                      ...editingMeeting,
-                      actionItems: e.target.value.split('\n').map(s => s.trim()).filter(Boolean),
-                    })
-                  }
+                  value={editActionItemsText}
+                  onChange={e => setEditActionItemsText(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-surface"
                 />
               </div>

@@ -21,6 +21,7 @@ import {
   Share2,
   FolderUp,
 } from 'lucide-react';
+import { FormattedText } from '../Common/FormattedText';
 
 interface CustomerInfoPdfModalProps {
   isOpen: boolean;
@@ -280,7 +281,7 @@ export const CustomerInfoPdfModal: React.FC<CustomerInfoPdfModalProps> = ({
                   Facility & Operational Process Profile
                 </span>
                 <p className="text-[10.5px] text-slate-700 leading-relaxed whitespace-pre-wrap break-words">
-                  {customer.description ||
+                  {customer.description ? <FormattedText text={customer.description} /> :
                     'Standard manufacturing operations profile. Core facility equipment includes compressed air systems, chillers, rooftop HVAC units, and industrial motor drives.'}
                 </p>
               </div>

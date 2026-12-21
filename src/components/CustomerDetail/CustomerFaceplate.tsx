@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { CustomerInfoPdfModal } from './CustomerInfoPdfModal';
 import { trackStyle } from '../../utils/trackColors';
+import { FormattedText } from '../Common/FormattedText';
 
 interface CustomerFaceplateProps {
   customer: Customer;
@@ -296,7 +297,7 @@ export const CustomerFaceplate: React.FC<CustomerFaceplateProps> = ({ customer, 
               <span className="text-[10px] text-slate-400">Coach Briefing Notes</span>
             </div>
             <p className="leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words">
-              {customer.description || 'No facility process notes entered yet. Click "Edit Faceplate" to update.'}
+              {customer.description ? <FormattedText text={customer.description} /> : 'No facility process notes entered yet. Click "Edit Faceplate" to update.'}
             </p>
           </div>
         </div>
