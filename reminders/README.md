@@ -54,8 +54,26 @@ Which tasks are included, based on each task's reminder choice in the app:
 - **If something goes wrong** (for example the data file can't be found), it tries again each
   hour, and if it still fails 2 hours after the send time it emails you a short note saying what
   happened and how to fix it.
-- **Passphrase lock:** if you turn on the app's passphrase lock, this tool can't read your tasks
-  and will email you a note saying so. It never asks for or stores your passphrase.
+- **Passphrase lock:** works with the app's passphrase lock. See the next section.
+
+## If you use the passphrase lock
+
+1. Turn on the passphrase lock in the app first.
+2. Then run `Install Reminders.cmd` (or run it again if you set it up before). When it sees the
+   file is locked, it asks for your passphrase and checks that it opens the file.
+3. The passphrase is saved in `%LOCALAPPDATA%\TaskTrackerReminders\passphrase.dat`, scrambled by
+   Windows (DPAPI) so it can only be read back by your Windows account on this computer. It is never
+   stored in the app, in your data folder, in OneDrive, or anywhere online, and it is never written
+   to the log.
+
+Good to know:
+
+- **If you change the passphrase in the app**, run setup again and type the new one. Until you do,
+  you'll get a short email saying the saved passphrase no longer opens the file.
+- **The trade-off:** anyone who can sign in to your Windows account on this computer could, with
+  some effort, get the saved passphrase back. That is the same protection Windows gives your saved
+  Wi-Fi and browser passwords.
+- **To remove the saved passphrase**, run `Uninstall Reminders.cmd`.
 
 ## Handy extras
 
@@ -67,6 +85,10 @@ Which tasks are included, based on each task's reminder choice in the app:
 
 ## For the technically curious
 
+- `ReminderCrypto.ps1` unlocks a passphrase-locked file. The app uses PBKDF2-SHA256 (100,000
+  rounds) and AES-256-GCM. Windows PowerShell 5.1 has no AES-GCM, so this decrypts with AES in
+  counter mode (what GCM uses underneath) and then checks the app's stored SHA-256 checksum, so a
+  wrong passphrase or damaged file is always caught. Needs .NET Framework 4.7.2 or newer.
 - `Send-TaskReminders.ps1` does the work (PowerShell 5.1, which comes with Windows). Options:
   `-Test` (sample email), `-Preview` (save as HTML, don't send), `-Force` (ignore the time and
   once-a-day checks).

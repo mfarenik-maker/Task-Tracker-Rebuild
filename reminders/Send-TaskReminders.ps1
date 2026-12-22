@@ -32,6 +32,7 @@ param(
     [string]$DataFile,
     [string]$StatePath,
     [string]$PreviewPath,
+    [string]$PassphrasePath,
     [datetime]$Now = (Get-Date)
 )
 
@@ -42,7 +43,9 @@ $AppFolder = Join-Path $env:LOCALAPPDATA 'TaskTrackerReminders'
 if (-not $env:LOCALAPPDATA) { $AppFolder = Join-Path ([IO.Path]::GetTempPath()) 'TaskTrackerReminders' }
 if (-not $ConfigPath) { $ConfigPath = Join-Path $AppFolder 'config.json' }
 if (-not $StatePath)  { $StatePath  = Join-Path $AppFolder 'state.json' }
+if (-not $PassphrasePath) { $PassphrasePath = Join-Path $AppFolder 'passphrase.dat' }
 $LogPath = Join-Path $AppFolder 'log.txt'
+. (Join-Path $PSScriptRoot 'ReminderCrypto.ps1')
 $DataFileName = 'sem-coach-data.json'
 
 # ----------------------------------------------------------------- helpers
@@ -325,12 +328,32 @@ try {
 
     $data = Read-JsonFile $DataFile
 
-    if ((Get-Prop $data 'algorithm') -eq 'AES-GCM-256' -or (Get-Prop $data 'ciphertext')) {
-        Write-Log 'Data file is locked with a passphrase; cannot read it.'
-        if ($tooSoonToComplain) { Write-Log 'Will try again next hour.'; exit 1 }
-        $email = Build-ProblemEmail 'Your data file is locked with a passphrase, so the reminder tool cannot read your tasks.' 'Turn off the passphrase lock in the app (Settings), or stop using this reminder tool. The tool never asks for or stores your passphrase.'
-        Deliver $email $to 'problem: file locked'
-        exit 1
+    if (Test-IsLockedDataFile $data) {
+        $passphrase = $null
+        try { $passphrase = Read-SavedPassphrase $PassphrasePath } catch { $passphrase = $null }
+        $problem = $null
+        if (-not $passphrase) {
+            $problem = 'Your data file is locked with a passphrase, and the reminder tool does not have it yet.'
+        } else {
+            try {
+                $data = (Unlock-DataFileText $data $passphrase) | ConvertFrom-Json
+            } catch {
+                if ($_.Exception.Message -eq 'WRONG_PASSPHRASE') {
+                    $problem = 'Your data file is locked with a passphrase, and the passphrase the reminder tool has saved no longer opens it. (Did you change the passphrase in the app?)'
+                } else {
+                    $problem = 'Your data file is locked with a passphrase, and the reminder tool could not unlock it: ' + $_.Exception.Message
+                }
+            } finally {
+                $passphrase = $null
+            }
+        }
+        if ($problem) {
+            Write-Log $problem
+            if ($tooSoonToComplain) { Write-Log 'Will try again next hour.'; exit 1 }
+            $email = Build-ProblemEmail $problem "Double-click 'Install Reminders.cmd' again and type your current passphrase when it asks. It is saved on this computer, protected by your Windows sign-in."
+            Deliver $email $to 'problem: file locked'
+            exit 1
+        }
     }
 
     $settings = Get-Prop $data 'reminderSettings'
