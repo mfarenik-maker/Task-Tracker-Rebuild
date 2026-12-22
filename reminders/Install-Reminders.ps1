@@ -34,6 +34,13 @@ try {
     $installed = Join-Path $AppFolder $ScriptName
     Copy-Item -Path $source -Destination $installed -Force
     try { Unblock-File -Path $installed } catch { }
+    $cryptoSource = Join-Path $PSScriptRoot 'ReminderCrypto.ps1'
+    if (-not (Test-Path $cryptoSource)) { throw "Could not find ReminderCrypto.ps1 next to this setup file. Keep all the files from the 'reminders' folder together." }
+    $cryptoInstalled = Join-Path $AppFolder 'ReminderCrypto.ps1'
+    Copy-Item -Path $cryptoSource -Destination $cryptoInstalled -Force
+    try { Unblock-File -Path $cryptoInstalled } catch { }
+    . $cryptoInstalled
+    $PassphrasePath = Join-Path $AppFolder 'passphrase.dat'
 
     # Previous answers, if setup was run before.
     $old = $null
@@ -64,7 +71,38 @@ try {
     # Read a few settings from the data file to suggest defaults.
     $data = $null
     try { $data = Get-Content (Join-Path $folder $DataFileName) -Raw -Encoding UTF8 | ConvertFrom-Json } catch { }
-    $locked = ($data -and (Get-Prop $data 'ciphertext'))
+    $locked = Test-IsLockedDataFile $data
+    $unlocked = $false
+    if ($locked) {
+        Say ''
+        Say 'Your data file is locked with a passphrase.' 'Yellow'
+        Say '  To read your tasks each morning, the tool needs that passphrase. It is saved on this'
+        Say '  computer only, scrambled by Windows so that only your Windows sign-in can read it.'
+        Say '  It is never put in the app, the data folder, or anywhere online.'
+        for ($try = 1; $try -le 3 -and -not $unlocked; $try++) {
+            $secure = Read-Host '  Type your passphrase (it will not show as you type)' -AsSecureString
+            $plainPass = ConvertFrom-SecurePlain $secure
+            try {
+                $data = (Unlock-DataFileText $data $plainPass) | ConvertFrom-Json
+                Save-Passphrase $secure $PassphrasePath
+                $unlocked = $true
+                Say '  Passphrase works. Saved.' 'Green'
+            } catch {
+                if ($_.Exception.Message -eq 'WRONG_PASSPHRASE') { Say '  That passphrase does not open the file. Try again.' 'Red' }
+                else { Say ('  Could not unlock the file: ' + $_.Exception.Message) 'Red'; break }
+            } finally {
+                $plainPass = $null
+            }
+        }
+        if (-not $unlocked) {
+            Say '  Continuing without the passphrase. Reminders will not work until you run setup again.' 'Red'
+            $data = $null
+        }
+    } elseif (Test-Path $PassphrasePath) {
+        # The file is not locked any more, so the saved passphrase is not needed.
+        Remove-Item -Path $PassphrasePath -Force
+        Say '  Your data file is no longer locked, so the saved passphrase was deleted.'
+    }
     $settings = Get-Prop $data 'reminderSettings'
 
     # 3. Who gets the email?
@@ -119,10 +157,10 @@ try {
     Say "an email at $to if any tasks need a reminder." 'Green'
 
     # Warnings about app settings that would stop emails.
-    if ($locked) {
+    if ($locked -and -not $unlocked) {
         Say ''
-        Say 'WARNING: your data file is locked with a passphrase, so the tool cannot read it.' 'Red'
-        Say 'Turn off the passphrase lock in the app, or the reminders will not work.' 'Red'
+        Say 'WARNING: the tool does not have your passphrase, so it cannot read your tasks.' 'Red'
+        Say 'Run setup again and type your passphrase when it asks.' 'Red'
     } elseif ($settings -and (Get-Prop $settings 'enabled') -ne $true) {
         Say ''
         Say 'NOTE: email reminders are switched OFF in the app (Settings > Email Reminders).' 'Red'
@@ -134,6 +172,9 @@ try {
     }
     Say ''
     Say 'Only tasks that have a reminder chosen in the app (for example "1 day before") are included.'
+    if (-not $locked) {
+        Say 'If you turn on the passphrase lock in the app later, run this setup again so the tool can still read your tasks.'
+    }
 
     # 7. Test email.
     Say ''
