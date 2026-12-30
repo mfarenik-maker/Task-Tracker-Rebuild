@@ -261,3 +261,30 @@ export interface PersonalGoal {
   updatedAt: string;
   completedAt?: string;
 }
+
+/** One step of a Continuous Improvement Initiative: a checklist task with someone responsible */
+export interface InitiativeStep extends GoalTask {
+  owner?: string;
+}
+
+export interface InitiativeMember {
+  id: string;
+  name: string;
+  role?: string;
+}
+
+export interface ImprovementInitiative {
+  id: string;
+  title: string;
+  description: string;
+  targetDate: string; // may be empty: long-running initiatives don't always have a date
+  category: string;
+  status: GoalStatus;
+  priority: GoalPriority;
+  committee: InitiativeMember[];
+  steps: InitiativeStep[];
+  resources: GoalResource[];
+  createdAt: string;
+  updatedAt: string;
+  completedAt?: string;
+}

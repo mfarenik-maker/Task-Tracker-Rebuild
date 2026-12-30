@@ -24,6 +24,7 @@ import {
   Moon,
   PanelLeftClose,
   Target,
+  Lightbulb,
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
@@ -44,6 +45,7 @@ export const Sidebar: React.FC = () => {
     isSidebarHidden,
     toggleSidebar,
     personalGoals,
+    improvementInitiatives,
   } = useApp();
 
   const [isCustomersExpanded, setIsCustomersExpanded] = useState(true);
@@ -369,6 +371,53 @@ export const Sidebar: React.FC = () => {
                 title={`${personalGoals.filter(g => g.status !== 'completed').length} active goals`}
               >
                 {personalGoals.filter(g => g.status !== 'completed').length}
+              </span>
+            </button>
+          </div>
+
+          {/* Continuous Improvement Initiatives */}
+          <div className="pt-1">
+            <button
+              onClick={() => {
+                setSelectedCustomerId(null);
+                setCurrentView('initiatives');
+              }}
+              style={
+                currentView === 'initiatives' && !selectedCustomerId
+                  ? { backgroundColor: theme.primaryColor, color: '#ffffff' }
+                  : undefined
+              }
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                currentView === 'initiatives' && !selectedCustomerId
+                  ? 'shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <div className="flex items-center space-x-2.5">
+                <Lightbulb
+                  className="w-4 h-4"
+                  style={
+                    currentView === 'initiatives' && !selectedCustomerId
+                      ? { color: theme.accentColor }
+                      : undefined
+                  }
+                />
+                <span>Improvement Initiatives</span>
+              </div>
+              <span
+                style={
+                  currentView === 'initiatives' && !selectedCustomerId
+                    ? { backgroundColor: theme.accentColor, color: '#090d16' }
+                    : undefined
+                }
+                className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
+                  currentView === 'initiatives' && !selectedCustomerId
+                    ? ''
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}
+                title={`${improvementInitiatives.filter(i => i.status !== 'completed').length} active initiatives`}
+              >
+                {improvementInitiatives.filter(i => i.status !== 'completed').length}
               </span>
             </button>
           </div>

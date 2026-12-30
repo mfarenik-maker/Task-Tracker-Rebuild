@@ -10,6 +10,7 @@ import {
   MessageSquareText,
   Flag,
   Target,
+  Lightbulb,
   CornerDownLeft,
 } from 'lucide-react';
 import { searchAll, highlightParts, SearchKind, SearchResult } from '../../utils/search';
@@ -17,7 +18,7 @@ import { searchAll, highlightParts, SearchKind, SearchResult } from '../../utils
 /**
  * Whole-app search. Runs entirely in the browser over the loaded data (no AI, no network).
  * Searches customers, projects, tasks, meeting notes/agendas/action items, milestones,
- * contacts and personal goals. Type several words to narrow down; use "quotes" for an exact phrase.
+ * contacts, personal goals and improvement initiatives. Type several words to narrow down; use "quotes" for an exact phrase.
  */
 
 const KIND_META: Record<SearchKind, { label: string; plural: string; icon: React.ElementType }> = {
@@ -28,8 +29,9 @@ const KIND_META: Record<SearchKind, { label: string; plural: string; icon: React
   milestone: { label: 'Milestone', plural: 'Milestones', icon: Flag },
   contact: { label: 'Contact', plural: 'Contacts', icon: Users },
   goal: { label: 'Goal', plural: 'Goals', icon: Target },
+  initiative: { label: 'Initiative', plural: 'Initiatives', icon: Lightbulb },
 };
-const KIND_ORDER: SearchKind[] = ['customer', 'task', 'meeting', 'project', 'milestone', 'contact', 'goal'];
+const KIND_ORDER: SearchKind[] = ['customer', 'task', 'meeting', 'project', 'milestone', 'contact', 'goal', 'initiative'];
 
 const Highlighted: React.FC<{ text: string; query: string }> = ({ text, query }) => (
   <>
@@ -55,6 +57,7 @@ export const GlobalSearchBar: React.FC = () => {
     teamMembers,
     internalDirectory,
     personalGoals,
+    improvementInitiatives,
     navigateToCustomer,
     navigateToSettings,
     setCurrentView,
@@ -101,11 +104,11 @@ export const GlobalSearchBar: React.FC = () => {
   const allResults = useMemo(
     () =>
       searchAll(
-        { customers, projects, tasks, meetings, programElements, teamMembers, internalDirectory, personalGoals },
+        { customers, projects, tasks, meetings, programElements, teamMembers, internalDirectory, personalGoals, improvementInitiatives },
         query,
         200
       ),
-    [customers, projects, tasks, meetings, programElements, teamMembers, internalDirectory, personalGoals, query]
+    [customers, projects, tasks, meetings, programElements, teamMembers, internalDirectory, personalGoals, improvementInitiatives, query]
   );
 
   const counts = useMemo(() => {
@@ -154,6 +157,10 @@ export const GlobalSearchBar: React.FC = () => {
       case 'goal':
         setSelectedCustomerId(null);
         setCurrentView('goals');
+        break;
+      case 'initiative':
+        setSelectedCustomerId(null);
+        setCurrentView('initiatives');
         break;
     }
     close();
@@ -236,8 +243,8 @@ export const GlobalSearchBar: React.FC = () => {
             <div className="p-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
               <div className="font-bold text-slate-900 dark:text-white">Search everything in your tracker</div>
               <p>
-                Finds words in customers, tasks, meeting notes and action items, projects, milestones, contacts and
-                goals. Everything stays on your computer.
+                Finds words in customers, tasks, meeting notes and action items, projects, milestones, contacts,
+                goals and improvement initiatives. Everything stays on your computer.
               </p>
               <ul className="list-disc pl-4 space-y-0.5 text-slate-500 dark:text-slate-400">
                 <li>Type several words to narrow it down, in any order.</li>

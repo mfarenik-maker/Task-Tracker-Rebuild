@@ -17,6 +17,7 @@ function payload(label: string): AppDataPayload {
     meetings: [],
     meetingTemplates: [],
     personalGoals: [],
+    improvementInitiatives: [],
   };
 }
 
@@ -101,7 +102,7 @@ describe('LocalFolderProvider backups (bug fixes 2 and 3)', () => {
     expect(Object.keys(main)).toEqual(
       expect.arrayContaining([
         'customers', 'teamMembers', 'internalDirectory', 'programTemplates', 'programElements',
-        'projects', 'tasks', 'meetings', 'meetingTemplates', 'personalGoals', 'exportedAt',
+        'projects', 'tasks', 'meetings', 'meetingTemplates', 'personalGoals', 'improvementInitiatives', 'exportedAt',
       ])
     );
   });

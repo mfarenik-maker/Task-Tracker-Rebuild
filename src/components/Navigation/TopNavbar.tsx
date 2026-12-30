@@ -18,6 +18,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Target,
+  Lightbulb,
   RefreshCw,
   FolderKey,
   X,
@@ -43,6 +44,7 @@ export const TopNavbar: React.FC = () => {
     isSidebarHidden,
     toggleSidebar,
     personalGoals,
+    improvementInitiatives,
     externalChangeDetected,
     loadSavedVersion,
     dismissExternalChangeBanner,
@@ -237,6 +239,26 @@ export const TopNavbar: React.FC = () => {
                 </div>
                 <div className="text-[10px] text-slate-400 dark:text-slate-500 font-medium hidden sm:block">
                   Professional Milestones &amp; Resources
+                </div>
+              </div>
+            </div>
+          ) : currentView === 'initiatives' ? (
+            <div className="flex items-center space-x-2">
+              <div
+                className="w-7 h-7 rounded-lg flex items-center justify-center shadow-xs transition-colors shrink-0"
+                style={{ backgroundColor: theme.primaryColor, color: theme.accentColor }}
+              >
+                <Lightbulb className="w-3.5 h-3.5" />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-1.5">
+                  <span>Improvement Initiatives</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    {improvementInitiatives.filter(i => i.status !== 'completed').length} active
+                  </span>
+                </div>
+                <div className="text-[10px] text-slate-400 dark:text-slate-500 font-medium hidden sm:block">
+                  Committees, Steps &amp; Resources
                 </div>
               </div>
             </div>

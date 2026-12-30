@@ -75,7 +75,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
               <span className="font-semibold text-slate-900 break-words">{itemName}</span>
             </div>
           )}
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="break-words text-xs text-slate-600 leading-relaxed">
             {message}
           </p>
           {isDestructive && (

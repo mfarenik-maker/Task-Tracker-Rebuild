@@ -271,6 +271,37 @@ export const PersonalGoalSchema = z
   })
   .strip();
 
+// Continuous Improvement Initiative Schemas
+export const InitiativeStepSchema = GoalTaskSchema.extend({
+  owner: z.string().optional(),
+});
+
+export const InitiativeMemberSchema = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    role: z.string().optional(),
+  })
+  .strip();
+
+export const ImprovementInitiativeSchema = z
+  .object({
+    id: z.string(),
+    title: z.string(),
+    description: z.string().default(''),
+    targetDate: z.string().default(''),
+    category: z.string().default('Misc'),
+    status: z.enum(['not_started', 'in_progress', 'completed', 'on_hold']).default('not_started'),
+    priority: z.enum(['low', 'medium', 'high']).default('medium'),
+    committee: z.array(InitiativeMemberSchema).default([]),
+    steps: z.array(InitiativeStepSchema).default([]),
+    resources: z.array(GoalResourceSchema).default([]),
+    createdAt: z.string().default(() => new Date().toISOString()),
+    updatedAt: z.string().default(() => new Date().toISOString()),
+    completedAt: z.string().optional(),
+  })
+  .strip();
+
 // Coach Profile Schema
 export const CoachProfileSchema = z
   .object({
@@ -365,6 +396,7 @@ export function validateAppDataPayload(raw: unknown): ValidationResult {
     { key: 'meetings', schema: MeetingLogSchema, isArray: true },
     { key: 'meetingTemplates', schema: MeetingTemplateSchema, isArray: true },
     { key: 'personalGoals', schema: PersonalGoalSchema, isArray: true },
+    { key: 'improvementInitiatives', schema: ImprovementInitiativeSchema, isArray: true },
   ];
 
   const validatedData: Partial<AppDataPayload> = {
