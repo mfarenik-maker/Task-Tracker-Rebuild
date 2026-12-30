@@ -232,7 +232,7 @@ export const PersonalGoalsView: React.FC = () => {
                 onClick={() => setSelectedStatus(tab.id)}
                 className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-all flex items-center space-x-1.5 ${
                   selectedStatus === tab.id
-                    ? 'bg-slate-900 text-white dark:bg-surface dark:text-slate-900 shadow-xs'
+                    ? 'bg-slate-900 text-white dark:bg-[var(--brand-primary)] shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -240,7 +240,7 @@ export const PersonalGoalsView: React.FC = () => {
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                     selectedStatus === tab.id
-                      ? 'bg-surface/20 text-white dark:bg-slate-900/20 dark:text-slate-900'
+                      ? 'bg-white/20 text-white'
                       : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >

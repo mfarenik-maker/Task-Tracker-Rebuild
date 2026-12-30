@@ -7,6 +7,7 @@ import { CustomersView } from './components/Customers/CustomersView';
 import { CustomerDetail } from './components/CustomerDetail/CustomerDetail';
 import { SettingsView } from './components/Settings/SettingsView';
 import { PersonalGoalsView } from './components/PersonalGoals/PersonalGoalsView';
+import { InitiativesView } from './components/Initiatives/InitiativesView';
 import { AddCustomerModal } from './components/Modals/AddCustomerModal';
 import { EmailReminderModal } from './components/Modals/EmailReminderModal';
 import { EditProfileModal } from './components/Modals/EditProfileModal';
@@ -144,6 +145,8 @@ const AppContent: React.FC = () => {
             <CustomersView />
           ) : currentView === 'goals' ? (
             <PersonalGoalsView />
+          ) : currentView === 'initiatives' ? (
+            <InitiativesView />
           ) : currentView === 'settings' ? (
             <SettingsView />
           ) : (

@@ -17,6 +17,7 @@ import {
   DEFAULT_PROGRAM_ELEMENTS,
   DEFAULT_MEETING_TEMPLATES,
   DEFAULT_PERSONAL_GOALS,
+  DEFAULT_IMPROVEMENT_INITIATIVES,
   DEFAULT_REMINDER_SETTINGS,
 } from '../data/defaultData';
 import { CURRENT_SCHEMA_VERSION } from './schemaValidator';
@@ -396,6 +397,7 @@ export function useLocalFolderStorage({
         meetings: DEFAULT_MEETINGS,
         meetingTemplates: DEFAULT_MEETING_TEMPLATES,
         personalGoals: DEFAULT_PERSONAL_GOALS,
+        improvementInitiatives: DEFAULT_IMPROVEMENT_INITIATIVES,
         reminderSettings: DEFAULT_REMINDER_SETTINGS,
         exportedAt: new Date().toISOString(),
       };
@@ -419,6 +421,7 @@ export function useLocalFolderStorage({
         meetings: [],
         meetingTemplates: DEFAULT_MEETING_TEMPLATES,
         personalGoals: [],
+        improvementInitiatives: [],
         reminderSettings: DEFAULT_REMINDER_SETTINGS,
         exportedAt: new Date().toISOString(),
       };

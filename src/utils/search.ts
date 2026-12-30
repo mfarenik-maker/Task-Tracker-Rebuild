@@ -12,6 +12,7 @@
 import {
   Customer,
   EnergyTeamMember,
+  ImprovementInitiative,
   InternalDirectoryContact,
   MeetingLog,
   PersonalGoal,
@@ -20,7 +21,7 @@ import {
   Task,
 } from '../types';
 
-export type SearchKind = 'customer' | 'project' | 'task' | 'meeting' | 'milestone' | 'contact' | 'goal';
+export type SearchKind = 'customer' | 'project' | 'task' | 'meeting' | 'milestone' | 'contact' | 'goal' | 'initiative';
 
 export interface SearchResult {
   kind: SearchKind;
@@ -44,6 +45,7 @@ export interface SearchData {
   teamMembers: EnergyTeamMember[];
   internalDirectory: InternalDirectoryContact[];
   personalGoals: PersonalGoal[];
+  improvementInitiatives: ImprovementInitiative[];
 }
 
 export function normalizeText(value: unknown): string {
@@ -292,6 +294,24 @@ export function searchAll(data: SearchData, rawQuery: string, limit = 60): Searc
         { text: g.resources.map(r => `${r.title} ${r.notes || ''}`).join('\n'), weight: 1 },
       ],
       g.targetDate
+    );
+  }
+  for (const i of data.improvementInitiatives) {
+    push(
+      {
+        kind: 'initiative',
+        id: i.id,
+        title: i.title,
+        subtitle: `Improvement initiative · ${i.category}`,
+      },
+      [
+        { text: i.description, weight: 1 },
+        { text: i.category, weight: 0.5 },
+        { text: i.committee.map(m => `${m.name} ${m.role || ''}`).join('\n'), weight: 1 },
+        { text: i.steps.map(s => `${s.title} ${s.owner || ''} ${s.notes || ''}`).join('\n'), weight: 1 },
+        { text: i.resources.map(r => `${r.title} ${r.notes || ''}`).join('\n'), weight: 1 },
+      ],
+      i.targetDate
     );
   }
 

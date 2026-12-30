@@ -7,8 +7,9 @@ import { NoteEditor } from '../Common/NoteEditor';
 interface AddResourceModalProps {
   isOpen: boolean;
   onClose: () => void;
-  goalId: string;
-  goalTitle: string;
+  /** What the link is being added to, e.g. "Goal: CMVP renewal" */
+  subtitle: string;
+  onAdd: (resource: Omit<GoalResource, 'id'>) => void;
 }
 
 const RESOURCE_CATEGORIES = [
@@ -23,10 +24,10 @@ const RESOURCE_CATEGORIES = [
 export const AddResourceModal: React.FC<AddResourceModalProps> = ({
   isOpen,
   onClose,
-  goalId,
-  goalTitle,
+  subtitle,
+  onAdd,
 }) => {
-  const { addGoalResource, theme } = useApp();
+  const { theme } = useApp();
 
   const [title, setTitle] = useState('');
   const [url, setUrl] = useState('');
@@ -52,7 +53,7 @@ export const AddResourceModal: React.FC<AddResourceModalProps> = ({
       formattedUrl = `https://${formattedUrl}`;
     }
 
-    addGoalResource(goalId, {
+    onAdd({
       title: title.trim(),
       url: formattedUrl,
       category,
@@ -84,7 +85,7 @@ export const AddResourceModal: React.FC<AddResourceModalProps> = ({
                 Add External Resource Link
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-xs">
-                Goal: {goalTitle}
+                {subtitle}
               </p>
             </div>
           </div>

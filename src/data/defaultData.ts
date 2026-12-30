@@ -13,6 +13,7 @@ import {
   ThemeConfig,
   ThemePreset,
   PersonalGoal,
+  ImprovementInitiative,
   ReminderSettings,
 } from '../types';
 
@@ -1688,3 +1689,69 @@ export const DEFAULT_PERSONAL_GOALS: PersonalGoal[] = [
   },
 ];
 
+export const DEFAULT_IMPROVEMENT_INITIATIVES: ImprovementInitiative[] = [
+  {
+    id: 'init-1',
+    title: 'Standardize the Treasure Hunt Report Template',
+    description:
+      'Agree on one report layout so every coach delivers the same sections, savings tables, and photo log after a treasure hunt.',
+    category: 'E350 Tools and Resources',
+    targetDate: '2027-03-31',
+    status: 'in_progress',
+    priority: 'high',
+    committee: [
+      { id: 'imem-1', name: 'Sarah Jenkins, CMVP', role: 'Committee lead' },
+      { id: 'imem-2', name: 'Elena Rostova', role: 'Field reviewer' },
+    ],
+    steps: [
+      {
+        id: 'istep-1',
+        title: 'Collect the report versions coaches use today',
+        isCompleted: true,
+        owner: 'Elena Rostova',
+        dueDate: '2026-12-11',
+        completedAt: '2026-12-10',
+      },
+      {
+        id: 'istep-2',
+        title: 'Draft the combined template and share it with the committee',
+        isCompleted: false,
+        owner: 'Sarah Jenkins, CMVP',
+        dueDate: '2027-01-22',
+        notes: 'Keep the savings table to one page.',
+      },
+      {
+        id: 'istep-3',
+        title: 'Try the draft at two sites and gather feedback',
+        isCompleted: false,
+        dueDate: '2027-02-26',
+      },
+    ],
+    resources: [
+      {
+        id: 'ires-1',
+        title: 'Draft template folder',
+        url: 'https://example.com/templates',
+        category: 'Tool/Template',
+      },
+    ],
+    createdAt: '2026-11-16T08:00:00Z',
+    updatedAt: '2026-12-10T14:30:00Z',
+  },
+  {
+    id: 'init-2',
+    title: 'Shorten Monthly Check-In Prep',
+    description: 'Find the repeated steps in monthly check-in prep and remove or automate them.',
+    category: 'Workflow Improvements',
+    targetDate: '',
+    status: 'not_started',
+    priority: 'medium',
+    committee: [],
+    steps: [
+      { id: 'istep-4', title: 'List every prep step and how long it takes', isCompleted: false },
+    ],
+    resources: [],
+    createdAt: '2026-12-01T08:00:00Z',
+    updatedAt: '2026-12-01T08:00:00Z',
+  },
+];

@@ -9,6 +9,7 @@ import {
   MeetingLog,
   MeetingTemplate,
   PersonalGoal,
+  ImprovementInitiative,
   ThemeConfig,
   CoachProfile,
   ReminderSettings,
@@ -28,6 +29,7 @@ export interface AppDataPayload {
   meetings: MeetingLog[];
   meetingTemplates: MeetingTemplate[];
   personalGoals: PersonalGoal[];
+  improvementInitiatives: ImprovementInitiative[];
   coachProfile?: CoachProfile;
   theme?: ThemeConfig;
   exportedAt?: string;

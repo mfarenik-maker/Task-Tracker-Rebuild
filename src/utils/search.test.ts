@@ -9,6 +9,7 @@ import {
   DEFAULT_TEAM_MEMBERS,
   DEFAULT_INTERNAL_DIRECTORY,
   DEFAULT_PERSONAL_GOALS,
+  DEFAULT_IMPROVEMENT_INITIATIVES,
 } from '../data/defaultData';
 
 // Uses the app's made-up sample data only.
@@ -21,6 +22,7 @@ const data: SearchData = {
   teamMembers: DEFAULT_TEAM_MEMBERS,
   internalDirectory: DEFAULT_INTERNAL_DIRECTORY,
   personalGoals: DEFAULT_PERSONAL_GOALS,
+  improvementInitiatives: DEFAULT_IMPROVEMENT_INITIATIVES,
 };
 
 describe('parseQuery', () => {
@@ -62,6 +64,10 @@ describe('searchAll', () => {
     expect(searchAll(data, tm.email).some(r => r.kind === 'contact' && r.id === tm.id)).toBe(true);
     const goal = DEFAULT_PERSONAL_GOALS[0];
     expect(searchAll(data, goal.title).some(r => r.kind === 'goal' && r.id === goal.id)).toBe(true);
+    const initiative = DEFAULT_IMPROVEMENT_INITIATIVES[0];
+    for (const text of [initiative.title, initiative.committee[0].name, initiative.steps[0].title]) {
+      expect(searchAll(data, text).some(r => r.kind === 'initiative' && r.id === initiative.id)).toBe(true);
+    }
     const el = DEFAULT_PROGRAM_ELEMENTS[0];
     expect(searchAll(data, el.name).some(r => r.kind === 'milestone')).toBe(true);
     const p = DEFAULT_PROJECTS[0];

@@ -38,6 +38,7 @@ export const SecurityVaultTab: React.FC = () => {
     meetings,
     meetingTemplates,
     personalGoals,
+    improvementInitiatives,
     internalDirectory,
     theme,
     syncStatus,
@@ -144,6 +145,7 @@ export const SecurityVaultTab: React.FC = () => {
         meetings,
         meetingTemplates,
         personalGoals,
+        improvementInitiatives,
         coachProfile,
         theme,
       });
@@ -831,7 +833,7 @@ export const SecurityVaultTab: React.FC = () => {
         </div>
 
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Create a standalone AES-GCM 256-bit encrypted snapshot file (<code className="font-mono bg-slate-100 dark:bg-slate-800 px-1 border border-slate-200 dark:border-slate-700 rounded">.semvault</code>) containing all customer facilities, projects, tasks, meetings, curriculum templates, personal goals, and theme configuration.
+          Create a standalone AES-GCM 256-bit encrypted snapshot file (<code className="font-mono bg-slate-100 dark:bg-slate-800 px-1 border border-slate-200 dark:border-slate-700 rounded">.semvault</code>) containing all customer facilities, projects, tasks, meetings, curriculum templates, personal goals, improvement initiatives, and theme configuration.
         </p>
 
         {/* Generate .semvault */}

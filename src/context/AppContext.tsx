@@ -16,6 +16,7 @@ import {
   CoachEmailSettings,
   CoachProfile,
   PersonalGoal,
+  ImprovementInitiative,
   GoalTask,
   GoalResource,
   GoalStatus,
@@ -36,6 +37,7 @@ import {
   LEGACY_DEFAULT_THEME_COLORS,
   THEME_PRESETS,
   DEFAULT_PERSONAL_GOALS,
+  DEFAULT_IMPROVEMENT_INITIATIVES,
   DEFAULT_REMINDER_SETTINGS,
 } from '../data/defaultData';
 import {
@@ -77,8 +79,9 @@ import {
 import { validateAppDataPayload, CURRENT_SCHEMA_VERSION } from '../storage/schemaValidator';
 import { toLocalDateString } from '../utils/localDate';
 import { csvText } from '../utils/csv';
+import { newInitiativeId } from '../utils/initiatives';
 
-export type ViewType = 'dashboard' | 'customers' | 'settings' | 'goals';
+export type ViewType = 'dashboard' | 'customers' | 'settings' | 'goals' | 'initiatives';
 
 interface AppContextType {
   customers: Customer[];
@@ -267,6 +270,13 @@ interface AppContextType {
   deleteGoalResource: (goalId: string, resourceId: string) => void;
   updateGoalStatus: (goalId: string, status: GoalStatus) => void;
 
+  // Continuous Improvement Initiatives
+  improvementInitiatives: ImprovementInitiative[];
+  addInitiative: (initiative: Omit<ImprovementInitiative, 'id' | 'createdAt' | 'updatedAt'>) => void;
+  /** Applies a change (see utils/initiatives.ts) to one initiative */
+  updateInitiative: (id: string, change: (current: ImprovementInitiative) => ImprovementInitiative) => void;
+  deleteInitiative: (id: string) => void;
+
   // Email Reminders & Power Automate Flow
   reminderSettings: ReminderSettings;
   updateReminderSettings: (newSettings: Partial<ReminderSettings>) => void;
@@ -314,6 +324,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [meetings, setMeetings] = useState<MeetingLog[]>([]);
   const [meetingTemplates, setMeetingTemplates] = useState<MeetingTemplate[]>(DEFAULT_MEETING_TEMPLATES);
   const [personalGoals, setPersonalGoals] = useState<PersonalGoal[]>([]);
+  const [improvementInitiatives, setImprovementInitiatives] = useState<ImprovementInitiative[]>([]);
 
   // Non-sensitive UI preference: theme (stored in localStorage)
   const [theme, setTheme] = useState<ThemeConfig>(() => {
@@ -413,6 +424,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setMeetings(data.meetings || []);
     if (data.meetingTemplates) setMeetingTemplates(data.meetingTemplates);
     setPersonalGoals(data.personalGoals || []);
+    setImprovementInitiatives(data.improvementInitiatives || []);
     if (data.coachProfile) {
       setCoachProfile(data.coachProfile);
       if (data.coachProfile.email) {
@@ -459,6 +471,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       meetings,
       meetingTemplates,
       personalGoals,
+      improvementInitiatives,
       coachProfile,
       theme,
       reminderSettings,
@@ -476,6 +489,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     meetings,
     meetingTemplates,
     personalGoals,
+    improvementInitiatives,
     coachProfile,
     theme,
     reminderSettings,
@@ -506,6 +520,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     meetings,
     meetingTemplates,
     personalGoals,
+    improvementInitiatives,
     coachProfile,
     theme,
     reminderSettings,
@@ -1043,6 +1058,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  // Continuous Improvement Initiatives
+  const addInitiative = (data: Omit<ImprovementInitiative, 'id' | 'createdAt' | 'updatedAt'>) => {
+    const now = new Date().toISOString();
+    setImprovementInitiatives(prev => [
+      { ...data, id: newInitiativeId('init'), createdAt: now, updatedAt: now },
+      ...prev,
+    ]);
+  };
+
+  const updateInitiative = (id: string, change: (current: ImprovementInitiative) => ImprovementInitiative) => {
+    setImprovementInitiatives(prev =>
+      prev.map(i => (i.id === id ? { ...change(i), updatedAt: new Date().toISOString() } : i))
+    );
+  };
+
+  const deleteInitiative = (id: string) => {
+    setImprovementInitiatives(prev => prev.filter(i => i.id !== id));
+  };
+
   // Task reminders via Power Automate Flow (with mailto: fallback)
   const dispatchTaskReminder = async (
     taskId: string,
@@ -1507,6 +1541,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       meetings,
       meetingTemplates,
       personalGoals,
+      improvementInitiatives,
       coachProfile,
       theme,
       reminderSettings,
@@ -1660,6 +1695,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       tasks: data.tasks.length,
       meetings: data.meetings.length,
       goals: data.personalGoals.length,
+      initiatives: data.improvementInitiatives.length,
     };
 
     return {
@@ -1680,6 +1716,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setMeetings(DEFAULT_MEETINGS);
     setMeetingTemplates(DEFAULT_MEETING_TEMPLATES);
     setPersonalGoals(DEFAULT_PERSONAL_GOALS);
+    setImprovementInitiatives(DEFAULT_IMPROVEMENT_INITIATIVES);
     setTheme(DEFAULT_THEME);
     setReminderSettings(DEFAULT_REMINDER_SETTINGS);
     setLastDigestSentAt(undefined);
@@ -1696,6 +1733,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setTasks([]);
     setMeetings([]);
     setPersonalGoals([]);
+    setImprovementInitiatives([]);
     setReminderSettings(DEFAULT_REMINDER_SETTINGS);
     setLastDigestSentAt(undefined);
     setSelectedCustomerId(null);
@@ -1714,6 +1752,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         meetings,
         meetingTemplates,
         personalGoals,
+        improvementInitiatives,
         currentView,
         setCurrentView,
         selectedCustomerId,
@@ -1832,6 +1871,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addGoalResource,
         deleteGoalResource,
         updateGoalStatus,
+        addInitiative,
+        updateInitiative,
+        deleteInitiative,
         // Reminders & Power Automate Flow
         reminderSettings,
         updateReminderSettings,
