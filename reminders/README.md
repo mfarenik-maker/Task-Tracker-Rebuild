@@ -75,6 +75,20 @@ Good to know:
   Wi-Fi and browser passwords.
 - **To remove the saved passphrase**, run `Uninstall Reminders.cmd`.
 
+- **No pop-up windows.** On current Windows it runs completely in the background. (Older
+  versions used to flash a PowerShell window for a moment each hour. If you set it up before
+  this fix, run `Install Reminders.cmd` again to get the silent version.)
+
+## Moving to a new computer
+
+The reminder job lives on the computer where you ran setup, so it does not move with you.
+
+1. On the new computer, make sure Outlook (classic) is set up and OneDrive has synced your data folder.
+2. Download the latest `reminders` folder and run `Install Reminders.cmd` there. If you use the
+   passphrase lock, you'll be asked for it again: the saved copy only works on the computer it was
+   saved on.
+3. On the old computer, if you still have it, run `Uninstall Reminders.cmd` so you don't get two emails.
+
 ## Handy extras
 
 - **See today's email without sending it:** double-click `Preview Today's Email.cmd`.

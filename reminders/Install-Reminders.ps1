@@ -11,6 +11,21 @@ $ConfigPath = Join-Path $AppFolder 'config.json'
 $ScriptName = 'Send-TaskReminders.ps1'
 $DataFileName = 'sem-coach-data.json'
 
+# Returns $true if this Windows can run PowerShell with no window at all
+# (conhost.exe --headless). Tries it once with a tiny command that writes a marker file.
+function Test-HeadlessConsole {
+    $marker = Join-Path ([IO.Path]::GetTempPath()) ('tt-headless-' + [guid]::NewGuid().ToString('N') + '.txt')
+    try {
+        $p = Start-Process -FilePath 'conhost.exe' -ArgumentList @('--headless', 'powershell.exe', '-NoProfile', '-NonInteractive', '-Command', "Set-Content -Path '$marker' -Value ok") -PassThru -WindowStyle Hidden
+        if (-not $p.WaitForExit(30000)) { try { $p.Kill() } catch { }; return $false }
+        return (Test-Path $marker)
+    } catch {
+        return $false
+    } finally {
+        if (Test-Path $marker) { Remove-Item $marker -Force -ErrorAction SilentlyContinue }
+    }
+}
+
 function Say([string]$Text, [string]$Color = 'White') { Write-Host $Text -ForegroundColor $Color }
 function Get-Prop($Object, [string]$Name) {
     if ($null -eq $Object) { return $null }
@@ -143,7 +158,17 @@ try {
     #    itself makes sure only one email goes out per day.
     $hh = [int]$time.Substring(0, 2); $mm = [int]$time.Substring(3, 2)
     $at = (Get-Date).Date.AddHours($hh).AddMinutes($mm)
-    $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $installed)
+    $psArgs = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $installed
+    # "-WindowStyle Hidden" alone still flashes a window for a moment, because Windows opens
+    # the window before PowerShell gets a chance to hide it. Starting PowerShell through
+    # Windows' own console host in "headless" mode means no window is ever created.
+    # That option is not on every version of Windows, so check that it works here first.
+    $useHeadless = Test-HeadlessConsole
+    if ($useHeadless) {
+        $action = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument ('--headless powershell.exe ' + $psArgs)
+    } else {
+        $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $psArgs
+    }
     $trigger = New-ScheduledTaskTrigger -Daily -At $at
     $repeat = New-ScheduledTaskTrigger -Once -At $at -RepetitionInterval (New-TimeSpan -Hours 1) -RepetitionDuration (New-TimeSpan -Hours 12)
     $trigger.Repetition = $repeat.Repetition
@@ -155,6 +180,11 @@ try {
     Say ''
     Say "Done. Every day at $time (or as soon as your computer is on after that) you will get" 'Green'
     Say "an email at $to if any tasks need a reminder." 'Green'
+    if ($useHeadless) {
+        Say 'It runs silently in the background, with no window popping up.'
+    } else {
+        Say 'Note: this version of Windows may show a PowerShell window for a split second each time it checks.' 'Yellow'
+    }
 
     # Warnings about app settings that would stop emails.
     if ($locked -and -not $unlocked) {
